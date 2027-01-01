@@ -2,6 +2,8 @@
 
 # The Story of Red Cloud · Offline Guide Map
 
+> **Map scope**: This guide covers the test-version mod's adventure map (1.7.11). A guide for the official-release mod's (0.16.4) remix map was also made earlier (old archive, without drops); the official-release mod's original map has not been covered.
+
 > **Fastest way to use**: open the single-file offline build [`redcloud-guide/export/redcloud-guide-single.html`](redcloud-guide/export/redcloud-guide-single.html) (click Raw / download on GitHub, then double-click the saved file to open it in a browser; nothing to install, no network needed).
 > **Online**: <https://cshco3.github.io/tsorc_mapGuide/>　**Offline download**: [Releases](https://github.com/CsHCO3/tsorc_mapGuide/releases)
 
@@ -56,7 +58,7 @@ Event-circle rendering optionally reads `tModLoader/Worlds/*.wld/.twld` from the
 
 - Python 3.9+ (3.12 recommended; tested on Python 3.12.10): the practical floor comes from `numpy>=2.0` (Python 3.9+) and `Pillow>=10` (Python 3.10+). The ranges in `requirements.txt` let pip pick versions compatible with the interpreter. Install with `python -m pip install -r requirements.txt`.
 - Node 24: used only for `node --check` front-end syntax checks and optional TerraMap render scripts; the guide site itself has zero runtime dependencies.
-- `.gitignore` lives at the repository root: it ignores the local archive `archived-guide-xelvaa/`, historical probes and `*0164*` intermediates, manually exported `export/*.png`, world saves `*.wld` / `*.twld`, Python caches, Node `node_modules/`, and local OS/editor junk; `external/` is managed by `.gitmodules` instead of being ignored.
+- `.gitignore` lives at the repository root: it ignores the local archive `remix-guide-wip/`, historical probes and `*0164*` intermediates, manually exported `export/*.png`, world saves `*.wld` / `*.twld`, Python caches, Node `node_modules/`, and local OS/editor junk; `external/` is managed by `.gitmodules` instead of being ignored.
 - Optional environment overrides (for moving machines or repositories): `REDCLOUD_WS`, `REDCLOUD_REPO`, `REDCLOUD_OVERLAY`, `REDCLOUD_TERRAMAP`, `REDCLOUD_GAME_ROOT`, `REDCLOUD_BASEMAP`.
 - Historical probe scripts `redcloud-guide/tools/_*.py` and `*_0164.*` intermediates belong to earlier rounds; they are not part of the active build pipeline and are kept locally but excluded by `.gitignore`.
 
