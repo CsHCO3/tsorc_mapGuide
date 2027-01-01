@@ -1,0 +1,803 @@
+{
+ "world": {
+  "w": 8400,
+  "h": 2000
+ },
+ "events": [
+  {
+   "idx": 2,
+   "x": 7822.0,
+   "y": 118.0,
+   "r": 40.0,
+   "label": "哥布林召唤师",
+   "era": "Hardmode",
+   "name": "GoblinWizardClouds",
+   "boss": false,
+   "note": []
+  },
+  {
+   "idx": 3,
+   "x": 6432.0,
+   "y": 196.0,
+   "r": 25.0,
+   "label": "飞龙法师堕魂—渊影",
+   "era": "SuperHardmode",
+   "name": "WyvernMageShadowEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 4,
+   "x": 171.0,
+   "y": 210.0,
+   "r": 40.0,
+   "label": "拜月教邪教徒",
+   "era": "SuperHardmode",
+   "name": "Lunatic",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 5,
+   "x": 2884.0,
+   "y": 236.0,
+   "r": 42.0,
+   "label": "三子魔眼",
+   "era": "Hardmode",
+   "name": "TwinsEvent",
+   "boss": false,
+   "note": [
+    "第五轮：双子魔眼（刷的）与三子魔眼位置重合；三子魔眼建议在此打，召唤物也在此领取"
+   ]
+  },
+  {
+   "idx": 7,
+   "x": 4484.0,
+   "y": 350.0,
+   "r": 100.0,
+   "label": "光之女皇",
+   "era": "Hardmode",
+   "name": "EoL",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 8,
+   "x": 2021.0,
+   "y": 351.0,
+   "r": 40.0,
+   "label": "沙尘精",
+   "era": "Hardmode",
+   "name": "SandstormElementalEvent",
+   "boss": false,
+   "note": []
+  },
+  {
+   "idx": 9,
+   "x": 3314.0,
+   "y": 355.0,
+   "r": 34.0,
+   "label": "里奥纳德",
+   "era": "PreHardmode",
+   "name": "LeonhardPhase1Event",
+   "boss": true,
+   "note": [
+    "第四轮：显示名改为里奥纳德（位置不变）"
+   ]
+  },
+  {
+   "idx": 10,
+   "x": 7691.0,
+   "y": 357.0,
+   "r": 40.0,
+   "label": "冰雪巨人",
+   "era": "Hardmode",
+   "name": "IceGolemIsland",
+   "boss": true,
+   "note": [
+    "阶段由用户指定：HM(肉后)"
+   ]
+  },
+  {
+   "idx": 13,
+   "x": 7192.0,
+   "y": 364.0,
+   "r": 40.0,
+   "label": "飞龙法师",
+   "era": "Hardmode",
+   "name": "WyvernMageEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 14,
+   "x": 6408.0,
+   "y": 385.0,
+   "r": 32.0,
+   "label": "南瓜王",
+   "era": "SuperHardmode",
+   "name": "WyvernPrisonEvent",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：SHM(卓后)"
+   ]
+  },
+  {
+   "idx": 15,
+   "x": 5954.0,
+   "y": 401.0,
+   "r": 50.0,
+   "label": "蜂后",
+   "era": "PreHardmode",
+   "name": "EnragedQB",
+   "boss": false,
+   "note": []
+  },
+  {
+   "idx": 16,
+   "x": 1800.0,
+   "y": 250.0,
+   "r": 200.0,
+   "label": "炼狱鸢龙",
+   "era": "SuperHardmode",
+   "name": "HellkiteDragonEvent",
+   "boss": true,
+   "note": [
+    "用户裁决改点：原(4282,405)在光之女皇岛旁，改为西侧沙丘熔岩天空岛（沙元素旁）"
+   ]
+  },
+  {
+   "idx": 17,
+   "x": 7153.0,
+   "y": 411.0,
+   "r": 20.0,
+   "label": "哥布林召唤师",
+   "era": "Hardmode",
+   "name": "GoblinWizardWMF",
+   "boss": false,
+   "note": []
+  },
+  {
+   "idx": 18,
+   "x": 3287.0,
+   "y": 495.0,
+   "r": 10.0,
+   "label": "红骑士",
+   "era": "PreHardmode",
+   "name": "RedKnightTwinMountain",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 19,
+   "x": 2914.0,
+   "y": 526.0,
+   "r": 25.0,
+   "label": "血鳗",
+   "era": "Hardmode",
+   "name": "BloodBossEvent1",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：HM(肉后)"
+   ]
+  },
+  {
+   "idx": 20,
+   "x": 8091.0,
+   "y": 557.0,
+   "r": 30.0,
+   "label": "「死神」",
+   "era": "Hardmode",
+   "name": "DeathRemix",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 21,
+   "x": 2893.0,
+   "y": 610.0,
+   "r": 30.0,
+   "label": "血鹦鹉螺",
+   "era": "Hardmode",
+   "name": "BloodBossEvent3",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：HM(肉后)"
+   ]
+  },
+  {
+   "idx": 22,
+   "x": 2765.0,
+   "y": 620.0,
+   "r": 25.0,
+   "label": "哥布林鲨鱼",
+   "era": "Hardmode",
+   "name": "BloodBossEvent2",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：HM(肉后)"
+   ]
+  },
+  {
+   "idx": 23,
+   "x": 4749.0,
+   "y": 639.0,
+   "r": 25.0,
+   "label": "史莱姆王",
+   "era": "PreHardmode",
+   "name": "KingSlime2Event",
+   "boss": false,
+   "note": []
+  },
+  {
+   "idx": 25,
+   "x": 7344.0,
+   "y": 768.0,
+   "r": 30.0,
+   "label": "先祖之灵",
+   "era": "PreHardmode",
+   "name": "AncestralSpiritRemixEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 29,
+   "x": 597.0,
+   "y": 848.0,
+   "r": 50.0,
+   "label": "荷兰飞盗船",
+   "era": "Hardmode",
+   "name": "Dutchman",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 30,
+   "x": 2108.0,
+   "y": 849.0,
+   "r": 60.0,
+   "label": "鲁米利亚的英雄",
+   "era": "Hardmode",
+   "name": "HeroofLumeliaFight",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 33,
+   "x": 2229.0,
+   "y": 856.0,
+   "r": 100.0,
+   "label": "卓越赭骑士",
+   "era": "SuperHardmode",
+   "name": "GreatRedKnightInDesert",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 34,
+   "x": 8174.0,
+   "y": 866.0,
+   "r": 35.0,
+   "label": "枯萎",
+   "era": "SuperHardmode",
+   "name": "BlightEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 37,
+   "x": 4139.0,
+   "y": 923.0,
+   "r": 15.0,
+   "label": "三焱家族",
+   "era": "PreHardmode",
+   "name": "Pinwheel",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 38,
+   "x": 5596.0,
+   "y": 926.0,
+   "r": 10.0,
+   "label": "红骑士",
+   "era": "PreHardmode",
+   "name": "RedKnightOolicileForest",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 40,
+   "x": 1136.0,
+   "y": 956.0,
+   "r": 30.0,
+   "label": "「赛里斯」",
+   "era": "Hardmode",
+   "name": "SerrisEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 41,
+   "x": 7034.0,
+   "y": 968.0,
+   "r": 50.0,
+   "label": "混沌",
+   "era": "SuperHardmode",
+   "name": "ChaosEventRemix",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 42,
+   "x": 5652.0,
+   "y": 971.0,
+   "r": 27.0,
+   "label": "乌拉席露恶魔",
+   "era": "PreHardmode",
+   "name": "AODE",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 43,
+   "x": 3633.0,
+   "y": 996.0,
+   "r": 46.0,
+   "label": "世界吞噬者",
+   "era": "PreHardmode",
+   "name": "EoW1Event",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 44,
+   "x": 7651.0,
+   "y": 1020.0,
+   "r": 20.0,
+   "label": "冰雪巨人",
+   "era": "Hardmode",
+   "name": "IceGolemEvent",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：HM(肉后)"
+   ]
+  },
+  {
+   "idx": 48,
+   "x": 5995.0,
+   "y": 1117.0,
+   "r": 20.0,
+   "label": "史莱姆王",
+   "era": "PreHardmode",
+   "name": "KingSlimeEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 49,
+   "x": 3900.0,
+   "y": 1138.0,
+   "r": 20.0,
+   "label": "克苏鲁之眼",
+   "era": "PreHardmode",
+   "name": "EoCEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 53,
+   "x": 3897.0,
+   "y": 1219.0,
+   "r": 20.0,
+   "label": "红骑士",
+   "era": "PreHardmode",
+   "name": "RedKnightPain",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 54,
+   "x": 822.0,
+   "y": 1241.0,
+   "r": 16.0,
+   "label": "葛温，灰烬帝王",
+   "era": "SuperHardmode",
+   "name": "RemixGwynEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 57,
+   "x": 5229.0,
+   "y": 1254.0,
+   "r": 25.0,
+   "label": "乌拉席露骑士",
+   "era": "SuperHardmode",
+   "name": "FoundryEvent",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：SHM(卓后)"
+   ]
+  },
+  {
+   "idx": 58,
+   "x": 6192.0,
+   "y": 1267.0,
+   "r": 30.0,
+   "label": "斯洛格拉-迷失的深渊魂灵",
+   "era": "PreHardmode",
+   "name": "SlograAndGaibonEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 59,
+   "x": 7059.0,
+   "y": 1289.0,
+   "r": 25.0,
+   "label": "史莱姆女王",
+   "era": "Hardmode",
+   "name": "QueenSlimeEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 63,
+   "x": 5801.0,
+   "y": 1381.0,
+   "r": 25.0,
+   "label": "金牛座骑士",
+   "era": "SuperHardmode",
+   "name": "FoundryEvent2",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：SHM(卓后)"
+   ]
+  },
+  {
+   "idx": 64,
+   "x": 4979.0,
+   "y": 1398.0,
+   "r": 64.0,
+   "label": "骷髅王",
+   "era": "PreHardmode",
+   "name": "OldManEvent",
+   "boss": true,
+   "note": [
+    "阶段由用户指定：用户指定 PM(肉前)",
+    "用户指定改名：OldMan → 骷髅王"
+   ]
+  },
+  {
+   "idx": 65,
+   "x": 7454.0,
+   "y": 1413.0,
+   "r": 40.0,
+   "label": "黑骑士",
+   "era": "Hardmode",
+   "name": "BlackKnightHallowed",
+   "boss": true,
+   "note": [
+    "阶段由用户指定：用户指定 HM(肉后)"
+   ]
+  },
+  {
+   "idx": 67,
+   "x": 3858.0,
+   "y": 1420.0,
+   "r": 40.0,
+   "label": "熔火飞鸟—「愤怒」",
+   "era": "Hardmode",
+   "name": "WingTrioEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 68,
+   "x": 1765.0,
+   "y": 1479.0,
+   "r": 30.0,
+   "label": "机械骷髅王",
+   "era": "Hardmode",
+   "name": "SkeletronPrimeEvent",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：用户指定 HM(肉后)"
+   ]
+  },
+  {
+   "idx": 69,
+   "x": 950.0,
+   "y": 1503.0,
+   "r": 22.0,
+   "label": "沙尘精",
+   "era": "Hardmode",
+   "name": "SandstormElementalEvent2",
+   "boss": false,
+   "note": []
+  },
+  {
+   "idx": 71,
+   "x": 3690.0,
+   "y": 1535.0,
+   "r": 30.0,
+   "label": "金牛座骑士",
+   "era": "SuperHardmode",
+   "name": "MushroomCavern",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：SHM(卓后)"
+   ]
+  },
+  {
+   "idx": 72,
+   "x": 7737.0,
+   "y": 1546.0,
+   "r": 40.0,
+   "label": "无鳞的冰龙—希斯",
+   "era": "SuperHardmode",
+   "name": "SeathEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 73,
+   "x": 296.0,
+   "y": 1560.0,
+   "r": 36.0,
+   "label": "茂林飞鸟—「猎手」",
+   "era": "Hardmode",
+   "name": "TheHunter",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 74,
+   "x": 8216.5,
+   "y": 1630.0,
+   "r": 30.0,
+   "label": "寒霜飞鸟—「悲伤」",
+   "era": "Hardmode",
+   "name": "AttraidiesTheSorrowEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 75,
+   "x": 2282.0,
+   "y": 1650.0,
+   "r": 30.0,
+   "label": "黑骑士",
+   "era": "SuperHardmode",
+   "name": "BlackKnightSHMDungeon",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 76,
+   "x": 7177.0,
+   "y": 1650.0,
+   "r": 35.0,
+   "label": "哀木",
+   "era": "SuperHardmode",
+   "name": "FrozenCathedralEvent2",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：用户指定 SHM(卓后)"
+   ]
+  },
+  {
+   "idx": 77,
+   "x": 5563.0,
+   "y": 1676.0,
+   "r": 16.0,
+   "label": "骷髅王",
+   "era": "PreHardmode",
+   "name": "SkeletronHiddenEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 78,
+   "x": 3152.0,
+   "y": 1685.0,
+   "r": 40.0,
+   "label": "大地恶魔巫妖王",
+   "era": "SuperHardmode",
+   "name": "LichKingRemix",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 79,
+   "x": 5344.0,
+   "y": 1692.0,
+   "r": 15.0,
+   "label": "亚尔特留斯",
+   "era": "SuperHardmode",
+   "name": "ArtoriasEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 80,
+   "x": 1821.0,
+   "y": 1702.0,
+   "r": 30.0,
+   "label": "水之恶魔克拉肯",
+   "era": "SuperHardmode",
+   "name": "KrakenEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 81,
+   "x": 4331.0,
+   "y": 1713.0,
+   "r": 16.0,
+   "label": "古林飞龙",
+   "era": "PreHardmode",
+   "name": "JungleWyvernEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 82,
+   "x": 7635.0,
+   "y": 1735.0,
+   "r": 65.0,
+   "label": "冰雪女王",
+   "era": "SuperHardmode",
+   "name": "FrozenCathedralEvent",
+   "boss": false,
+   "note": []
+  },
+  {
+   "idx": 83,
+   "x": 4508.0,
+   "y": 1745.0,
+   "r": 20.0,
+   "label": "黑骑士",
+   "era": "PreHardmode",
+   "name": "BlackKnightCity",
+   "boss": true,
+   "note": [
+    "第五轮：83 黑骑士是肉前"
+   ]
+  },
+  {
+   "idx": 86,
+   "x": 4228.0,
+   "y": 1800.0,
+   "r": 20.0,
+   "label": "地牢守卫",
+   "era": "PreHardmode",
+   "name": "DungeonGuardianEvent",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：用户指定 PM(肉前)"
+   ]
+  },
+  {
+   "idx": 87,
+   "x": 5317.0,
+   "y": 1800.0,
+   "r": 25.0,
+   "label": "渎遗恶魔",
+   "era": "PreHardmode",
+   "name": "AncientDemon",
+   "boss": true,
+   "note": [
+    "第四轮：渎遗恶魔是肉前"
+   ]
+  },
+  {
+   "idx": 88,
+   "x": 2487.0,
+   "y": 1803.0,
+   "r": 30.0,
+   "label": "巫师王",
+   "era": "SuperHardmode",
+   "name": "RemixWitchkingEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 89,
+   "x": 7000.0,
+   "y": 1845.0,
+   "r": 30.0,
+   "label": "熔火飞鸟—「愤怒」",
+   "era": "Hardmode",
+   "name": "TheRage",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 90,
+   "x": 6500.0,
+   "y": 1858.0,
+   "r": 50.0,
+   "label": "堕渊瑞德",
+   "era": "SuperHardmode",
+   "name": "DarkCloudEventRemix",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 92,
+   "x": 8239.0,
+   "y": 1870.0,
+   "r": 40.0,
+   "label": "堕渊乌拉席露巫师",
+   "era": "SuperHardmode",
+   "name": "RemixAbysmalOolacileSorcererEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 93,
+   "x": 2382.0,
+   "y": 1882.0,
+   "r": 25.0,
+   "label": "渊古恶魔",
+   "era": "SuperHardmode",
+   "name": "MorgulFelegRightside",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：SHM(卓后)"
+   ]
+  },
+  {
+   "idx": 94,
+   "x": 90.0,
+   "y": 1893.0,
+   "r": 30.0,
+   "label": "哀木",
+   "era": "SuperHardmode",
+   "name": "MoltenSkyTempleEvent2",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：SHM(卓后)"
+   ]
+  },
+  {
+   "idx": 95,
+   "x": 1578.0,
+   "y": 1895.0,
+   "r": 25.0,
+   "label": "乌拉席露骑士",
+   "era": "SuperHardmode",
+   "name": "MorgulFelegLeftside",
+   "boss": false,
+   "note": [
+    "阶段由用户指定：SHM(卓后)"
+   ]
+  },
+  {
+   "idx": 96,
+   "x": 305.0,
+   "y": 1914.0,
+   "r": 100.0,
+   "label": "火焰恶魔马瑞丽斯",
+   "era": "SuperHardmode",
+   "name": "RemixMarilithEvent",
+   "boss": true,
+   "note": []
+  },
+  {
+   "idx": 97,
+   "x": 3245.0,
+   "y": 1215.0,
+   "r": 15.0,
+   "label": "双子世吞",
+   "era": "PreHardmode",
+   "name": "TwinEoWFight",
+   "boss": true,
+   "note": [
+    "用户补充：漏掉的双子世吞；一次性同杀两条世吞掉元素碎片"
+   ]
+  }
+ ]
+}

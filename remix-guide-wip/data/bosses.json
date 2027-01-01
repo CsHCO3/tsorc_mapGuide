@@ -1,0 +1,1564 @@
+{
+ "world": {
+  "w": 8400,
+  "h": 2000
+ },
+ "bosses": [
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 2,
+   "key": "GoblinSummoner",
+   "keys": [
+    "GoblinSummoner"
+   ],
+   "label": "哥布林召唤师",
+   "x": 7822.0,
+   "y": 118.0,
+   "r": 40.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 3,
+   "key": "WyvernMageShadow",
+   "keys": [
+    "WyvernMageShadow"
+   ],
+   "label": "飞龙法师堕魂—渊影",
+   "x": 6432.0,
+   "y": 196.0,
+   "r": 25.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "WyvernMageShadow @boss表 (6432,247)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 4,
+   "key": "CultistBoss",
+   "keys": [
+    "CultistBoss"
+   ],
+   "label": "拜月教邪教徒",
+   "x": 171.0,
+   "y": 210.0,
+   "r": 40.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 5,
+   "key": "Retinazer",
+   "keys": [
+    "Retinazer",
+    "Spazmatism"
+   ],
+   "label": "三子魔眼",
+   "x": 2884.0,
+   "y": 236.0,
+   "r": 42.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": [
+    0,
+    0,
+    0
+   ],
+   "note": "第五轮：双子魔眼（刷的）与三子魔眼位置重合；三子魔眼建议在此打，召唤物也在此领取",
+   "also": [
+    "Cataluminance @boss表 (2884,240)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 7,
+   "key": "HallowBoss",
+   "keys": [
+    "HallowBoss"
+   ],
+   "label": "光之女皇",
+   "x": 4484.0,
+   "y": 350.0,
+   "r": 100.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "HallowBoss @boss表 (4468,351)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 8,
+   "key": "SandElemental",
+   "keys": [
+    "SandElemental"
+   ],
+   "label": "沙尘精",
+   "x": 2021.0,
+   "y": 351.0,
+   "r": 40.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 9,
+   "key": "LeonhardPhase1",
+   "keys": [
+    "LeonhardPhase1"
+   ],
+   "label": "里奥纳德",
+   "x": 3314.0,
+   "y": 355.0,
+   "r": 34.0,
+   "era": "PreHardmode",
+   "color": [
+    255,
+    0,
+    0
+   ],
+   "stroke": null,
+   "note": "第四轮：显示名改为里奥纳德（位置不变）",
+   "also": [
+    "LeonhardPhase1 @boss表 (3366,356)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 10,
+   "key": "IceGolem",
+   "keys": [
+    "IceGolem"
+   ],
+   "label": "冰雪巨人",
+   "x": 7691.0,
+   "y": 357.0,
+   "r": 40.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：HM(肉后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 13,
+   "key": "WyvernMage",
+   "keys": [
+    "WyvernMage",
+    "MechaDragonHead"
+   ],
+   "label": "飞龙法师",
+   "x": 7192.0,
+   "y": 364.0,
+   "r": 40.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "WyvernMage @boss表 (7192,347)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 14,
+   "key": "Pumpking",
+   "keys": [
+    "Pumpking"
+   ],
+   "label": "南瓜王",
+   "x": 6408.0,
+   "y": 385.0,
+   "r": 32.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：SHM(卓后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 15,
+   "key": "QueenBee",
+   "keys": [
+    "QueenBee"
+   ],
+   "label": "蜂后",
+   "x": 5954.0,
+   "y": 401.0,
+   "r": 50.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "QueenBee @boss表 (5084,1479)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 16,
+   "key": "HellkiteDragonHead",
+   "keys": [
+    "HellkiteDragonHead"
+   ],
+   "label": "炼狱鸢龙",
+   "x": 1800.0,
+   "y": 250.0,
+   "r": 200.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "用户裁决改点：原(4282,405)在光之女皇岛旁，改为西侧沙丘熔岩天空岛（沙元素旁）",
+   "also": [
+    "HellkiteDragonHead @boss表+用户改点 (1800,250)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 17,
+   "key": "GoblinSummoner",
+   "keys": [
+    "GoblinSummoner"
+   ],
+   "label": "哥布林召唤师",
+   "x": 7153.0,
+   "y": 411.0,
+   "r": 20.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 18,
+   "key": "RedKnight",
+   "keys": [
+    "RedKnight"
+   ],
+   "label": "红骑士",
+   "x": 3287.0,
+   "y": 495.0,
+   "r": 18.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "RedKnight @boss表 (3304,500)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 19,
+   "key": "BloodEelHead",
+   "keys": [
+    "BloodEelHead"
+   ],
+   "label": "血鳗",
+   "x": 2914.0,
+   "y": 526.0,
+   "r": 25.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：HM(肉后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 20,
+   "key": "Death",
+   "keys": [
+    "Death"
+   ],
+   "label": "「死神」",
+   "x": 8091.0,
+   "y": 557.0,
+   "r": 30.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "Death @boss表(remix) (8091,557)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 21,
+   "key": "BloodNautilus",
+   "keys": [
+    "BloodNautilus"
+   ],
+   "label": "血鹦鹉螺",
+   "x": 2893.0,
+   "y": 610.0,
+   "r": 30.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：HM(肉后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 22,
+   "key": "GoblinShark",
+   "keys": [
+    "GoblinShark"
+   ],
+   "label": "哥布林鲨鱼",
+   "x": 2765.0,
+   "y": 620.0,
+   "r": 25.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：HM(肉后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 23,
+   "key": "KingSlime",
+   "keys": [
+    "KingSlime"
+   ],
+   "label": "史莱姆王",
+   "x": 4749.0,
+   "y": 639.0,
+   "r": 25.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": [
+    0,
+    0,
+    0
+   ],
+   "note": "",
+   "also": [
+    "KingSlime @boss表 (6011,1128)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 25,
+   "key": "Deerclops",
+   "keys": [
+    "Deerclops"
+   ],
+   "label": "先祖之灵",
+   "x": 7344.0,
+   "y": 768.0,
+   "r": 30.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "Deerclops @boss表(remix) (7344,768)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 29,
+   "key": "PirateShip",
+   "keys": [
+    "PirateShip"
+   ],
+   "label": "荷兰飞盗船",
+   "x": 597.0,
+   "y": 848.0,
+   "r": 50.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 30,
+   "key": "HeroofLumelia",
+   "keys": [
+    "HeroofLumelia"
+   ],
+   "label": "鲁米利亚的英雄",
+   "x": 2108.0,
+   "y": 849.0,
+   "r": 60.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 33,
+   "key": "GreatRedKnight",
+   "keys": [
+    "GreatRedKnight"
+   ],
+   "label": "卓越赭骑士",
+   "x": 2229.0,
+   "y": 856.0,
+   "r": 100.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 34,
+   "key": "Blight",
+   "keys": [
+    "Blight"
+   ],
+   "label": "枯萎",
+   "x": 8174.0,
+   "y": 866.0,
+   "r": 35.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "Blight @boss表 (8174,867)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 37,
+   "key": "Pinwheel",
+   "keys": [
+    "Pinwheel"
+   ],
+   "label": "三焱家族",
+   "x": 4139.0,
+   "y": 923.0,
+   "r": 18.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "Pinwheel @boss表 (4139,933)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 38,
+   "key": "RedKnight",
+   "keys": [
+    "RedKnight"
+   ],
+   "label": "红骑士",
+   "x": 5596.0,
+   "y": 926.0,
+   "r": 18.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 40,
+   "key": "SerrisHead",
+   "keys": [
+    "SerrisHead",
+    "SerrisHead",
+    "SerrisHead"
+   ],
+   "label": "「赛里斯」",
+   "x": 1136.0,
+   "y": 956.0,
+   "r": 30.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 41,
+   "key": "Chaos",
+   "keys": [
+    "Chaos"
+   ],
+   "label": "混沌",
+   "x": 7034.0,
+   "y": 968.0,
+   "r": 50.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "Chaos @boss表(remix) (7034,985)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 42,
+   "key": "AncientOolacileDemon",
+   "keys": [
+    "AncientOolacileDemon"
+   ],
+   "label": "乌拉席露恶魔",
+   "x": 5652.0,
+   "y": 971.0,
+   "r": 27.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "AncientOolacileDemon @boss表 (5634,990)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 43,
+   "key": "EaterofWorldsHead",
+   "keys": [
+    "EaterofWorldsHead"
+   ],
+   "label": "世界吞噬者",
+   "x": 3633.0,
+   "y": 996.0,
+   "r": 46.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "EaterofWorldsHead @boss表 (3633,1010)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 44,
+   "key": "IceGolem",
+   "keys": [
+    "IceGolem"
+   ],
+   "label": "冰雪巨人",
+   "x": 7651.0,
+   "y": 1020.0,
+   "r": 20.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：HM(肉后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 48,
+   "key": "KingSlime",
+   "keys": [
+    "KingSlime"
+   ],
+   "label": "史莱姆王",
+   "x": 5995.0,
+   "y": 1117.0,
+   "r": 20.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 49,
+   "key": "EyeofCthulhu",
+   "keys": [
+    "EyeofCthulhu"
+   ],
+   "label": "克苏鲁之眼",
+   "x": 3900.0,
+   "y": 1138.0,
+   "r": 20.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "EyeofCthulhu @boss表 (3900,1140)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 53,
+   "key": "RedKnight",
+   "keys": [
+    "RedKnight"
+   ],
+   "label": "红骑士",
+   "x": 3897.0,
+   "y": 1219.0,
+   "r": 20.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 54,
+   "key": "Gwyn",
+   "keys": [
+    "Gwyn"
+   ],
+   "label": "葛温，灰烬帝王",
+   "x": 822.0,
+   "y": 1241.0,
+   "r": 18.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "Gwyn @boss表 (801,1245)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 57,
+   "key": "OolacileKnight",
+   "keys": [
+    "OolacileKnight"
+   ],
+   "label": "乌拉席露骑士",
+   "x": 5229.0,
+   "y": 1254.0,
+   "r": 25.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：SHM(卓后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 58,
+   "key": "Slogra",
+   "keys": [
+    "Slogra",
+    "Gaibon"
+   ],
+   "label": "斯洛格拉-迷失的深渊魂灵",
+   "x": 6192.0,
+   "y": 1267.0,
+   "r": 30.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "Slogra @boss表 (6227,1281)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 59,
+   "key": "QueenSlimeBoss",
+   "keys": [
+    "QueenSlimeBoss"
+   ],
+   "label": "史莱姆女王",
+   "x": 7059.0,
+   "y": 1289.0,
+   "r": 25.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "QueenSlimeBoss @boss表 (7114,1386)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 63,
+   "key": "TaurusKnight",
+   "keys": [
+    "TaurusKnight"
+   ],
+   "label": "金牛座骑士",
+   "x": 5801.0,
+   "y": 1381.0,
+   "r": 25.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：SHM(卓后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 64,
+   "key": "OldMan",
+   "keys": [
+    "OldMan"
+   ],
+   "label": "骷髅王",
+   "x": 4979.0,
+   "y": 1398.0,
+   "r": 64.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：用户指定 PM(肉前); 用户指定改名：OldMan → 骷髅王"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 65,
+   "key": "BlackKnight",
+   "keys": [
+    "BlackKnight"
+   ],
+   "label": "黑骑士",
+   "x": 7454.0,
+   "y": 1413.0,
+   "r": 40.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：用户指定 HM(肉后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 67,
+   "key": "TheRage",
+   "keys": [
+    "TheRage",
+    "TheSorrow",
+    "TheHunter"
+   ],
+   "label": "三鸟混战",
+   "x": 3858.0,
+   "y": 1420.0,
+   "r": 40.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "用户指定：实际游戏内同时出现 3 个 Boss（愤怒/悲伤/猎手，WingTrioEvent），全部击杀后掉落专属饰品"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 68,
+   "key": "SkeletronPrime",
+   "keys": [
+    "SkeletronPrime"
+   ],
+   "label": "机械骷髅王",
+   "x": 1765.0,
+   "y": 1479.0,
+   "r": 30.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：用户指定 HM(肉后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 69,
+   "key": "SandElemental",
+   "keys": [
+    "SandElemental"
+   ],
+   "label": "沙尘精",
+   "x": 950.0,
+   "y": 1503.0,
+   "r": 22.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 71,
+   "key": "TaurusKnight",
+   "keys": [
+    "TaurusKnight",
+    "Abysswalker"
+   ],
+   "label": "金牛座骑士",
+   "x": 3690.0,
+   "y": 1535.0,
+   "r": 30.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：SHM(卓后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 72,
+   "key": "SeathTheScalelessHead",
+   "keys": [
+    "SeathTheScalelessHead"
+   ],
+   "label": "无鳞的冰龙—希斯",
+   "x": 7737.0,
+   "y": 1546.0,
+   "r": 40.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "SeathTheScalelessHead @boss表 (7745,1583)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 73,
+   "key": "TheHunter",
+   "keys": [
+    "TheHunter"
+   ],
+   "label": "茂林飞鸟—「猎手」",
+   "x": 296.0,
+   "y": 1560.0,
+   "r": 36.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "TheHunter @boss表 (295,1515)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 74,
+   "key": "AttraidiesApparition",
+   "keys": [
+    "AttraidiesApparition"
+   ],
+   "label": "寒霜飞鸟—「悲伤」",
+   "x": 8216.5,
+   "y": 1630.0,
+   "r": 30.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "TheSorrow @boss表 (8236,1650)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 75,
+   "key": "BlackKnight",
+   "keys": [
+    "BlackKnight"
+   ],
+   "label": "黑骑士",
+   "x": 2282.0,
+   "y": 1650.0,
+   "r": 30.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 76,
+   "key": "MourningWood",
+   "keys": [
+    "MourningWood",
+    "MourningWood"
+   ],
+   "label": "哀木",
+   "x": 7177.0,
+   "y": 1650.0,
+   "r": 35.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：用户指定 SHM(卓后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 77,
+   "key": "SkeletronHead",
+   "keys": [
+    "SkeletronHead"
+   ],
+   "label": "骷髅王",
+   "x": 5563.0,
+   "y": 1676.0,
+   "r": 18.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "SkeletronHead @boss表 (4979,1404)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 78,
+   "key": "EarthFiendLich",
+   "keys": [
+    "EarthFiendLich"
+   ],
+   "label": "大地恶魔巫妖王",
+   "x": 3152.0,
+   "y": 1685.0,
+   "r": 40.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "EarthFiendLich @boss表(remix) (3152,1696)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 79,
+   "key": "Artorias",
+   "keys": [
+    "Artorias"
+   ],
+   "label": "亚尔特留斯",
+   "x": 5344.0,
+   "y": 1692.0,
+   "r": 18.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "Artorias @boss表 (5342,1694)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 80,
+   "key": "WaterFiendKraken",
+   "keys": [
+    "WaterFiendKraken"
+   ],
+   "label": "水之恶魔克拉肯",
+   "x": 1821.0,
+   "y": 1702.0,
+   "r": 30.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "WaterFiendKraken @boss表 (1814,1711)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 81,
+   "key": "JungleWyvernHead",
+   "keys": [
+    "JungleWyvernHead"
+   ],
+   "label": "古林飞龙",
+   "x": 4331.0,
+   "y": 1713.0,
+   "r": 18.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "JungleWyvernHead @boss表 (4330,1740)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 82,
+   "key": "IceQueen",
+   "keys": [
+    "IceQueen"
+   ],
+   "label": "冰雪女王",
+   "x": 7635.0,
+   "y": 1735.0,
+   "r": 65.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 83,
+   "key": "BlackKnight",
+   "keys": [
+    "BlackKnight"
+   ],
+   "label": "黑骑士",
+   "x": 4508.0,
+   "y": 1745.0,
+   "r": 20.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "第五轮：83 黑骑士是肉前"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 86,
+   "key": "DungeonGuardian",
+   "keys": [
+    "DungeonGuardian"
+   ],
+   "label": "地牢守卫",
+   "x": 4228.0,
+   "y": 1800.0,
+   "r": 20.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：用户指定 PM(肉前)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 87,
+   "key": "AncientDemon",
+   "keys": [
+    "AncientDemon"
+   ],
+   "label": "渎遗恶魔",
+   "x": 5317.0,
+   "y": 1800.0,
+   "r": 25.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "第四轮：渎遗恶魔是肉前",
+   "also": [
+    "AncientDemon @boss表 (5313,1819)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 88,
+   "key": "Witchking",
+   "keys": [
+    "Witchking"
+   ],
+   "label": "巫师王",
+   "x": 2487.0,
+   "y": 1803.0,
+   "r": 30.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "Witchking @boss表(remix) (2490,1804)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 89,
+   "key": "TheRage",
+   "keys": [
+    "TheRage"
+   ],
+   "label": "熔火飞鸟—「愤怒」",
+   "x": 7000.0,
+   "y": 1845.0,
+   "r": 30.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "TheRage @boss表 (7000,1850)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 90,
+   "key": "DarkCloud",
+   "keys": [
+    "DarkCloud"
+   ],
+   "label": "堕渊瑞德",
+   "x": 6500.0,
+   "y": 1858.0,
+   "r": 50.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "DarkCloud @boss表(remix) (6500,1875)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 92,
+   "key": "AbysmalOolacileSorcerer",
+   "keys": [
+    "AbysmalOolacileSorcerer"
+   ],
+   "label": "堕渊乌拉席露巫师",
+   "x": 8239.0,
+   "y": 1870.0,
+   "r": 40.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "AbysmalOolacileSorcerer @boss表(remix) (8234,1875)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 93,
+   "key": "AncientDemonOfTheAbyss",
+   "keys": [
+    "AncientDemonOfTheAbyss"
+   ],
+   "label": "渊古恶魔",
+   "x": 2382.0,
+   "y": 1882.0,
+   "r": 25.0,
+   "era": "SuperHardmode",
+   "color": [
+    255,
+    0,
+    0
+   ],
+   "stroke": null,
+   "note": "阶段由用户指定：SHM(卓后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 94,
+   "key": "MourningWood",
+   "keys": [
+    "MourningWood"
+   ],
+   "label": "哀木",
+   "x": 90.0,
+   "y": 1893.0,
+   "r": 30.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：SHM(卓后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 95,
+   "key": "OolacileKnight",
+   "keys": [
+    "OolacileKnight"
+   ],
+   "label": "乌拉席露骑士",
+   "x": 1578.0,
+   "y": 1895.0,
+   "r": 25.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "阶段由用户指定：SHM(卓后)"
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 96,
+   "key": "MarilithIntro",
+   "keys": [
+    "MarilithIntro"
+   ],
+   "label": "火焰恶魔马瑞丽斯",
+   "x": 305.0,
+   "y": 1914.0,
+   "r": 100.0,
+   "era": "SuperHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "",
+   "also": [
+    "FireFiendMarilith @boss表(remix) (305,1923)"
+   ]
+  },
+  {
+   "kind": "event",
+   "src": "事件",
+   "idx": 97,
+   "key": "EaterofWorldsHead",
+   "keys": [
+    "EaterofWorldsHead",
+    "EaterofWorldsHead"
+   ],
+   "label": "双子世吞",
+   "x": 3245.0,
+   "y": 1215.0,
+   "r": 18.0,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": "用户补充：漏掉的双子世吞；一次性同杀两条世吞掉元素碎片"
+  },
+  {
+   "kind": "table",
+   "src": "boss表",
+   "key": "BrainofCthulhu",
+   "keys": [
+    "BrainofCthulhu"
+   ],
+   "label": "克苏鲁之脑",
+   "x": 3044.0,
+   "y": 904.0,
+   "r": 30,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "table",
+   "src": "boss表",
+   "key": "WallofFlesh",
+   "keys": [
+    "WallofFlesh"
+   ],
+   "label": "血肉之墙",
+   "x": 3398.0,
+   "y": 1827.0,
+   "r": 30,
+   "era": "PreHardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "table",
+   "src": "boss表+用户改点",
+   "key": "TheDestroyer",
+   "keys": [
+    "TheDestroyer"
+   ],
+   "label": "毁灭者",
+   "x": 2109.0,
+   "y": 825.0,
+   "r": 30,
+   "era": "Hardmode",
+   "color": [
+    0,
+    240,
+    0
+   ],
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "table",
+   "src": "boss表",
+   "key": "TheMachine",
+   "keys": [
+    "TheMachine"
+   ],
+   "label": "机械旧日支配者",
+   "x": 5066.0,
+   "y": 1056.0,
+   "r": 30,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "table",
+   "src": "boss表",
+   "key": "Plantera",
+   "keys": [
+    "Plantera"
+   ],
+   "label": "世纪之花",
+   "x": 5828.0,
+   "y": 1746.0,
+   "r": 30,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "table",
+   "src": "boss表",
+   "key": "Golem",
+   "keys": [
+    "Golem"
+   ],
+   "label": "石巨人",
+   "x": 6792.0,
+   "y": 1628.0,
+   "r": 30,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "table",
+   "src": "boss表",
+   "key": "Attraidies",
+   "keys": [
+    "Attraidies"
+   ],
+   "label": "阿卓迪斯",
+   "x": 1401.0,
+   "y": 307.0,
+   "r": 30,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": ""
+  },
+  {
+   "kind": "extra",
+   "src": "天界塔",
+   "key": "SolarPillar",
+   "keys": [
+    "SolarPillar"
+   ],
+   "label": "日耀柱",
+   "x": 2159.0,
+   "y": 329.0,
+   "r": 48.0,
+   "era": "SuperHardmode",
+   "color": [
+    255,
+    120,
+    30
+   ],
+   "stroke": null,
+   "note": "天界塔·日耀独石柱：0.16.4 重构世界方块 (2158-2159,328-330)，样式3=日耀；靠近激活的独石柱触发（需卓后）"
+  },
+  {
+   "kind": "extra",
+   "src": "天界塔",
+   "key": "NebulaPillar",
+   "keys": [
+    "NebulaPillar"
+   ],
+   "label": "星云柱",
+   "x": 929.0,
+   "y": 440.0,
+   "r": 48.0,
+   "era": "SuperHardmode",
+   "color": [
+    200,
+    95,
+    255
+   ],
+   "stroke": null,
+   "note": "天界塔·星云独石柱：0.16.4 重构世界方块 (928-929,439-441)，样式1=星云；靠近激活的独石柱触发（需卓后）"
+  },
+  {
+   "kind": "extra",
+   "src": "天界塔",
+   "key": "StardustPillar",
+   "keys": [
+    "StardustPillar"
+   ],
+   "label": "星尘柱",
+   "x": 7692.0,
+   "y": 362.0,
+   "r": 48.0,
+   "era": "SuperHardmode",
+   "color": [
+    80,
+    175,
+    255
+   ],
+   "stroke": null,
+   "note": "天界塔·星尘独石柱：0.16.4 重构世界方块 (7691-7692,361-363)，样式2=星尘；靠近激活的独石柱触发（需卓后）"
+  },
+  {
+   "kind": "extra",
+   "src": "天界塔",
+   "key": "VortexPillar",
+   "keys": [
+    "VortexPillar"
+   ],
+   "label": "星璇柱",
+   "x": 5412.0,
+   "y": 437.0,
+   "r": 48.0,
+   "era": "SuperHardmode",
+   "color": [
+    0,
+    195,
+    170
+   ],
+   "stroke": null,
+   "note": "天界塔·星璇独石柱：0.16.4 重构世界方块 (5411-5412,436-438)，样式0=星璇；靠近激活的独石柱触发（需卓后）"
+  },
+  {
+   "kind": "extra",
+   "src": "测试版额外",
+   "key": "OldOneArmy",
+   "keys": [
+    "OldOneArmy"
+   ],
+   "label": "撒旦军团",
+   "x": 5466.0,
+   "y": 740.0,
+   "r": 48.0,
+   "era": "PreHardmode",
+   "color": [
+    240,
+    0,
+    0
+   ],
+   "stroke": null,
+   "note": "测试版额外事件圈；重构世界场地结构 (5464-5468,738-741)，测试版原为 5376,920"
+  },
+  {
+   "kind": "extra",
+   "src": "测试版额外",
+   "key": "TorchGod",
+   "keys": [
+    "TorchGod"
+   ],
+   "label": "火把神",
+   "x": 3006.0,
+   "y": 1050.0,
+   "r": 48.0,
+   "era": "PreHardmode",
+   "color": [
+    240,
+    240,
+    240
+   ],
+   "stroke": null,
+   "note": "测试版额外事件圈；重构世界 100 支火把簇 (3006,1050)，测试版原为 3006,1250"
+  },
+  {
+   "kind": "extra",
+   "src": "用户指定",
+   "key": "PirateInvasion",
+   "keys": [
+    "PirateInvasion"
+   ],
+   "label": "海盗入侵",
+   "x": 257.0,
+   "y": 823.0,
+   "r": 40.0,
+   "era": "Hardmode",
+   "color": null,
+   "stroke": null,
+   "note": "用户指定：肉后海盗入侵 (257,823)"
+  },
+  {
+   "kind": "extra",
+   "src": "用户指定",
+   "key": "TwinEyes",
+   "keys": [
+    "TwinEyes"
+   ],
+   "label": "双子魔眼",
+   "x": 2884.0,
+   "y": 236.0,
+   "r": 24.0,
+   "era": "Hardmode",
+   "color": [
+    0,
+    240,
+    240
+   ],
+   "stroke": null,
+   "note": "用户指定：与三子魔眼 (2884,236) 位置重合（双子魔眼是刷的；三子魔眼建议在此打、召唤物也在此领取）；用更小、异色框区分"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 # The Story of Red Cloud · 离线攻略地图
 
-> **地图版本说明**：当前发布的是测试版模组的冒险地图（1.7.11）攻略。正式版模组（0.16.4）的重构版地图也做过攻略（旧归档，未加入掉落物）；正式版模组的原版地图没有做。
+> **地图版本说明**：当前发布的是测试版模组的冒险地图（1.7.11）攻略。正式版模组（0.16.4）的重构版地图也做过攻略（见 [`remix-guide-wip/`](remix-guide-wip/)，半成品、未加入掉落物）；正式版模组的原版地图没有做。
 
 > **最快使用方式**：直接打开单文件离线版 [`redcloud-guide/export/redcloud-guide-single.html`](redcloud-guide/export/redcloud-guide-single.html)（在 GitHub 页面点 Raw / 下载按钮保存后双击，用浏览器打开即可，无需安装或联网）。
 > **在线访问**：<https://cshco3.github.io/tsorc_mapGuide/>　**离线下载**：[Releases](https://github.com/CsHCO3/tsorc_mapGuide/releases)
@@ -49,6 +49,7 @@
 | `event-map-overlay/` | 事件圈渲染与 Boss 掉落上游（脚本、`boss_drops.json`、`map_overrides.json`；文档在 `doc/`） | 维护中 |
 | `external/tsorcRevamp-1.4.4-tracked/` | tsorcRevamp 官方源码（Git submodule → `https://github.com/Zeodexic/tsorcRevamp.git`，分支 `1.4.4-tracked`，锁定 commit `ca0cf628`） | 第三方只读 |
 | `external/TerraMap/` | TerraMap 官方仓库（Git submodule → `https://github.com/TerraMap/terramap.github.io.git`，`main`，锁定 commit `19ef83a`） | 第三方只读 |
+| `remix-guide-wip/` | 正式版模组（0.16.4）重构版地图的旧攻略站（半成品，未加入 Boss 掉落物，不再继续优化；可直接打开 `index.html` 或 `export/redcloud-guide-0164-single.html`） | 归档 |
 | `doc/` | 交接、统计与设计文档（`HANDOFF.md`、`MAP_NOTES.md`、`BOSS掉落统计_专家魂模式.md` 等），以及 README 截图 `doc/images/` | 文档 |
 
 底图由 TerraMap 导出的 1.7.11 世界地图提供（`redcloud-guide/tools/versions/1.7.11/basemap.png`，构建时拷贝为 `assets/basemap.png`）。
@@ -58,7 +59,7 @@
 
 - Python 3.9+（推荐 3.12；已在 Python 3.12.10 测试）：实际下限来自 `numpy>=2.0`（需 Python 3.9+）与 `Pillow>=10`（需 Python 3.10+）。`requirements.txt` 的版本范围会按解释器自动选择兼容版本；安装：`python -m pip install -r requirements.txt`。
 - Node 24：只用于 `node --check` 检查前端语法，以及可选的 TerraMap 渲染脚本；攻略站运行期零依赖。
-- `.gitignore` 位于仓库根：忽略本地归档 `remix-guide-wip/`、历史探针与 `*0164*` 等中间产物、手动导出的 `export/*.png`、游戏存档类 `*.wld` / `*.twld`、Python 缓存、Node `node_modules/` 及本地杂项；`external/` 由 `.gitmodules` 管理，不再忽略。
+- `.gitignore` 位于仓库根：忽略历史探针与 `*0164*` 等中间产物、手动导出的 `export/*.png`、游戏存档类 `*.wld` / `*.twld`、Python 缓存、Node `node_modules/` 及本地杂项；`external/` 由 `.gitmodules` 管理，不再忽略。
 - 可选环境变量（换机器或搬仓库时覆盖）：`REDCLOUD_WS`、`REDCLOUD_REPO`、`REDCLOUD_OVERLAY`、`REDCLOUD_TERRAMAP`、`REDCLOUD_GAME_ROOT`、`REDCLOUD_BASEMAP`。
 - 历史探针脚本 `redcloud-guide/tools/_*.py` 以及 `*_0164.*` 等中间产物属于早期轮次，不参与当前构建管线，保留本地并由 `.gitignore` 排除。
 
@@ -101,5 +102,5 @@ python event-map-overlay\selftest.py
 - **第三方仓库（Git submodule）**：
   - `external/tsorcRevamp-1.4.4-tracked` → `https://github.com/Zeodexic/tsorcRevamp.git`（分支 `1.4.4-tracked`，锁定 commit `ca0cf628`）。
   - `external/TerraMap` → `https://github.com/TerraMap/terramap.github.io.git`（分支 `main`，锁定 commit `19ef83a`）。
-- **未纳入仓库**：本地归档、历史探针与 0.16.4 中间产物、游戏存档 `*.wld` / `*.twld`、手动导出的 `export/*.png`（均由 `.gitignore` 排除）。构建所需的其余二进制数据随仓库以普通 Git 提交，未使用 Git LFS。
+- **未纳入仓库**：历史探针与 0.16.4 中间产物、游戏存档 `*.wld` / `*.twld`、手动导出的 `export/*.png`（均由 `.gitignore` 排除）。构建所需的其余二进制数据随仓库以普通 Git 提交，未使用 Git LFS。
 - **许可与第三方声明**：自制部分为 GPL-3.0，见 [`LICENSE`](LICENSE)；第三方署名与许可见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。

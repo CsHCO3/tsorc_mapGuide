@@ -2,7 +2,7 @@
 
 # The Story of Red Cloud · Offline Guide Map
 
-> **Map scope**: This guide covers the test-version mod's adventure map (1.7.11). A guide for the official-release mod's (0.16.4) remix map was also made earlier (old archive, without drops); the official-release mod's original map has not been covered.
+> **Map scope**: This guide covers the test-version mod's adventure map (1.7.11). A guide for the official-release mod's (0.16.4) remix map was also made earlier (see [`remix-guide-wip/`](remix-guide-wip/), work in progress and without drops); the official-release mod's original map has not been covered.
 
 > **Fastest way to use**: open the single-file offline build [`redcloud-guide/export/redcloud-guide-single.html`](redcloud-guide/export/redcloud-guide-single.html) (click Raw / download on GitHub, then double-click the saved file to open it in a browser; nothing to install, no network needed).
 > **Online**: <https://cshco3.github.io/tsorc_mapGuide/>　**Offline download**: [Releases](https://github.com/CsHCO3/tsorc_mapGuide/releases)
@@ -49,6 +49,7 @@ to obtain the active mod list (override with `REDCLOUD_GAME_ROOT`); save files a
 | `event-map-overlay/` | Event-circle renderer and Boss drop upstream (scripts, `boss_drops.json`, `map_overrides.json`; docs in `doc/`) | Maintained |
 | `external/tsorcRevamp-1.4.4-tracked/` | tsorcRevamp source (Git submodule → `https://github.com/Zeodexic/tsorcRevamp.git`, branch `1.4.4-tracked`, pinned at commit `ca0cf628`) | Third-party, read-only |
 | `external/TerraMap/` | TerraMap sources (Git submodule → `https://github.com/TerraMap/terramap.github.io.git`, `main`, pinned at commit `19ef83a`) | Third-party, read-only |
+| `remix-guide-wip/` | Old guide site for the official-release mod's (0.16.4) remix map (work in progress, no boss drops, no longer maintained; open `index.html` or `export/redcloud-guide-0164-single.html`) | Archived |
 | `doc/` | Handoff, statistics and design docs (`HANDOFF.md`, `MAP_NOTES.md`, `BOSS掉落统计_专家魂模式.md`, etc.) plus README screenshots in `doc/images/` | Docs |
 
 The basemap comes from the TerraMap-exported 1.7.11 world map (`redcloud-guide/tools/versions/1.7.11/basemap.png`, copied to `assets/basemap.png` during the build).
@@ -58,7 +59,7 @@ Event-circle rendering optionally reads `tModLoader/Worlds/*.wld/.twld` from the
 
 - Python 3.9+ (3.12 recommended; tested on Python 3.12.10): the practical floor comes from `numpy>=2.0` (Python 3.9+) and `Pillow>=10` (Python 3.10+). The ranges in `requirements.txt` let pip pick versions compatible with the interpreter. Install with `python -m pip install -r requirements.txt`.
 - Node 24: used only for `node --check` front-end syntax checks and optional TerraMap render scripts; the guide site itself has zero runtime dependencies.
-- `.gitignore` lives at the repository root: it ignores the local archive `remix-guide-wip/`, historical probes and `*0164*` intermediates, manually exported `export/*.png`, world saves `*.wld` / `*.twld`, Python caches, Node `node_modules/`, and local OS/editor junk; `external/` is managed by `.gitmodules` instead of being ignored.
+- `.gitignore` lives at the repository root: it ignores historical probes and `*0164*` intermediates, manually exported `export/*.png`, world saves `*.wld` / `*.twld`, Python caches, Node `node_modules/`, and local OS/editor junk; `external/` is managed by `.gitmodules` instead of being ignored.
 - Optional environment overrides (for moving machines or repositories): `REDCLOUD_WS`, `REDCLOUD_REPO`, `REDCLOUD_OVERLAY`, `REDCLOUD_TERRAMAP`, `REDCLOUD_GAME_ROOT`, `REDCLOUD_BASEMAP`.
 - Historical probe scripts `redcloud-guide/tools/_*.py` and `*_0164.*` intermediates belong to earlier rounds; they are not part of the active build pipeline and are kept locally but excluded by `.gitignore`.
 
@@ -101,5 +102,5 @@ This repository is published on GitHub: <https://github.com/CsHCO3/tsorc_mapGuid
 - **Third-party repositories (Git submodules)**:
   - `external/tsorcRevamp-1.4.4-tracked` → `https://github.com/Zeodexic/tsorcRevamp.git` (branch `1.4.4-tracked`, pinned at `ca0cf628`).
   - `external/TerraMap` → `https://github.com/TerraMap/terramap.github.io.git` (branch `main`, pinned at `19ef83a`).
-- **Not included in the repository**: local archives, historical probes and 0.16.4 intermediates, game saves `*.wld` / `*.twld`, and manually exported `export/*.png` screenshots (all excluded by `.gitignore`). The remaining binary data needed for builds is committed with plain Git; Git LFS is not used.
+- **Not included in the repository**: historical probes and 0.16.4 intermediates, game saves `*.wld` / `*.twld`, and manually exported `export/*.png` screenshots (all excluded by `.gitignore`). The remaining binary data needed for builds is committed with plain Git; Git LFS is not used.
 - **License and third-party notices**: our own work is GPL-3.0 (see [`LICENSE`](LICENSE)); third-party attribution and licenses are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

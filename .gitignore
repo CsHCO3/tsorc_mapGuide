@@ -28,7 +28,6 @@ pnpm-debug.log*
 *.old
 
 # --- local archive / historical probes (kept locally, not published) ---
-/remix-guide-wip/
 /redcloud-guide/tools/_*
 /redcloud-guide/tools/*0164*
 /redcloud-guide/tools/*remix*
