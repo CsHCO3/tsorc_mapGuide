@@ -2,6 +2,8 @@
 
 # The Story of Red Cloud · Offline Guide Map
 
+> **Fastest way to use**: open the single-file offline build [`redcloud-guide/export/redcloud-guide-single.html`](redcloud-guide/export/redcloud-guide-single.html) (click Raw / download on GitHub, then double-click the saved file to open it in a browser; nothing to install, no network needed).
+
 This repository contains only our own offline guide site and data build tools; it does not include the Terraria game itself, tsorcRevamp sources or game saves.
 During development the repository sits inside the Terraria game directory (usually `C:/Users/<user>/Documents/My Games/Terraria`), and that game directory
 (`Players/`, `Worlds/`, `ResourcePacks/`, `tModLoader/`, `config.json`, `favorites.json`, `input profiles.json`) is never versioned.
