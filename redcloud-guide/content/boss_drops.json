@@ -1,0 +1,976 @@
+{
+  "_comment": "Boss drops from doc/BOSS掉落统计_专家魂模式.md. Bindings attach drops to existing boss circles; sources are search/detail-only entries.",
+  "meta": {
+    "article": "tsorcRevamp Boss / 精英怪首杀掉落图鉴（专家 + 失火者/受诅咒）",
+    "scope": "只统计专家难度 + 失火者模式（受诅咒模式在代码里共用 SoulsMode，结果相同）；不统计经典模式。已排除当前不在游戏里的 AbyssalNinja、Faraam、NamelessKing。绝对死神（TrueDeath）与死神（Death）共用一个 DeathBag，合并记为「死神」。",
+    "source": "doc/BOSS掉落统计_专家魂模式.md（模组仓库 ca0cf62 / v0.16.4，记录时间 2026-12-27）",
+    "mechanics": "专家宝藏袋由 BossExtras 决定：FirstBagRule 每个角色每种袋子只给一次耐力容器（不要求魂模式），FirstBagCursedRule 还要求魂模式（元素瓶碎片、崇高骨尘、灵魂容器）。没有袋子的怪走任意难度首杀、精英首杀或剧情首胜。英雄证章是死神（DeathBag）宝藏袋的固定内容；世界符文来自火把神事件（TorchGodsFavor，×1）与黑骑士入侵事件 (3897,1419) 的额外掉落（×4）。",
+    "totals": "全打满：崇高骨尘 12；元素瓶碎片 9（+双子世吞事件 1＝10）；耐力容器 29（+地图悬挂骷髅 1＝30）；灵魂容器 2（飞龙法师与卓后飞龙法师各 1）；英雄证章 1（死神）；世界符文 5（火把神 1 + 黑骑士入侵事件 4）。"
+  },
+  "bindings": [
+    {
+      "k": "KingSlime",
+      "x": 3631,
+      "y": 785,
+      "sources": [
+        {
+          "zh": "史莱姆王",
+          "en": "KingSlime",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "BrainofCthulhu",
+      "x": 5348,
+      "y": 1290,
+      "sources": [
+        {
+          "zh": "克苏鲁之脑",
+          "en": "BrainofCthulhu",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "EaterofWorldsHead",
+      "x": 3633,
+      "y": 1196,
+      "sources": [
+        {
+          "zh": "世界吞噬者",
+          "en": "EaterofWorldsHead",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "WallofFlesh",
+      "x": 3400,
+      "y": 2222,
+      "sources": [
+        {
+          "zh": "血肉之墙",
+          "en": "WallofFlesh",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Pinwheel",
+      "x": 4139,
+      "y": 1123,
+      "sources": [
+        {
+          "zh": "三焱家族",
+          "en": "Pinwheel",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ],
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "VesselOfSouls",
+      "x": 3900,
+      "y": 1338,
+      "sources": [
+        {
+          "zh": "VesselOfSouls",
+          "en": "VesselOfSouls",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ],
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Deerclops",
+      "sources": [
+        {
+          "zh": "先祖之灵",
+          "en": "AncestralSpirit",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Slogra",
+      "x": 6192,
+      "y": 1467,
+      "sources": [
+        {
+          "zh": "斯洛格拉-迷失的深渊魂灵",
+          "en": "Slogra",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        },
+        {
+          "zh": "盖波",
+          "en": "Gaibon",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "JungleWyvernHead",
+      "x": 4331,
+      "y": 1913,
+      "sources": [
+        {
+          "zh": "古林飞龙",
+          "en": "JungleWyvernHead",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "OolacileDemon",
+      "x": 5652,
+      "y": 1171,
+      "sources": [
+        {
+          "zh": "乌拉席露恶魔",
+          "en": "OolacileDemon",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "DefiledDemon",
+      "x": 5317,
+      "y": 2000,
+      "sources": [
+        {
+          "zh": "渎遗恶魔",
+          "en": "DefiledDemon / AncientDemonBag",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "GravelordNito",
+      "x": 4979,
+      "y": 1597,
+      "sources": [
+        {
+          "zh": "冢王奥斯里克",
+          "en": "GravelordNito",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "RedKnight",
+      "x": 3287,
+      "y": 695,
+      "sources": [
+        {
+          "zh": "红骑士",
+          "en": "RedKnight",
+          "how": "任意难度首杀",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "OwlFather",
+      "x": 5473,
+      "y": 1040,
+      "sources": [
+        {
+          "zh": "OwlFather",
+          "en": "OwlFather",
+          "how": "任意难度首杀",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "StuddedLeatherWarrior",
+      "x": 3674,
+      "y": 989,
+      "sources": [
+        {
+          "zh": "StuddedLeatherWarrior",
+          "en": "StuddedLeatherWarrior",
+          "how": "精英首杀",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "DreadWraith",
+      "x": 4169,
+      "y": 2126,
+      "sources": [
+        {
+          "zh": "DreadWraith",
+          "en": "DreadWraith",
+          "how": "精英首杀",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Blaidd",
+      "x": 5344,
+      "y": 1892,
+      "sources": [
+        {
+          "zh": "Blaidd",
+          "en": "Blaidd",
+          "how": "精英首杀",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "BlackNinja",
+      "x": 3983,
+      "y": 1119,
+      "sources": [
+        {
+          "zh": "BlackNinja",
+          "en": "BlackNinja",
+          "how": "精英首杀",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "LeonhardPhase1",
+      "x": 3314,
+      "y": 555,
+      "sources": [
+        {
+          "zh": "李奥纳德",
+          "en": "LeonhardPhase1",
+          "how": "剧情首胜",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "TheDestroyer",
+      "x": 2096,
+      "y": 1045,
+      "sources": [
+        {
+          "zh": "毁灭者",
+          "en": "TheDestroyer",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Plantera",
+      "x": 5828,
+      "y": 1971,
+      "sources": [
+        {
+          "zh": "世纪之花",
+          "en": "Plantera",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "QueenSlimeBoss",
+      "x": 7059,
+      "y": 1489,
+      "sources": [
+        {
+          "zh": "史莱姆女王",
+          "en": "QueenSlimeBoss",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "TheRage",
+      "x": 6728,
+      "y": 2264,
+      "sources": [
+        {
+          "zh": "熔火飞鸟—「愤怒」",
+          "en": "TheRage",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "AttraidiesApparition",
+      "x": 8216,
+      "y": 1830,
+      "sources": [
+        {
+          "zh": "寒霜飞鸟—「悲伤」",
+          "en": "TheSorrow",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "TheHunter",
+      "x": 296,
+      "y": 1760,
+      "sources": [
+        {
+          "zh": "茂林飞鸟—「猎手」",
+          "en": "TheHunter",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "TheMachine",
+      "x": 5065,
+      "y": 1210,
+      "sources": [
+        {
+          "zh": "旧日机械支配者",
+          "en": "TheMachine",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Retinazer",
+      "x": 2883,
+      "y": 411,
+      "sources": [
+        {
+          "zh": "耀翳眼",
+          "en": "Cataluminance",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Death",
+      "x": 288,
+      "y": 227,
+      "sources": [
+        {
+          "zh": "「死神」",
+          "en": "Death",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ],
+            [
+              "英雄证章",
+              "HerosCrestItem",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "AttraidiesIllusion",
+      "x": 1400,
+      "y": 500,
+      "sources": [
+        {
+          "zh": "夺心魔王幻象",
+          "en": "BrokenOkiku",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        },
+        {
+          "zh": "阿卓迪斯",
+          "en": "Attraidies",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "HeroofLumelia",
+      "x": 2161,
+      "y": 781,
+      "sources": [
+        {
+          "zh": "鲁米利亚的英雄",
+          "en": "HeroofLumelia",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "SerrisHead",
+      "x": 1136,
+      "y": 1156,
+      "sources": [
+        {
+          "zh": "「赛里斯X型」",
+          "en": "SerrisX",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "ShadowNinja",
+      "x": 6722,
+      "y": 1155,
+      "sources": [
+        {
+          "zh": "ShadowNinja",
+          "en": "ShadowNinja",
+          "how": "精英首杀",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "CursedDragon",
+      "x": 1006,
+      "y": 727,
+      "sources": [
+        {
+          "zh": "CursedDragon",
+          "en": "CursedDragon",
+          "how": "任意难度首杀",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ],
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Kraken",
+      "x": 1821,
+      "y": 1902,
+      "sources": [
+        {
+          "zh": "克拉肯",
+          "en": "Kraken",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ],
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "MarilithIntro",
+      "x": 3235,
+      "y": 1970,
+      "sources": [
+        {
+          "zh": "火焰恶魔马瑞丽斯",
+          "en": "MarilithIntro",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ],
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Nahdir",
+      "x": 364,
+      "y": 2297,
+      "sources": [
+        {
+          "zh": "纳迪尔",
+          "en": "Nahdir",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Chaos",
+      "x": 6415,
+      "y": 2288,
+      "sources": [
+        {
+          "zh": "混沌",
+          "en": "Chaos",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "WyvernMage",
+      "x": 7192,
+      "y": 564,
+      "sources": [
+        {
+          "zh": "飞龙法师",
+          "en": "WyvernMage",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "灵魂容器",
+              "SoulVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "WyvernMageShadow",
+      "x": 6432,
+      "y": 396,
+      "sources": [
+        {
+          "zh": "飞龙法师堕魂—渊影",
+          "en": "WyvernMageShadow",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ],
+            [
+              "灵魂容器",
+              "SoulVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "SeathTheScalelessHead",
+      "x": 7737,
+      "y": 1746,
+      "sources": [
+        {
+          "zh": "无鳞的冰龙—希斯",
+          "en": "SeathTheScalelessHead",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "崇高骨尘",
+              "SublimeBoneDust",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "GreatSerpentHead",
+      "x": 5221,
+      "y": 1506,
+      "sources": [
+        {
+          "zh": "大蟒蛇",
+          "en": "GreatSerpentHead",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "Artorias",
+      "x": 6053,
+      "y": 2094,
+      "sources": [
+        {
+          "zh": "亚尔特留斯",
+          "en": "Artorias",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "TorchGod",
+      "x": 3006,
+      "y": 1250,
+      "sources": [
+        {
+          "zh": "火把神",
+          "en": "TorchGod",
+          "how": "事件替换",
+          "drops": [
+            [
+              "世界符文",
+              "WorldRune",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "BlackKnight",
+      "x": 3897,
+      "y": 1419,
+      "sources": [
+        {
+          "zh": "黑骑士",
+          "en": "BlackKnight",
+          "how": "入侵事件额外掉落",
+          "drops": [
+            [
+              "世界符文",
+              "WorldRune",
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "DukeFishron",
+      "x": 500,
+      "y": 1000,
+      "sources": [
+        {
+          "zh": "猪龙鱼公爵",
+          "en": "DukeFishron",
+          "how": "宝藏袋",
+          "drops": [
+            [
+              "耐力容器",
+              "StaminaVessel",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "k": "TwinEoWFight",
+      "x": 3245,
+      "y": 1404,
+      "sources": [
+        {
+          "zh": "双子世吞",
+          "en": "TwinEaters / TwinEoWFight / 双子吞噬者",
+          "how": "一次性同时击杀 2 条世吞",
+          "drops": [
+            [
+              "元素瓶碎片",
+              "EstusFlaskShard",
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "zh": "机械骷髅王",
+      "en": "SkeletronPrime",
+      "era": "Hardmode",
+      "how": "宝藏袋",
+      "note": "机械骷髅王不存在于此地图（冒险地图没有对应事件圈，SkeletronPrimeEvent 仅 Remix 世界触发）；仅作掉落资料搜索，不在地图上标记。",
+      "drops": [
+        [
+          "崇高骨尘",
+          "SublimeBoneDust",
+          1
+        ]
+      ]
+    },
+    {
+      "zh": "悬挂骷髅地窖",
+      "en": "HangingSkullCache",
+      "era": "PreHardmode",
+      "how": "地图拾取",
+      "x": 3541,
+      "y": 1442,
+      "search": false,
+      "note": "FireLurker 竞技场左侧洞穴的悬挂骷髅地窖，已作为隐藏要素（悬挂骷髅）标记，可从该处取得 1 个耐力容器。",
+      "drops": [
+        [
+          "耐力容器",
+          "StaminaVessel",
+          1
+        ]
+      ]
+    }
+  ]
+}

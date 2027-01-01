@@ -1,0 +1,6518 @@
+{
+  "meta": {
+    "title": "tsorcRevamp 45 个 Boss / 精英怪掉落总表（专家 + 失火者/受诅咒）",
+    "schema_version": 1,
+    "generated_at": "2026-12-28",
+    "repo": "tsorcRevamp-1.4.4-tracked",
+    "commit": "ca0cf62",
+    "mod_version": "v0.16.4",
+    "scope": "测试版（冒险）地图 + 专家难度 + 魂模式（失火者/受诅咒在代码中共用 SoulsMode，结果一致）；只收录该地图可触发的非 Remix 掉落",
+    "counts": {
+      "bosses": 45,
+      "PreHardmode": 20,
+      "Hardmode": 17,
+      "SuperHardmode": 8,
+      "drops": 301,
+      "items": 185
+    },
+    "category_legend": {
+      "boss": "Boss",
+      "elite": "精英",
+      "invader": "入侵者",
+      "special": "剧情/特殊"
+    },
+    "via_legend": {
+      "bag_content": "宝藏袋内物品（仅专家/大师掉袋）",
+      "bag_extra": "宝藏袋附加规则（FirstBagRule / FirstBagCursedRule / 硬核袋附加 PotionOfReturn）",
+      "direct": "NPC 直接掉落规则（ModifyNPCLoot；仅收录专家+魂模式下可触发者）",
+      "on_kill": "OnKill 直接发放（精英首杀 StaminaVessel、KingSlime 显式 Dark Soul 等）",
+      "event_extra": "动态事件完成时额外发放（DynamicEvents.json ExtraLootItemNames/Amounts）",
+      "dialogue": "剧情对话/首胜奖励（LeonhardPhase1）"
+    },
+    "omitted": [
+      "原版宝藏袋的基础内容（仓库不含 Terraria 本体掉落表；9 个原版 Boss 仅收录模组新增/修改部分）",
+      "大师模式专属遗物（MasterModeCommonDrop）",
+      "非专家专属掉落（NonExpertFirstKillRule / Conditions.NotExpert 分支）",
+      "通用 Dark Soul 击杀掉币（DarkSoulNPC：每世界首杀按 NPC.value×魂倍率给 DarkSoulItem，消耗灵魂 1% 通用掉落；未逐条展开；KingSlime 等显式规则、精英 ModifyNPCLoot 里的 DarkSoulItem 已收录）",
+      "钱币/墓碑/普通本体掉落等通用项"
+    ],
+    "notes": [
+      "大蟒蛇（GreatSerpentHead）有 2 个冒险地图触发点：卓后 (1012,721) 掉 OolacileSerpentBag（无耐力容器）；非卓后 (5221,1506) 掉 GreatSerpentBag（含耐力容器）。HTML 地图与覆盖图两处均已标记，掉落绑定在 (5221,1506)。",
+      "Death 与 TrueDeath（绝对死神）共用 DeathBag，合并记为「死神」。",
+      "已排除当前不在游戏里的 AbyssalNinja、Faraam、NamelessKing。",
+      "只收录测试版（冒险）地图可触发的事件：动态事件都要求 OnlyAdventureMapCondition；标注 RemixMapCondition 的事件（三翼联合 3858,1420、Skeletron Prime 1765,1479）已排除，并记录在对应 Boss 的 notes 与 meta.omitted 中。",
+      "FirstBagRule = 每角色首次开启该宝藏袋（bagsOpened 按袋物品 ID 记录）；FirstBagCursedRule = 同时要求 SoulsMode。",
+      "条件键 condition_key 取自源码类名/规则名，便于后续筛选。",
+      "Remix 地图专属额外掉落（不收录）：三翼联合事件 永恒水晶×3、三位一体×4；Skeletron Prime 事件 超级治疗药水×6、永恒水晶×3。"
+    ]
+  },
+  "items": {
+    "Terraria:AdamantiteDrill": {
+      "zh": "精金钻头",
+      "en": "Adamantite Drill",
+      "internal": "AdamantiteDrill",
+      "ns": "Terraria"
+    },
+    "Terraria:AmmoReservationPotion": {
+      "zh": "弹药储备药水",
+      "en": "Ammo Reservation Potion",
+      "internal": "AmmoReservationPotion",
+      "ns": "Terraria"
+    },
+    "Terraria:BoneHelm": {
+      "zh": "骨头头盔",
+      "en": "Bone Helm",
+      "internal": "BoneHelm",
+      "ns": "Terraria"
+    },
+    "Terraria:ChesterPetItem": {
+      "zh": "切斯特",
+      "en": "Chester",
+      "internal": "ChesterPetItem",
+      "ns": "Terraria"
+    },
+    "Terraria:CloudinaBalloon": {
+      "zh": "云朵气球",
+      "en": "Cloud in a Balloon",
+      "internal": "CloudinaBalloon",
+      "ns": "Terraria"
+    },
+    "Terraria:CobaltDrill": {
+      "zh": "钴钻头",
+      "en": "Cobalt Drill",
+      "internal": "CobaltDrill",
+      "ns": "Terraria"
+    },
+    "Terraria:DizzyHat": {
+      "zh": null,
+      "en": "Dizzy Hat",
+      "internal": "DizzyHat",
+      "ns": "Terraria"
+    },
+    "Terraria:DontStarveShaderItem": {
+      "zh": "饥荒",
+      "en": "Don't Starve",
+      "internal": "DontStarveShaderItem",
+      "ns": "Terraria"
+    },
+    "Terraria:Drax": {
+      "zh": "神圣钻头",
+      "en": "Drax",
+      "internal": "Drax",
+      "ns": "Terraria"
+    },
+    "Terraria:EoCShield": {
+      "zh": "克苏鲁护盾",
+      "en": "Shield of Cthulhu",
+      "internal": "EoCShield",
+      "ns": "Terraria"
+    },
+    "Terraria:Eyebrella": {
+      "zh": "眼球伞",
+      "en": "Eyebrella",
+      "internal": "Eyebrella",
+      "ns": "Terraria"
+    },
+    "Terraria:Geode": {
+      "zh": "晶洞",
+      "en": "Geode",
+      "internal": "Geode",
+      "ns": "Terraria"
+    },
+    "Terraria:GoldCoin": {
+      "zh": "金币",
+      "en": "Gold Coin",
+      "internal": "GoldCoin",
+      "ns": "Terraria"
+    },
+    "Terraria:GreaterHealingPotion": {
+      "zh": "强效治疗药水",
+      "en": "Greater Healing Potion",
+      "internal": "GreaterHealingPotion",
+      "ns": "Terraria"
+    },
+    "Terraria:HallowedBar": {
+      "zh": "神圣锭",
+      "en": "Hallowed Bar",
+      "internal": "HallowedBar",
+      "ns": "Terraria"
+    },
+    "Terraria:HarpyWings": {
+      "zh": "鸟妖之翼",
+      "en": "Harpy Wings",
+      "internal": "HarpyWings",
+      "ns": "Terraria"
+    },
+    "Terraria:HermesBoots": {
+      "zh": "赫尔墨斯靴",
+      "en": "Hermes Boots",
+      "internal": "HermesBoots",
+      "ns": "Terraria"
+    },
+    "Terraria:HerosHat": {
+      "zh": "英雄帽",
+      "en": "Hero's Hat",
+      "internal": "HerosHat",
+      "ns": "Terraria"
+    },
+    "Terraria:HerosPants": {
+      "zh": "英雄裤",
+      "en": "Hero's Pants",
+      "internal": "HerosPants",
+      "ns": "Terraria"
+    },
+    "Terraria:HerosShirt": {
+      "zh": "英雄衣",
+      "en": "Hero's Shirt",
+      "internal": "HerosShirt",
+      "ns": "Terraria"
+    },
+    "Terraria:HoundiusShootius": {
+      "zh": null,
+      "en": "Houndius Shootius",
+      "internal": "HoundiusShootius",
+      "ns": "Terraria"
+    },
+    "Terraria:IronskinPotion": {
+      "zh": "铁皮药水",
+      "en": "Ironskin Potion",
+      "internal": "IronskinPotion",
+      "ns": "Terraria"
+    },
+    "Terraria:Katana": {
+      "zh": "武士刀",
+      "en": "Katana",
+      "internal": "Katana",
+      "ns": "Terraria"
+    },
+    "Terraria:LargeAmethyst": {
+      "zh": "大紫晶",
+      "en": "Large Amethyst",
+      "internal": "LargeAmethyst",
+      "ns": "Terraria"
+    },
+    "Terraria:LargeRuby": {
+      "zh": "大红宝石",
+      "en": "Large Ruby",
+      "internal": "LargeRuby",
+      "ns": "Terraria"
+    },
+    "Terraria:LargeSapphire": {
+      "zh": "大蓝宝石",
+      "en": "Large Sapphire",
+      "internal": "LargeSapphire",
+      "ns": "Terraria"
+    },
+    "Terraria:LifeforcePotion": {
+      "zh": "生命力药水",
+      "en": "Lifeforce Potion",
+      "internal": "LifeforcePotion",
+      "ns": "Terraria"
+    },
+    "Terraria:LucyTheAxe": {
+      "zh": "露西斧",
+      "en": "Lucy the Axe",
+      "internal": "LucyTheAxe",
+      "ns": "Terraria"
+    },
+    "Terraria:MechanicalBatteryPiece": {
+      "zh": "机械电池零件",
+      "en": "Mechanical Battery Piece",
+      "internal": "MechanicalBatteryPiece",
+      "ns": "Terraria"
+    },
+    "Terraria:MechanicalWheelPiece": {
+      "zh": "机械车轮片",
+      "en": "Mechanical Wheel Piece",
+      "internal": "MechanicalWheelPiece",
+      "ns": "Terraria"
+    },
+    "Terraria:MoltenPickaxe": {
+      "zh": "熔岩镐",
+      "en": "Molten Pickaxe",
+      "internal": "MoltenPickaxe",
+      "ns": "Terraria"
+    },
+    "Terraria:MysteriousCape": {
+      "zh": "神秘披风",
+      "en": "Mysterious Cape",
+      "internal": "MysteriousCape",
+      "ns": "Terraria"
+    },
+    "Terraria:NinjaHood": {
+      "zh": "忍者头巾",
+      "en": "Ninja Hood",
+      "internal": "NinjaHood",
+      "ns": "Terraria"
+    },
+    "Terraria:NinjaPants": {
+      "zh": "忍者裤",
+      "en": "Ninja Pants",
+      "internal": "NinjaPants",
+      "ns": "Terraria"
+    },
+    "Terraria:NinjaShirt": {
+      "zh": "忍者衣",
+      "en": "Ninja Shirt",
+      "internal": "NinjaShirt",
+      "ns": "Terraria"
+    },
+    "Terraria:ObsidianSkinPotion": {
+      "zh": "黑曜石皮药水",
+      "en": "Obsidian Skin Potion",
+      "internal": "ObsidianSkinPotion",
+      "ns": "Terraria"
+    },
+    "Terraria:PewMaticHorn": {
+      "zh": null,
+      "en": "Pew-matic Horn",
+      "internal": "PewMaticHorn",
+      "ns": "Terraria"
+    },
+    "Terraria:PotionOfReturn": {
+      "zh": "返回药水",
+      "en": "Potion of Return",
+      "internal": "PotionOfReturn",
+      "ns": "Terraria"
+    },
+    "Terraria:RagePotion": {
+      "zh": "怒气药水",
+      "en": "Rage Potion",
+      "internal": "RagePotion",
+      "ns": "Terraria"
+    },
+    "Terraria:RegenerationPotion": {
+      "zh": "再生药水",
+      "en": "Regeneration Potion",
+      "internal": "RegenerationPotion",
+      "ns": "Terraria"
+    },
+    "Terraria:SkeletronMask": {
+      "zh": "骷髅王面具",
+      "en": "Skeletron Mask",
+      "internal": "SkeletronMask",
+      "ns": "Terraria"
+    },
+    "Terraria:SlimySaddle": {
+      "zh": "粘鞍",
+      "en": "Slimy Saddle",
+      "internal": "SlimySaddle",
+      "ns": "Terraria"
+    },
+    "Terraria:SoulofFright": {
+      "zh": "恐惧之魂",
+      "en": "Soul of Fright",
+      "internal": "SoulofFright",
+      "ns": "Terraria"
+    },
+    "Terraria:SoulofSight": {
+      "zh": "视域之魂",
+      "en": "Soul of Sight",
+      "internal": "SoulofSight",
+      "ns": "Terraria"
+    },
+    "Terraria:SpectreGoggles": {
+      "zh": "幽灵护目镜",
+      "en": "Spectre Goggles",
+      "internal": "SpectreGoggles",
+      "ns": "Terraria"
+    },
+    "Terraria:TempleKey": {
+      "zh": "神庙钥匙",
+      "en": "Temple Key",
+      "internal": "TempleKey",
+      "ns": "Terraria"
+    },
+    "Terraria:WallOfFleshGoatMountItem": {
+      "zh": "山羊坐骑",
+      "en": "Goat Mount",
+      "internal": "WallOfFleshGoatMountItem",
+      "ns": "Terraria"
+    },
+    "Terraria:WaterWalkingBoots": {
+      "zh": "水上行走靴",
+      "en": "Water Walking Boots",
+      "internal": "WaterWalkingBoots",
+      "ns": "Terraria"
+    },
+    "Terraria:WeatherPain": {
+      "zh": null,
+      "en": "Weather Pain",
+      "internal": "WeatherPain",
+      "ns": "Terraria"
+    },
+    "Terraria:WillsBreastplate": {
+      "zh": "威尔胸甲",
+      "en": "Will's Breastplate",
+      "internal": "WillsBreastplate",
+      "ns": "Terraria"
+    },
+    "Terraria:WillsLeggings": {
+      "zh": "威尔护腿",
+      "en": "Will's Leggings",
+      "internal": "WillsLeggings",
+      "ns": "Terraria"
+    },
+    "Terraria:WolfMountItem": {
+      "zh": null,
+      "en": "Wolf Mount",
+      "internal": "WolfMountItem",
+      "ns": "Terraria"
+    },
+    "Terraria:WrathPotion": {
+      "zh": "暴怒药水",
+      "en": "Wrath Potion",
+      "internal": "WrathPotion",
+      "ns": "Terraria"
+    },
+    "tsorcRevamp:AbyssalFang": {
+      "zh": null,
+      "en": "Abyssal Fang",
+      "internal": "AbyssalFang",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:AncestralSpiritMask": {
+      "zh": "先祖之灵面具",
+      "en": "Ancestral Spirit Mask",
+      "internal": "AncestralSpiritMask",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:AncestralSpiritTrophy": {
+      "zh": "先祖之灵纪念章",
+      "en": "Ancestral Spirit Trophy",
+      "internal": "AncestralSpiritTrophy",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:AncientFireAxe": {
+      "zh": "枭之巨斧",
+      "en": "Owl's Greataxe",
+      "internal": "AncientFireAxe",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:ArmorDrugPotion": {
+      "zh": "护甲药水",
+      "en": "Armor Drug",
+      "internal": "ArmorDrugPotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:ArrowOfBard": {
+      "zh": "吟游诗人之箭",
+      "en": "Arrow of Bard",
+      "internal": "ArrowOfBard",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:AuraOfDecay": {
+      "zh": "腐败光环",
+      "en": "Aura of Decay",
+      "internal": "AuraOfDecay",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:AuraOfIlluminance": {
+      "zh": "光辉光环",
+      "en": "Aura of Illuminance",
+      "internal": "AuraOfIlluminance",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BandOfCosmicPower": {
+      "zh": "星辉力量手环",
+      "en": "Band of Cosmic Power",
+      "internal": "BandOfCosmicPower",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BarrierRing": {
+      "zh": "壁垒戒指",
+      "en": "Barrier Ring",
+      "internal": "BarrierRing",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BarrowBlade": {
+      "zh": "巴罗之刃",
+      "en": "Barrow Blade",
+      "internal": "BarrowBlade",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BattlefrontPotion": {
+      "zh": "前线药水",
+      "en": "Battlefront Potion",
+      "internal": "BattlefrontPotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BequeathedSoul": {
+      "zh": "遗赠领主冰龙希斯的灵魂碎片",
+      "en": "Bequeathed Lord Soul Shard",
+      "internal": "BequeathedSoul",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BloodbaneRing": {
+      "zh": "血灾戒指",
+      "en": "Bloodbane Ring",
+      "internal": "BloodbaneRing",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BloomShards": {
+      "zh": "绽放碎片",
+      "en": "Bloom Shards",
+      "internal": "BloomShards",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BlueTearstoneRing": {
+      "zh": "蓝泪石戒指",
+      "en": "Blue Tearstone Ring",
+      "internal": "BlueTearstoneRing",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BrokenDualBladedAxe": {
+      "zh": null,
+      "en": "Broken Dual Bladed Axe",
+      "internal": "BrokenDualBladedAxe",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BurningAura": {
+      "zh": "焚寂陨环",
+      "en": "Burning Aura",
+      "internal": "BurningAura",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:BurningStone": {
+      "zh": "焚寂异石",
+      "en": "Burning Stone",
+      "internal": "BurningStone",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:Caltrop": {
+      "zh": null,
+      "en": "Caltrops",
+      "internal": "Caltrop",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CataluminanceTrophy": {
+      "zh": "耀翳眼纪念章",
+      "en": "Cataluminance Trophy",
+      "internal": "CataluminanceTrophy",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:ChloranthyRing": {
+      "zh": "绿花戒指 I",
+      "en": "Chloranthy Ring",
+      "internal": "ChloranthyRing",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CovenantOfArtoriasItem": {
+      "zh": null,
+      "en": "Covenant of Artorias",
+      "internal": "CovenantOfArtoriasItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CrackedDragonStone": {
+      "zh": "碎裂龙之石",
+      "en": "Cracked Dragon Stone",
+      "internal": "CrackedDragonStone",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CrestOfCorruption": {
+      "zh": "腐败之冠",
+      "en": "Crest of Corruption",
+      "internal": "CrestOfCorruption",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CrestOfEarth": {
+      "zh": "大地之冠",
+      "en": "Crest of Earth",
+      "internal": "CrestOfEarth",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CrestOfFire": {
+      "zh": "灼炎之冠",
+      "en": "Crest of Fire",
+      "internal": "CrestOfFire",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CrestOfSky": {
+      "zh": "天空之冠",
+      "en": "Crests of Sky",
+      "internal": "CrestOfSky",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CrestOfSteel": {
+      "zh": "钢铁之冠",
+      "en": "Crest of Steel",
+      "internal": "CrestOfSteel",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CrestOfWater": {
+      "zh": "凝水之冠",
+      "en": "Crest of Water",
+      "internal": "CrestOfWater",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:CrimsonPotion": {
+      "zh": "猩红药水",
+      "en": "Crimson Potion",
+      "internal": "CrimsonPotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DamagedCrystal": {
+      "zh": "破损的水晶",
+      "en": "Damaged Crystal",
+      "internal": "DamagedCrystal",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DamagedFlameNozzle": {
+      "zh": "破损的火焰喷嘴",
+      "en": "Damaged Flame Nozzle",
+      "internal": "DamagedFlameNozzle",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DamagedLaser": {
+      "zh": "破损的激光发射器",
+      "en": "Damaged Laser",
+      "internal": "DamagedLaser",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DamagedMechanicalScrap": {
+      "zh": "损坏的机械废料",
+      "en": "Damaged Mechanical Scrap",
+      "internal": "DamagedMechanicalScrap",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DamagedRemote": {
+      "zh": "破损的遥控器",
+      "en": "Damaged Remote",
+      "internal": "DamagedRemote",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DarkSoulItem": {
+      "zh": null,
+      "en": "Dark Soul",
+      "internal": "DarkSoulItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DarkTridentItem": {
+      "zh": null,
+      "en": "Dark Trident",
+      "internal": "DarkTridentItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DemonDrugPotion": {
+      "zh": "恶魔药水",
+      "en": "Demon Drug",
+      "internal": "DemonDrugPotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DiamondCrusherItem": {
+      "zh": null,
+      "en": "Diamond Crusher",
+      "internal": "DiamondCrusherItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DragonCharm": {
+      "zh": null,
+      "en": "Dragon Charm",
+      "internal": "DragonCharm",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DragonCrestShield": {
+      "zh": "龙纹盾",
+      "en": "Dragon Crest Shield",
+      "internal": "DragonCrestShield",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DragonEssence": {
+      "zh": "龙之真髓",
+      "en": "Dragon Essence",
+      "internal": "DragonEssence",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:DragoonHorn": {
+      "zh": "龙之号角",
+      "en": "Dragoon Horn",
+      "internal": "DragoonHorn",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:ElfinBow": {
+      "zh": "精灵弓",
+      "en": "Elfin Bow",
+      "internal": "ElfinBow",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:EphemeralDust": {
+      "zh": "刹那浮尘",
+      "en": "Ephemeral Dust",
+      "internal": "EphemeralDust",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:EstusFlaskShard": {
+      "zh": "元素瓶碎片",
+      "en": "Estus Flask Shard",
+      "internal": "EstusFlaskShard",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:EstusRing": {
+      "zh": "元素戒指",
+      "en": "Estus Ring",
+      "internal": "EstusRing",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:EyeOfTheGods": {
+      "zh": "众神之目",
+      "en": "Eye of the Gods",
+      "internal": "EyeOfTheGods",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:EyeOfTheHunt": {
+      "zh": null,
+      "en": "Mark of the Hunt",
+      "internal": "EyeOfTheHunt",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:FairyInABottle": {
+      "zh": "瓶中仙子",
+      "en": "Fairy In A Bottle",
+      "internal": "FairyInABottle",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:FieryScale": {
+      "zh": "炽焰甲片",
+      "en": "Fiery Scale",
+      "internal": "FieryScale",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:FireFlask": {
+      "zh": null,
+      "en": "Fire Flask",
+      "internal": "FireFlask",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:FlameOfTheAbyss": {
+      "zh": "深渊之火",
+      "en": "Flame of the Abyss",
+      "internal": "FlameOfTheAbyss",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:ForgottenGaiaSword": {
+      "zh": "盖亚剑",
+      "en": "Gaia Blade",
+      "internal": "ForgottenGaiaSword",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:ForgottenRisingSun": {
+      "zh": "被遗忘的旭日",
+      "en": "Forgotten Rising Sun",
+      "internal": "ForgottenRisingSun",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:GhostWyvernSoul": {
+      "zh": "灵鬼虬龙之魂",
+      "en": "Soul of the Ghost Wyvern",
+      "internal": "GhostWyvernSoul",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:GoldenHairpin": {
+      "zh": "金钗",
+      "en": "Golden Hairpin",
+      "internal": "GoldenHairpin",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:GreatMagicShieldScroll": {
+      "zh": "大魔法盾",
+      "en": "Great Magic Shield",
+      "internal": "GreatMagicShieldScroll",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:GreatSerpentSoul": {
+      "zh": null,
+      "en": "Great Serpent Soul",
+      "internal": "GreatSerpentSoul",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:GreaterRestorationPotion": {
+      "zh": "强效恢复药水",
+      "en": "Greater Restoration Potion",
+      "internal": "GreaterRestorationPotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:GuardianSoul": {
+      "zh": "守护之魂",
+      "en": "Guardian Soul",
+      "internal": "GuardianSoul",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:HeavenPiercer": {
+      "zh": "天堂穿刺者",
+      "en": "Heaven Piercer",
+      "internal": "HeavenPiercer",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:HerosCrestItem": {
+      "zh": null,
+      "en": "Hero's Crest",
+      "internal": "HerosCrestItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:HolyWarElixir": {
+      "zh": "圣战神剂",
+      "en": "Holy War Elixir",
+      "internal": "HolyWarElixir",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:Humanity": {
+      "zh": "人性",
+      "en": "Humanity",
+      "internal": "Humanity",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:IonicFury": {
+      "zh": "等离子狂怒",
+      "en": "Ionic Fury",
+      "internal": "IonicFury",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:IronShield": {
+      "zh": "铁盾",
+      "en": "Iron Shield",
+      "internal": "IronShield",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:KrakenFlesh": {
+      "zh": "克拉肯遗骸",
+      "en": "Kraken Flesh",
+      "internal": "KrakenFlesh",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:Laevateinn": {
+      "zh": "莱瓦汀",
+      "en": "Laevateinn",
+      "internal": "Laevateinn",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:LichBone": {
+      "zh": "巫妖王之骨",
+      "en": "Lich Bone",
+      "internal": "LichBone",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:LifegemItem": {
+      "zh": null,
+      "en": "Lifegem",
+      "internal": "LifegemItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:MagicBarrierScroll": {
+      "zh": "中级魔法屏障",
+      "en": "Magic Barrier",
+      "internal": "MagicBarrierScroll",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:MarilithSoul": {
+      "zh": null,
+      "en": "Marilith Soul",
+      "internal": "MarilithSoul",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:MaskOfTheChild": {
+      "zh": "孩童面具",
+      "en": "Mask of the Child",
+      "internal": "MaskOfTheChild",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:MaskOfTheFather": {
+      "zh": "父亲面具",
+      "en": "Mask of the Father",
+      "internal": "MaskOfTheFather",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:MaskOfTheMother": {
+      "zh": "母亲面具",
+      "en": "Mask of the Mother",
+      "internal": "MaskOfTheMother",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:MiakodaFull": {
+      "zh": "Miakoda 满月形态",
+      "en": "Miakoda - Full Moon Form",
+      "internal": "MiakodaFull",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:MindflayerIllusionRelic": {
+      "zh": "夺心魔王幻象之遗物",
+      "en": "Mindflayer Illusion Relic",
+      "internal": "MindflayerIllusionRelic",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:NamelessSoldierSoul": {
+      "zh": "无名战士之魂",
+      "en": "Soul of a Nameless Soldier",
+      "internal": "NamelessSoldierSoul",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:OssricsGreatsword": {
+      "zh": null,
+      "en": "Ossric's Greatsword",
+      "internal": "OssricsGreatsword",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:OwlRing": {
+      "zh": null,
+      "en": "Owl Ring",
+      "internal": "OwlRing",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:PermanentNightOwlPotion": {
+      "zh": "永久夜猫子药水",
+      "en": "Permanent Night Owl Potion",
+      "internal": "PermanentNightOwlPotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:PermanentShinePotion": {
+      "zh": "永久光芒药水",
+      "en": "Permanent Shine Potion",
+      "internal": "PermanentShinePotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:PermanentSoulSiphonPotion": {
+      "zh": "永久灵魂汲取药水",
+      "en": "Permanent Soul Siphon Potion",
+      "internal": "PermanentSoulSiphonPotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:PhoenixEgg": {
+      "zh": "凤凰蛋",
+      "en": "Phoenix Egg",
+      "internal": "PhoenixEgg",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:PhoenixSkull": {
+      "zh": "凤凰涅槃之骨",
+      "en": "Phoenix Skull",
+      "internal": "PhoenixSkull",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:ProudKnightSoul": {
+      "zh": "骄傲骑士之魂",
+      "en": "Soul of a Proud Knight",
+      "internal": "ProudKnightSoul",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:PurgingStone": {
+      "zh": "净化石",
+      "en": "Purging Stone",
+      "internal": "PurgingStone",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:PyroclasticFlow": {
+      "zh": "火山喷流",
+      "en": "Pyroclastic Flow",
+      "internal": "PyroclasticFlow",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:RTQ2": {
+      "zh": null,
+      "en": "RTQ2",
+      "internal": "RTQ2",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:RadiantLifegemItem": {
+      "zh": null,
+      "en": "Radiant Lifegem",
+      "internal": "RadiantLifegemItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:RedTitanite": {
+      "zh": "红钛矿",
+      "en": "Red Titanite",
+      "internal": "RedTitanite",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:RingOfFavorAndProtection": {
+      "zh": "宠爱庇佑戒指",
+      "en": "Ring of Favor And Protection",
+      "internal": "RingOfFavorAndProtection",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:RingOfPower": {
+      "zh": "力量戒指",
+      "en": "Ring of Power",
+      "internal": "RingOfPower",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:RingofArtorias": {
+      "zh": "亚尔特留斯之戒",
+      "en": "Ring of Artorias",
+      "internal": "RingofArtorias",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:RoyalGreatsword": {
+      "zh": null,
+      "en": "Royal Greatsword",
+      "internal": "RoyalGreatsword",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SeveringDusk": {
+      "zh": "破碎黄昏",
+      "en": "Severing Dusk",
+      "internal": "SeveringDusk",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:ShatteredReflection": {
+      "zh": "碎镜反射",
+      "en": "Shattered Reflection",
+      "internal": "ShatteredReflection",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:ShockwavePotion": {
+      "zh": "冲击波药水",
+      "en": "Shockwave Potion",
+      "internal": "ShockwavePotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SilverSerpentRingItem": {
+      "zh": null,
+      "en": "Covetous Silver Serpent Ring",
+      "internal": "SilverSerpentRingItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SoulCoin": {
+      "zh": "魂币",
+      "en": "Soul Coin",
+      "internal": "SoulCoin",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SoulOfArtorias": {
+      "zh": "亚尔特留斯之魂",
+      "en": "Soul of Artorias",
+      "internal": "SoulOfArtorias",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SoulOfAttraidies": {
+      "zh": "阿卓迪斯之魂",
+      "en": "Soul of Attraidies",
+      "internal": "SoulOfAttraidies",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SoulOfChaos": {
+      "zh": "混沌之魂",
+      "en": "Soul of Chaos",
+      "internal": "SoulOfChaos",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SoulOfLife": {
+      "zh": "生命之魂",
+      "en": "Soul of Life",
+      "internal": "SoulOfLife",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SoulOfTheVessel": {
+      "zh": null,
+      "en": "Soul of the Vessel",
+      "internal": "SoulOfTheVessel",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SoulVessel": {
+      "zh": "灵魂容器",
+      "en": "Soul Vessel",
+      "internal": "SoulVessel",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:StaminaVessel": {
+      "zh": "耐力容器",
+      "en": "Stamina Vessel",
+      "internal": "StaminaVessel",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:StarlightShardItem": {
+      "zh": null,
+      "en": "Starlight Shard",
+      "internal": "StarlightShardItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:StrengthPotion": {
+      "zh": "力量药水",
+      "en": "Strength Potion",
+      "internal": "StrengthPotion",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:StuddedLeatherArmor": {
+      "zh": "柳钉皮甲",
+      "en": "Studded Leather Armor",
+      "internal": "StuddedLeatherArmor",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:StuddedLeatherGreaves": {
+      "zh": "柳钉皮护腿",
+      "en": "Studded Leather Greaves",
+      "internal": "StuddedLeatherGreaves",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:StuddedLeatherHelmet": {
+      "zh": "柳钉皮头盔",
+      "en": "Studded Leather Helmet",
+      "internal": "StuddedLeatherHelmet",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SublimeBoneDust": {
+      "zh": "崇高骨尘",
+      "en": "Sublime Bone Dust",
+      "internal": "SublimeBoneDust",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:SunsetQuasar": {
+      "zh": "落日类星体",
+      "en": "Sunset Quasar",
+      "internal": "SunsetQuasar",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TaintedBow": {
+      "zh": "堕落之弓",
+      "en": "Tainted Bow",
+      "internal": "TaintedBow",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheEnd": {
+      "zh": "终末还是中末",
+      "en": "The End",
+      "internal": "TheEnd",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheHunterMask": {
+      "zh": "猎手面具",
+      "en": "The Hunter Mask",
+      "internal": "TheHunterMask",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheHunterTrophy": {
+      "zh": "猎手纪念章",
+      "en": "The Hunter Trophy",
+      "internal": "TheHunterTrophy",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheMachineMask": {
+      "zh": "旧日机械支配者面具",
+      "en": "The Machine Mask",
+      "internal": "TheMachineMask",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheMachineTrophy": {
+      "zh": "旧日机械支配者纪念章",
+      "en": "The Machine Trophy",
+      "internal": "TheMachineTrophy",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheRageMask": {
+      "zh": "愤怒面具",
+      "en": "The Rage Mask",
+      "internal": "TheRageMask",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheRageTrophy": {
+      "zh": "愤怒纪念章",
+      "en": "The Rage Trophy",
+      "internal": "TheRageTrophy",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheSorrowMask": {
+      "zh": "悲伤面具",
+      "en": "The Sorrow Mask",
+      "internal": "TheSorrowMask",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheSorrowTrophy": {
+      "zh": "悲伤纪念章",
+      "en": "The Sorrow Trophy",
+      "internal": "TheSorrowTrophy",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:TheTriadMask": {
+      "zh": "三子魔眼面具",
+      "en": "The Triad Mask",
+      "internal": "TheTriadMask",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:WandOfFire2": {
+      "zh": "炎杖",
+      "en": "Wand of Fire II",
+      "internal": "WandOfFire2",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:WingedSpearItem": {
+      "zh": null,
+      "en": "Winged Spear",
+      "internal": "WingedSpearItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:WingsOfSeath": {
+      "zh": "希斯之翼",
+      "en": "Wings of Seath",
+      "internal": "WingsOfSeath",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:WolfRingItem": {
+      "zh": null,
+      "en": "Wolf Ring",
+      "internal": "WolfRingItem",
+      "ns": "tsorcRevamp"
+    },
+    "tsorcRevamp:YellowTail": {
+      "zh": "黄尾",
+      "en": "Yellow Tail",
+      "internal": "YellowTail",
+      "ns": "tsorcRevamp"
+    }
+  },
+  "bosses": [
+    {
+      "id": "KingSlime",
+      "name": "史莱姆王",
+      "name_en": "King Slime",
+      "npc_id": "Terraria:KingSlime",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "vanilla:KingSlimeBossBag",
+          "zh": "宝藏袋（史莱姆王）",
+          "en": "Treasure Bag (King Slime)",
+          "name": "宝藏袋（史莱姆王）",
+          "source": "Content/Items/BossBags/BossBag.cs#KingSlimeBossBag",
+          "contents_complete": false,
+          "notes": "原版袋基础内容未收录（仓库不含 Terraria 本体掉落表）"
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "KingSlimeBossBag"
+        },
+        {
+          "item": "Terraria:SlimySaddle",
+          "name": "粘鞍",
+          "name_en": "Slimy Saddle",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "tsorcRevamp.cs#AddedBossBagLoot",
+          "bag_item": "KingSlimeBossBag"
+        },
+        {
+          "item": "Terraria:Katana",
+          "name": "武士刀",
+          "name_en": "Katana",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "tsorcRevamp.cs#AddedBossBagLoot",
+          "bag_item": "KingSlimeBossBag"
+        },
+        {
+          "item": "tsorcRevamp:LifegemItem",
+          "name": "Lifegem",
+          "name_en": "Lifegem",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "CursedRule",
+          "condition": "魂模式（失火者/受诅咒）",
+          "source": "NPCs/GlobalNPC.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:DarkSoulItem",
+          "name": "Dark Soul",
+          "name_en": "Dark Soul",
+          "qty": [
+            500,
+            500
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "on_kill",
+          "condition": "击杀即掉（全难度）",
+          "source": "NPCs/VanillaChanges.cs#OnKill"
+        }
+      ]
+    },
+    {
+      "id": "BrainofCthulhu",
+      "name": "克苏鲁之脑",
+      "name_en": "Brain of Cthulhu",
+      "npc_id": "Terraria:BrainofCthulhu",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "vanilla:BrainOfCthulhuBossBag",
+          "zh": "宝藏袋（克苏鲁之脑）",
+          "en": "Treasure Bag (Brain of Cthulhu)",
+          "name": "宝藏袋（克苏鲁之脑）",
+          "source": "Content/Items/BossBags/BossBag.cs#BrainOfCthulhuBossBag",
+          "contents_complete": false,
+          "notes": "原版袋基础内容未收录（仓库不含 Terraria 本体掉落表）"
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "BrainOfCthulhuBossBag"
+        },
+        {
+          "item": "tsorcRevamp:LifegemItem",
+          "name": "Lifegem",
+          "name_en": "Lifegem",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "CursedRule",
+          "condition": "魂模式（失火者/受诅咒）",
+          "source": "NPCs/GlobalNPC.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "EaterofWorldsHead",
+      "name": "世界吞噬者",
+      "name_en": "Eater of Worlds",
+      "npc_id": "Terraria:EaterofWorldsHead",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "vanilla:EaterOfWorldsBossBag",
+          "zh": "宝藏袋（世界吞噬者）",
+          "en": "Treasure Bag (Eater of Worlds)",
+          "name": "宝藏袋（世界吞噬者）",
+          "source": "Content/Items/BossBags/BossBag.cs#EaterOfWorldsBossBag",
+          "contents_complete": false,
+          "notes": "原版袋基础内容未收录（仓库不含 Terraria 本体掉落表）"
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:EstusFlaskShard",
+          "name": "元素瓶碎片",
+          "name_en": "Estus Flask Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "EaterOfWorldsBossBag"
+        },
+        {
+          "item": "tsorcRevamp:DarkSoulItem",
+          "name": "Dark Soul",
+          "name_en": "Dark Soul",
+          "qty": [
+            5000,
+            5000
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "Content/Items/BossBags/BossBag.cs#EaterOfWorldsBossBag",
+          "note": "tsorcRevamp.cs#AddedBossBagLoot",
+          "bag_item": "EaterOfWorldsBossBag"
+        },
+        {
+          "item": "Terraria:GoldCoin",
+          "name": "金币",
+          "name_en": "Gold Coin",
+          "qty": [
+            5,
+            7
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#EaterOfWorldsBossBag",
+          "note": "tsorcRevamp.cs#AddedBossBagLoot",
+          "bag_item": "EaterOfWorldsBossBag"
+        }
+      ]
+    },
+    {
+      "id": "WallofFlesh",
+      "name": "血肉之墙",
+      "name_en": "Wall of Flesh",
+      "npc_id": "Terraria:WallofFlesh",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "vanilla:WallOfFleshBossBag",
+          "zh": "宝藏袋（血肉之墙）",
+          "en": "Treasure Bag (Wall of Flesh)",
+          "name": "宝藏袋（血肉之墙）",
+          "source": "Content/Items/BossBags/BossBag.cs#WallOfFleshBossBag",
+          "contents_complete": false,
+          "notes": "原版袋基础内容未收录（仓库不含 Terraria 本体掉落表）"
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:EstusFlaskShard",
+          "name": "元素瓶碎片",
+          "name_en": "Estus Flask Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "WallOfFleshBossBag"
+        },
+        {
+          "item": "Terraria:MoltenPickaxe",
+          "name": "熔岩镐",
+          "name_en": "Molten Pickaxe",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "tsorcRevamp.cs#AddedBossBagLoot",
+          "bag_item": "WallOfFleshBossBag"
+        }
+      ]
+    },
+    {
+      "id": "Pinwheel",
+      "name": "三焱家族",
+      "name_en": "Pinwheel",
+      "npc_id": "tsorcRevamp:Pinwheel",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:PinwheelBag",
+          "zh": "宝藏袋（三焱家族）",
+          "en": "Treasure Bag (Pinwheel Bag)",
+          "name": "宝藏袋（三焱家族）",
+          "source": "Content/Items/BossBags/BossBag.cs#PinwheelBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:EstusFlaskShard",
+          "name": "元素瓶碎片",
+          "name_en": "Estus Flask Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "PinwheelBag"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "PinwheelBag"
+        },
+        {
+          "item": "tsorcRevamp:WingedSpearItem",
+          "name": "Winged Spear",
+          "name_en": "Winged Spear",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#PinwheelBag",
+          "bag_item": "PinwheelBag"
+        },
+        {
+          "item": "tsorcRevamp:WandOfFire2",
+          "name": "炎杖",
+          "name_en": "Wand of Fire II",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#PinwheelBag",
+          "bag_item": "PinwheelBag"
+        },
+        {
+          "item": "tsorcRevamp:EstusRing",
+          "name": "元素戒指",
+          "name_en": "Estus Ring",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#PinwheelBag",
+          "bag_item": "PinwheelBag"
+        },
+        {
+          "item": "tsorcRevamp:MaskOfTheChild",
+          "name": "孩童面具",
+          "name_en": "Mask of the Child",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#PinwheelBag",
+          "bag_item": "PinwheelBag"
+        },
+        {
+          "item": "tsorcRevamp:MaskOfTheMother",
+          "name": "母亲面具",
+          "name_en": "Mask of the Mother",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#PinwheelBag",
+          "bag_item": "PinwheelBag"
+        },
+        {
+          "item": "tsorcRevamp:MaskOfTheFather",
+          "name": "父亲面具",
+          "name_en": "Mask of the Father",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#PinwheelBag",
+          "bag_item": "PinwheelBag"
+        },
+        {
+          "item": "tsorcRevamp:RingOfFavorAndProtection",
+          "name": "宠爱庇佑戒指",
+          "name_en": "Ring of Favor And Protection",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "on_kill",
+          "condition_key": "PhaseTransitionDrop",
+          "condition": "第一阶段结束转阶段时（每人一份，instanced）",
+          "source": "NPCs/Bosses/Pinwheel/Pinwheel.cs:1155"
+        }
+      ],
+      "notes": [
+        "专家模式下宝藏袋由死亡动画结束时单独掉落（Pinwheel.cs 死亡动画），不是 ModifyNPCLoot。"
+      ]
+    },
+    {
+      "id": "VesselOfSouls",
+      "name": "VesselOfSouls",
+      "name_en": "Vessel of Souls",
+      "npc_id": "tsorcRevamp:VesselOfSouls",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "mod:VesselOfSoulsBag",
+          "zh": null,
+          "en": "Treasure Bag (Vessel of Souls)",
+          "name": "Treasure Bag (Vessel of Souls)",
+          "source": "Content/Items/BossBags/BossBag.cs#VesselOfSoulsBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "VesselOfSoulsBag"
+        },
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "VesselOfSoulsBag"
+        },
+        {
+          "item": "tsorcRevamp:SoulOfTheVessel",
+          "name": "Soul of the Vessel",
+          "name_en": "Soul of the Vessel",
+          "qty": [
+            2,
+            2
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#VesselOfSoulsBag",
+          "bag_item": "VesselOfSoulsBag"
+        },
+        {
+          "item": "Terraria:HermesBoots",
+          "name": "赫尔墨斯靴",
+          "name_en": "Hermes Boots",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#VesselOfSoulsBag",
+          "bag_item": "VesselOfSoulsBag"
+        },
+        {
+          "item": "Terraria:HerosHat",
+          "name": "英雄帽",
+          "name_en": "Hero's Hat",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#VesselOfSoulsBag",
+          "bag_item": "VesselOfSoulsBag"
+        },
+        {
+          "item": "Terraria:HerosPants",
+          "name": "英雄裤",
+          "name_en": "Hero's Pants",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#VesselOfSoulsBag",
+          "bag_item": "VesselOfSoulsBag"
+        },
+        {
+          "item": "Terraria:HerosShirt",
+          "name": "英雄衣",
+          "name_en": "Hero's Shirt",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#VesselOfSoulsBag",
+          "bag_item": "VesselOfSoulsBag"
+        },
+        {
+          "item": "Terraria:EoCShield",
+          "name": "克苏鲁护盾",
+          "name_en": "Shield of Cthulhu",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#VesselOfSoulsBag",
+          "bag_item": "VesselOfSoulsBag"
+        }
+      ]
+    },
+    {
+      "id": "AncestralSpirit",
+      "name": "先祖之灵",
+      "name_en": "Ancestral Spirit",
+      "npc_id": "tsorcRevamp:AncestralSpirit",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:AncestralSpiritBag",
+          "zh": "宝藏袋（先祖之灵）",
+          "en": "Treasure Bag (Ancestral Spirit)",
+          "name": "宝藏袋（先祖之灵）",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "Terraria:BoneHelm",
+          "name": "骨头头盔",
+          "name_en": "Bone Helm",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "Terraria:ChesterPetItem",
+          "name": "切斯特",
+          "name_en": "Chester",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "Terraria:Eyebrella",
+          "name": "眼球伞",
+          "name_en": "Eyebrella",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "Terraria:DontStarveShaderItem",
+          "name": "饥荒",
+          "name_en": "Don't Starve",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "Terraria:DizzyHat",
+          "name": "Dizzy Hat",
+          "name_en": "Dizzy Hat",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "Terraria:LucyTheAxe",
+          "name": "露西斧",
+          "name_en": "Lucy the Axe",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "Terraria:WeatherPain",
+          "name": "Weather Pain",
+          "name_en": "Weather Pain",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "Terraria:PewMaticHorn",
+          "name": "Pew-matic Horn",
+          "name_en": "Pew-matic Horn",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "Terraria:HoundiusShootius",
+          "name": "Houndius Shootius",
+          "name_en": "Houndius Shootius",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "tsorcRevamp:AncestralSpiritMask",
+          "name": "先祖之灵面具",
+          "name_en": "Ancestral Spirit Mask",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1429,
+          "chance_text": "1/7",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AncestralSpiritBag",
+          "bag_item": "AncestralSpiritBag"
+        },
+        {
+          "item": "tsorcRevamp:AncestralSpiritTrophy",
+          "name": "先祖之灵纪念章",
+          "name_en": "Ancestral Spirit Trophy",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1,
+          "chance_text": "1/10",
+          "via": "direct",
+          "source": "NPCs/Bosses/AncestralSpirit.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "Slogra",
+      "name": "斯洛格拉-迷失的深渊魂灵",
+      "name_en": "Slogra",
+      "npc_id": "tsorcRevamp:Slogra",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:SlograBag",
+          "zh": "宝藏袋（斯洛格拉）",
+          "en": "Treasure Bag (Slogra)",
+          "name": "宝藏袋（斯洛格拉）",
+          "source": "Content/Items/BossBags/BossBag.cs#SlograBag",
+          "condition_key": "SlograDropCondition",
+          "condition": "击败时场上没有 Gaibon 存活",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "击败时场上没有 Gaibon 存活 · 每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "SlograBag"
+        },
+        {
+          "item": "tsorcRevamp:BurningStone",
+          "name": "焚寂异石",
+          "name_en": "Burning Stone",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 Gaibon 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#SlograBag",
+          "bag_item": "SlograBag"
+        },
+        {
+          "item": "tsorcRevamp:BloodbaneRing",
+          "name": "血灾戒指",
+          "name_en": "Bloodbane Ring",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 Gaibon 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#SlograBag",
+          "bag_item": "SlograBag"
+        },
+        {
+          "item": "tsorcRevamp:DarkTridentItem",
+          "name": "Dark Trident",
+          "name_en": "Dark Trident",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 Gaibon 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#SlograBag",
+          "bag_item": "SlograBag"
+        },
+        {
+          "item": "tsorcRevamp:SunsetQuasar",
+          "name": "落日类星体",
+          "name_en": "Sunset Quasar",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 Gaibon 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#SlograBag",
+          "bag_item": "SlograBag"
+        },
+        {
+          "item": "tsorcRevamp:LifegemItem",
+          "name": "Lifegem",
+          "name_en": "Lifegem",
+          "qty": [
+            3,
+            6
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "CursedRule",
+          "condition": "魂模式（失火者/受诅咒）",
+          "source": "NPCs/Bosses/Slogra.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "Gaibon",
+      "name": "盖波",
+      "name_en": "Gaibon",
+      "npc_id": "tsorcRevamp:Gaibon",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:GaibonBag",
+          "zh": "宝藏袋（盖波）",
+          "en": "Treasure Bag (Gaibon)",
+          "name": "宝藏袋（盖波）",
+          "source": "Content/Items/BossBags/BossBag.cs#GaibonBag",
+          "condition_key": "GaibonDropCondition",
+          "condition": "击败时场上没有 Slogra 存活",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "击败时场上没有 Slogra 存活 · 每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "GaibonBag"
+        },
+        {
+          "item": "tsorcRevamp:BurningAura",
+          "name": "焚寂陨环",
+          "name_en": "Burning Aura",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 Slogra 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#GaibonBag",
+          "bag_item": "GaibonBag"
+        },
+        {
+          "item": "tsorcRevamp:BloodbaneRing",
+          "name": "血灾戒指",
+          "name_en": "Bloodbane Ring",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 Slogra 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#GaibonBag",
+          "bag_item": "GaibonBag"
+        },
+        {
+          "item": "tsorcRevamp:DarkTridentItem",
+          "name": "Dark Trident",
+          "name_en": "Dark Trident",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 Slogra 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#GaibonBag",
+          "bag_item": "GaibonBag"
+        },
+        {
+          "item": "tsorcRevamp:SunsetQuasar",
+          "name": "落日类星体",
+          "name_en": "Sunset Quasar",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 Slogra 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#GaibonBag",
+          "bag_item": "GaibonBag"
+        },
+        {
+          "item": "tsorcRevamp:StarlightShardItem",
+          "name": "Starlight Shard",
+          "name_en": "Starlight Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "CursedRule",
+          "condition": "魂模式（失火者/受诅咒）",
+          "source": "NPCs/Bosses/Gaibon.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "JungleWyvernHead",
+      "name": "古林飞龙",
+      "name_en": "Jungle Wyvern",
+      "npc_id": "tsorcRevamp:JungleWyvernHead",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:JungleWyvernBag",
+          "zh": "宝藏袋（古林飞龙）",
+          "en": "Treasure Bag (Jungle Wyvern)",
+          "name": "宝藏袋（古林飞龙）",
+          "source": "Content/Items/BossBags/BossBag.cs#JungleWyvernBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:EstusFlaskShard",
+          "name": "元素瓶碎片",
+          "name_en": "Estus Flask Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "JungleWyvernBag"
+        },
+        {
+          "item": "tsorcRevamp:ChloranthyRing",
+          "name": "绿花戒指 I",
+          "name_en": "Chloranthy Ring",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#JungleWyvernBag",
+          "bag_item": "JungleWyvernBag"
+        },
+        {
+          "item": "Terraria:Geode",
+          "name": "晶洞",
+          "name_en": "Geode",
+          "qty": [
+            4,
+            5
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#JungleWyvernBag",
+          "bag_item": "JungleWyvernBag"
+        },
+        {
+          "item": "tsorcRevamp:EphemeralDust",
+          "name": "刹那浮尘",
+          "name_en": "Ephemeral Dust",
+          "qty": [
+            4,
+            6
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#JungleWyvernBag",
+          "bag_item": "JungleWyvernBag"
+        },
+        {
+          "item": "tsorcRevamp:Humanity",
+          "name": "人性",
+          "name_en": "Humanity",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#JungleWyvernBag",
+          "bag_item": "JungleWyvernBag"
+        }
+      ]
+    },
+    {
+      "id": "OolacileDemon",
+      "name": "乌拉席露恶魔",
+      "name_en": "Oolacile Demon",
+      "npc_id": "tsorcRevamp:OolacileDemon",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:OolacileDemonBag",
+          "zh": "宝藏袋（乌拉席露恶魔）",
+          "en": "Treasure Bag (Ancient Oolacile Demon)",
+          "name": "宝藏袋（乌拉席露恶魔）",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileDemonBag",
+          "condition_key": "NotWildDemonCondition",
+          "condition": "非野生个体（事件/召唤 Boss；原始时代野生个体不掉）",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "非野生个体（事件/召唤 Boss；原始时代野生个体不掉） · 每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "OolacileDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:DragonCrestShield",
+          "name": "龙纹盾",
+          "name_en": "Dragon Crest Shield",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileDemonBag",
+          "bag_item": "OolacileDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:BandOfCosmicPower",
+          "name": "星辉力量手环",
+          "name_en": "Band of Cosmic Power",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileDemonBag",
+          "bag_item": "OolacileDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:PermanentShinePotion",
+          "name": "永久光芒药水",
+          "name_en": "Permanent Shine Potion",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileDemonBag",
+          "bag_item": "OolacileDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:PermanentNightOwlPotion",
+          "name": "永久夜猫子药水",
+          "name_en": "Permanent Night Owl Potion",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileDemonBag",
+          "bag_item": "OolacileDemonBag"
+        },
+        {
+          "item": "Terraria:CloudinaBalloon",
+          "name": "云朵气球",
+          "name_en": "Cloud in a Balloon",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileDemonBag",
+          "bag_item": "OolacileDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:ShockwavePotion",
+          "name": "冲击波药水",
+          "name_en": "Shockwave Potion",
+          "qty": [
+            3,
+            6
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileDemonBag",
+          "bag_item": "OolacileDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:Humanity",
+          "name": "人性",
+          "name_en": "Humanity",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 5652,971）",
+          "source": "Content/DynamicEvents.json#465b3207-d8fa-4560-a35e-5c7830e9013c"
+        },
+        {
+          "item": "tsorcRevamp:DarkSoulItem",
+          "name": "Dark Soul",
+          "name_en": "Dark Soul",
+          "qty": [
+            1500,
+            1500
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 5652,971）",
+          "source": "Content/DynamicEvents.json#465b3207-d8fa-4560-a35e-5c7830e9013c"
+        }
+      ]
+    },
+    {
+      "id": "DefiledDemon",
+      "name": "渎遗恶魔",
+      "name_en": "Defiled Demon",
+      "npc_id": "tsorcRevamp:DefiledDemon",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:AncientDemonBag",
+          "zh": "宝藏袋（渎遗恶魔）",
+          "en": "Treasure Bag (Defiled Demon)",
+          "name": "宝藏袋（渎遗恶魔）",
+          "source": "Content/Items/BossBags/BossBag.cs#AncientDemonBag",
+          "condition_key": "NotWildDemonCondition",
+          "condition": "非野生个体（事件/召唤 Boss；原始时代野生个体不掉）",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "非野生个体（事件/召唤 Boss；原始时代野生个体不掉） · 每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "AncientDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:PermanentSoulSiphonPotion",
+          "name": "永久灵魂汲取药水",
+          "name_en": "Permanent Soul Siphon Potion",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#AncientDemonBag",
+          "bag_item": "AncientDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:CrackedDragonStone",
+          "name": "碎裂龙之石",
+          "name_en": "Cracked Dragon Stone",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#AncientDemonBag",
+          "bag_item": "AncientDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:EyeOfTheGods",
+          "name": "众神之目",
+          "name_en": "Eye of the Gods",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#AncientDemonBag",
+          "bag_item": "AncientDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:BarrierRing",
+          "name": "壁垒戒指",
+          "name_en": "Barrier Ring",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#AncientDemonBag",
+          "bag_item": "AncientDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:ShockwavePotion",
+          "name": "冲击波药水",
+          "name_en": "Shockwave Potion",
+          "qty": [
+            2,
+            4
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#AncientDemonBag",
+          "bag_item": "AncientDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:StrengthPotion",
+          "name": "力量药水",
+          "name_en": "Strength Potion",
+          "qty": [
+            2,
+            4
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#AncientDemonBag",
+          "bag_item": "AncientDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:BattlefrontPotion",
+          "name": "前线药水",
+          "name_en": "Battlefront Potion",
+          "qty": [
+            2,
+            4
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#AncientDemonBag",
+          "bag_item": "AncientDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:Humanity",
+          "name": "人性",
+          "name_en": "Humanity",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "非野生个体",
+          "source": "Content/Items/BossBags/BossBag.cs#AncientDemonBag",
+          "bag_item": "AncientDemonBag"
+        },
+        {
+          "item": "tsorcRevamp:Humanity",
+          "name": "人性",
+          "name_en": "Humanity",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 5317,2000）",
+          "source": "Content/DynamicEvents.json#af5a81dc-b77d-478f-a873-8c84e23a2e61"
+        },
+        {
+          "item": "tsorcRevamp:DarkSoulItem",
+          "name": "Dark Soul",
+          "name_en": "Dark Soul",
+          "qty": [
+            5000,
+            5000
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 5317,2000）",
+          "source": "Content/DynamicEvents.json#af5a81dc-b77d-478f-a873-8c84e23a2e61"
+        }
+      ]
+    },
+    {
+      "id": "GravelordNito",
+      "name": "冢王奥斯里克",
+      "name_en": "Barrowlord Ossric",
+      "npc_id": "tsorcRevamp:GravelordNito",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:GravelordNitoBag",
+          "zh": "宝藏袋（冢王奥斯里克）",
+          "en": "Treasure Bag (Barrowlord Ossric)",
+          "name": "宝藏袋（冢王奥斯里克）",
+          "source": "Content/Items/BossBags/BossBag.cs#GravelordNitoBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "GravelordNitoBag"
+        },
+        {
+          "item": "tsorcRevamp:OssricsGreatsword",
+          "name": "Ossric's Greatsword",
+          "name_en": "Ossric's Greatsword",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#GravelordNitoBag",
+          "bag_item": "GravelordNitoBag"
+        },
+        {
+          "item": "tsorcRevamp:MiakodaFull",
+          "name": "Miakoda 满月形态",
+          "name_en": "Miakoda - Full Moon Form",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#GravelordNitoBag",
+          "bag_item": "GravelordNitoBag"
+        }
+      ]
+    },
+    {
+      "id": "RedKnight",
+      "name": "红骑士",
+      "name_en": "Red Knight",
+      "npc_id": "tsorcRevamp:RedKnight",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "invader",
+      "bags": [],
+      "drops": [
+        {
+          "item": "Terraria:IronskinPotion",
+          "name": "铁皮药水",
+          "name_en": "Ironskin Potion",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.02,
+          "chance_text": "1/50",
+          "via": "direct",
+          "source": "NPCs/Invaders/RedKnight.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "Terraria:RegenerationPotion",
+          "name": "再生药水",
+          "name_en": "Regeneration Potion",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.0333,
+          "chance_text": "1/30",
+          "via": "direct",
+          "condition_key": "IsHardmode",
+          "condition": "肉后（Hardmode）及之后",
+          "source": "NPCs/Invaders/RedKnight.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:RedTitanite",
+          "name": "红钛矿",
+          "name_en": "Red Titanite",
+          "qty": [
+            2,
+            3
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "SuperHardmodeRule",
+          "condition": "仅卓后（Super Hardmode）",
+          "source": "NPCs/Invaders/RedKnight.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:PurgingStone",
+          "name": "净化石",
+          "name_en": "Purging Stone",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.05,
+          "chance_text": "1/20",
+          "via": "direct",
+          "condition_key": "SuperHardmodeRule",
+          "condition": "仅卓后（Super Hardmode）",
+          "source": "NPCs/Invaders/RedKnight.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:FlameOfTheAbyss",
+          "name": "深渊之火",
+          "name_en": "Flame of the Abyss",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "SuperHardmodeRule",
+          "condition": "仅卓后（Super Hardmode）",
+          "source": "NPCs/Invaders/RedKnight.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "FirstBossKillRule",
+          "condition": "世界首次击杀（需 NPC 记录为 Boss）",
+          "source": "NPCs/Invaders/RedKnight.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "Terraria:GreaterHealingPotion",
+          "name": "强效治疗药水",
+          "name_en": "Greater Healing Potion",
+          "qty": [
+            4,
+            4
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 6542,1300）",
+          "source": "Content/DynamicEvents.json#24964429-60d7-4ded-b362-8645aab130e6"
+        },
+        {
+          "item": "Terraria:RagePotion",
+          "name": "怒气药水",
+          "name_en": "Rage Potion",
+          "qty": [
+            3,
+            3
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 6542,1300）",
+          "source": "Content/DynamicEvents.json#24964429-60d7-4ded-b362-8645aab130e6"
+        },
+        {
+          "item": "Terraria:WrathPotion",
+          "name": "暴怒药水",
+          "name_en": "Wrath Potion",
+          "qty": [
+            2,
+            2
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 6542,1300）",
+          "source": "Content/DynamicEvents.json#24964429-60d7-4ded-b362-8645aab130e6"
+        },
+        {
+          "item": "tsorcRevamp:SoulCoin",
+          "name": "魂币",
+          "name_en": "Soul Coin",
+          "qty": [
+            50,
+            50
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 6542,1300）",
+          "source": "Content/DynamicEvents.json#24964429-60d7-4ded-b362-8645aab130e6"
+        },
+        {
+          "item": "Terraria:RagePotion",
+          "name": "怒气药水",
+          "name_en": "Rage Potion",
+          "qty": [
+            3,
+            3
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 3287,495）",
+          "source": "Content/DynamicEvents.json#ccca9230-0f71-4d4c-9817-5cdfcacf7de7"
+        },
+        {
+          "item": "Terraria:WrathPotion",
+          "name": "暴怒药水",
+          "name_en": "Wrath Potion",
+          "qty": [
+            4,
+            4
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 3287,495）",
+          "source": "Content/DynamicEvents.json#ccca9230-0f71-4d4c-9817-5cdfcacf7de7"
+        },
+        {
+          "item": "Terraria:AmmoReservationPotion",
+          "name": "弹药储备药水",
+          "name_en": "Ammo Reservation Potion",
+          "qty": [
+            5,
+            5
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "event_extra",
+          "condition_key": "DynamicEventExtraLoot",
+          "condition": "动态事件额外奖励（事件中心 3287,495）",
+          "source": "Content/DynamicEvents.json#ccca9230-0f71-4d4c-9817-5cdfcacf7de7"
+        }
+      ]
+    },
+    {
+      "id": "OwlFather",
+      "name": "OwlFather",
+      "name_en": "Owl Father",
+      "npc_id": "tsorcRevamp:OwlFather",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "invader",
+      "bags": [],
+      "drops": [
+        {
+          "item": "tsorcRevamp:AncientFireAxe",
+          "name": "枭之巨斧",
+          "name_en": "Owl's Greataxe",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/OwlFather.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:OwlRing",
+          "name": "Owl Ring",
+          "name_en": "Owl Ring",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/OwlFather.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "FirstBossKillRule",
+          "condition": "世界首次击杀（需 NPC 记录为 Boss）",
+          "source": "NPCs/Invaders/OwlFather.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "StuddedLeatherWarrior",
+      "name": "StuddedLeatherWarrior",
+      "name_en": "Studded Leather Warrior",
+      "npc_id": "tsorcRevamp:StuddedLeatherWarrior",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "elite",
+      "bags": [],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StuddedLeatherHelmet",
+          "name": "柳钉皮头盔",
+          "name_en": "Studded Leather Helmet",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/StuddedLeatherWarrior.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:StuddedLeatherArmor",
+          "name": "柳钉皮甲",
+          "name_en": "Studded Leather Armor",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/StuddedLeatherWarrior.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:StuddedLeatherGreaves",
+          "name": "柳钉皮护腿",
+          "name_en": "Studded Leather Greaves",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/StuddedLeatherWarrior.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:IronShield",
+          "name": "铁盾",
+          "name_en": "Iron Shield",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/StuddedLeatherWarrior.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:BrokenDualBladedAxe",
+          "name": "Broken Dual Bladed Axe",
+          "name_en": "Broken Dual Bladed Axe",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/StuddedLeatherWarrior.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:ProudKnightSoul",
+          "name": "骄傲骑士之魂",
+          "name_en": "Soul of a Proud Knight",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/StuddedLeatherWarrior.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:FireFlask",
+          "name": "Fire Flask",
+          "name_en": "Fire Flask",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/StuddedLeatherWarrior.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "on_kill",
+          "condition_key": "OnKillFirstKill",
+          "condition": "世界首次击杀（OnKill 记入 NewSlain）",
+          "source": "NPCs/Invaders/StuddedLeatherWarrior.cs#OnKill"
+        }
+      ]
+    },
+    {
+      "id": "DreadWraith",
+      "name": "DreadWraith",
+      "name_en": "Dread Wraith",
+      "npc_id": "tsorcRevamp:DreadWraith",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "elite",
+      "bags": [],
+      "drops": [
+        {
+          "item": "Terraria:SkeletronMask",
+          "name": "骷髅王面具",
+          "name_en": "Skeletron Mask",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/DreadWraith.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "Terraria:WillsBreastplate",
+          "name": "威尔胸甲",
+          "name_en": "Will's Breastplate",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/DreadWraith.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "Terraria:WillsLeggings",
+          "name": "威尔护腿",
+          "name_en": "Will's Leggings",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/DreadWraith.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "Terraria:MysteriousCape",
+          "name": "神秘披风",
+          "name_en": "Mysterious Cape",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/DreadWraith.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "Terraria:WallOfFleshGoatMountItem",
+          "name": "山羊坐骑",
+          "name_en": "Goat Mount",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/DreadWraith.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:DarkSoulItem",
+          "name": "Dark Soul",
+          "name_en": "Dark Soul",
+          "qty": [
+            300,
+            500
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/DreadWraith.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "on_kill",
+          "condition_key": "OnKillFirstKill",
+          "condition": "世界首次击杀（OnKill 记入 NewSlain）",
+          "source": "NPCs/Invaders/DreadWraith.cs#OnKill"
+        }
+      ]
+    },
+    {
+      "id": "Blaidd",
+      "name": "Blaidd",
+      "name_en": "Blaidd",
+      "npc_id": "tsorcRevamp:Blaidd",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "elite",
+      "bags": [],
+      "drops": [
+        {
+          "item": "tsorcRevamp:DarkSoulItem",
+          "name": "Dark Soul",
+          "name_en": "Dark Soul",
+          "qty": [
+            400,
+            600
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/Blaidd.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:RoyalGreatsword",
+          "name": "Royal Greatsword",
+          "name_en": "Royal Greatsword",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/Blaidd.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "on_kill",
+          "condition_key": "OnKillFirstKill",
+          "condition": "世界首次击杀（OnKill 记入 NewSlain）",
+          "source": "NPCs/Invaders/Blaidd.cs#OnKill"
+        }
+      ]
+    },
+    {
+      "id": "BlackNinja",
+      "name": "BlackNinja",
+      "name_en": "Black Ninja",
+      "npc_id": "tsorcRevamp:BlackNinja",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "elite",
+      "bags": [],
+      "drops": [
+        {
+          "item": "Terraria:NinjaHood",
+          "name": "忍者头巾",
+          "name_en": "Ninja Hood",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/BlackNinja.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "Terraria:NinjaShirt",
+          "name": "忍者衣",
+          "name_en": "Ninja Shirt",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/BlackNinja.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "Terraria:NinjaPants",
+          "name": "忍者裤",
+          "name_en": "Ninja Pants",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/BlackNinja.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:DiamondCrusherItem",
+          "name": "Diamond Crusher",
+          "name_en": "Diamond Crusher",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/BlackNinja.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:Caltrop",
+          "name": "Caltrops",
+          "name_en": "Caltrops",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/BlackNinja.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:DarkSoulItem",
+          "name": "Dark Soul",
+          "name_en": "Dark Soul",
+          "qty": [
+            300,
+            500
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/BlackNinja.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "on_kill",
+          "condition_key": "OnKillFirstKill",
+          "condition": "世界首次击杀（OnKill 记入 NewSlain）",
+          "source": "NPCs/Invaders/BlackNinja.cs#OnKill"
+        }
+      ]
+    },
+    {
+      "id": "LeonhardPhase1",
+      "name": "李奥纳德",
+      "name_en": "Leonhard",
+      "npc_id": "tsorcRevamp:LeonhardPhase1",
+      "era": "PreHardmode",
+      "era_zh": "肉前",
+      "category": "special",
+      "bags": [],
+      "drops": [
+        {
+          "item": "tsorcRevamp:SoulCoin",
+          "name": "魂币",
+          "name_en": "Soul Coin",
+          "qty": [
+            250,
+            250
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "dialogue",
+          "condition_key": "DialogueReward",
+          "condition": "首次击杀后的对话（ai[1]==120 且未记入 NewSlain；对每名在场玩家发放 10×25）",
+          "source": "NPCs/Special/LeonhardPhase1.cs:604-613"
+        },
+        {
+          "item": "tsorcRevamp:NamelessSoldierSoul",
+          "name": "无名战士之魂",
+          "name_en": "Soul of a Nameless Soldier",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "dialogue",
+          "condition_key": "DialogueReward",
+          "condition": "首次击杀后的对话（ai[1]==120 且未记入 NewSlain；对每名在场玩家）",
+          "source": "NPCs/Special/LeonhardPhase1.cs:614"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "dialogue",
+          "condition_key": "DialogueReward",
+          "condition": "首次击杀后的对话（ai[1]==120 且未记入 NewSlain；对每名在场玩家）",
+          "source": "NPCs/Special/LeonhardPhase1.cs:615"
+        }
+      ]
+    },
+    {
+      "id": "TheDestroyer",
+      "name": "毁灭者",
+      "name_en": "The Destroyer",
+      "npc_id": "Terraria:TheDestroyer",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "vanilla:DestroyerBossBag",
+          "zh": "宝藏袋（毁灭者）",
+          "en": "Treasure Bag (The Destroyer)",
+          "name": "宝藏袋（毁灭者）",
+          "source": "Content/Items/BossBags/BossBag.cs#DestroyerBossBag",
+          "contents_complete": false,
+          "notes": "原版袋基础内容未收录（仓库不含 Terraria 本体掉落表）"
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:EstusFlaskShard",
+          "name": "元素瓶碎片",
+          "name_en": "Estus Flask Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "DestroyerBossBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "DestroyerBossBag"
+        },
+        {
+          "item": "tsorcRevamp:CrestOfCorruption",
+          "name": "腐败之冠",
+          "name_en": "Crest of Corruption",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "tsorcRevamp.cs#AddedBossBagLoot",
+          "bag_item": "DestroyerBossBag"
+        },
+        {
+          "item": "tsorcRevamp:RTQ2",
+          "name": "RTQ2",
+          "name_en": "RTQ2",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "tsorcRevamp.cs#AddedBossBagLoot",
+          "bag_item": "DestroyerBossBag"
+        }
+      ]
+    },
+    {
+      "id": "SkeletronPrime",
+      "name": "机械骷髅王",
+      "name_en": "Skeletron Prime",
+      "npc_id": "Terraria:SkeletronPrime",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "vanilla:SkeletronPrimeBossBag",
+          "zh": "宝藏袋（机械骷髅王）",
+          "en": "Treasure Bag (Skeletron Prime)",
+          "name": "宝藏袋（机械骷髅王）",
+          "source": "Content/Items/BossBags/BossBag.cs#SkeletronPrimeBossBag",
+          "contents_complete": false,
+          "notes": "原版袋基础内容未收录（仓库不含 Terraria 本体掉落表）"
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "SkeletronPrimeBossBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "SkeletronPrimeBossBag"
+        },
+        {
+          "item": "tsorcRevamp:CrestOfSteel",
+          "name": "钢铁之冠",
+          "name_en": "Crest of Steel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "tsorcRevamp.cs#AddedBossBagLoot",
+          "bag_item": "SkeletronPrimeBossBag"
+        }
+      ],
+      "notes": [
+        "Remix 地图专属事件（1765,1479：超级治疗药水×6、永恒水晶×3）不属于测试版/冒险地图，未收录。"
+      ]
+    },
+    {
+      "id": "Plantera",
+      "name": "世纪之花",
+      "name_en": "Plantera",
+      "npc_id": "Terraria:Plantera",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "vanilla:PlanteraBossBag",
+          "zh": "宝藏袋（世纪之花）",
+          "en": "Treasure Bag (Plantera)",
+          "name": "宝藏袋（世纪之花）",
+          "source": "Content/Items/BossBags/BossBag.cs#PlanteraBossBag",
+          "contents_complete": false,
+          "notes": "原版袋基础内容未收录（仓库不含 Terraria 本体掉落表）"
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "PlanteraBossBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "PlanteraBossBag"
+        },
+        {
+          "item": "tsorcRevamp:SoulOfLife",
+          "name": "生命之魂",
+          "name_en": "Soul of Life",
+          "qty": [
+            30,
+            30
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "tsorcRevamp.cs#AddedBossBagLoot",
+          "bag_item": "PlanteraBossBag"
+        },
+        {
+          "item": "tsorcRevamp:RadiantLifegemItem",
+          "name": "Radiant Lifegem",
+          "name_en": "Radiant Lifegem",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "CursedRule",
+          "condition": "魂模式（失火者/受诅咒）",
+          "source": "NPCs/GlobalNPC.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "DukeFishron",
+      "name": "猪龙鱼公爵",
+      "name_en": "Duke Fishron",
+      "npc_id": "Terraria:DukeFishron",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "vanilla:FishronBossBag",
+          "zh": "宝藏袋（猪龙鱼公爵）",
+          "en": "Treasure Bag (Duke Fishron)",
+          "name": "宝藏袋（猪龙鱼公爵）",
+          "source": "Content/Items/BossBags/BossBag.cs#FishronBossBag",
+          "contents_complete": false,
+          "notes": "原版袋基础内容未收录（仓库不含 Terraria 本体掉落表）"
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "FishronBossBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "FishronBossBag"
+        },
+        {
+          "item": "tsorcRevamp:RadiantLifegemItem",
+          "name": "Radiant Lifegem",
+          "name_en": "Radiant Lifegem",
+          "qty": [
+            3,
+            6
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "CursedRule",
+          "condition": "魂模式（失火者/受诅咒）",
+          "source": "NPCs/GlobalNPC.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "QueenSlimeBoss",
+      "name": "史莱姆女王",
+      "name_en": "Queen Slime",
+      "npc_id": "Terraria:QueenSlimeBoss",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "vanilla:QueenSlimeBossBag",
+          "zh": "宝藏袋（史莱姆女王）",
+          "en": "Treasure Bag (Queen Slime)",
+          "name": "宝藏袋（史莱姆女王）",
+          "source": "Content/Items/BossBags/BossBag.cs#QueenSlimeBossBag",
+          "contents_complete": false,
+          "notes": "原版袋基础内容未收录（仓库不含 Terraria 本体掉落表）"
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "QueenSlimeBossBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "QueenSlimeBossBag"
+        },
+        {
+          "item": "tsorcRevamp:LifegemItem",
+          "name": "Lifegem",
+          "name_en": "Lifegem",
+          "qty": [
+            4,
+            8
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "CursedRule",
+          "condition": "魂模式（失火者/受诅咒）",
+          "source": "NPCs/GlobalNPC.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "TheRage",
+      "name": "熔火飞鸟—「愤怒」",
+      "name_en": "The Rage",
+      "npc_id": "tsorcRevamp:TheRage",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:TheRageBag",
+          "zh": "宝藏袋（愤怒）",
+          "en": "Treasure Bag (The Rage)",
+          "name": "宝藏袋（愤怒）",
+          "source": "Content/Items/BossBags/BossBag.cs#TheRageBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "TheRageBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "TheRageBag"
+        },
+        {
+          "item": "tsorcRevamp:PhoenixSkull",
+          "name": "凤凰涅槃之骨",
+          "name_en": "Phoenix Skull",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheRageBag",
+          "bag_item": "TheRageBag"
+        },
+        {
+          "item": "tsorcRevamp:PhoenixEgg",
+          "name": "凤凰蛋",
+          "name_en": "Phoenix Egg",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheRageBag",
+          "bag_item": "TheRageBag"
+        },
+        {
+          "item": "tsorcRevamp:CrestOfFire",
+          "name": "灼炎之冠",
+          "name_en": "Crest of Fire",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheRageBag",
+          "bag_item": "TheRageBag"
+        },
+        {
+          "item": "Terraria:CobaltDrill",
+          "name": "钴钻头",
+          "name_en": "Cobalt Drill",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheRageBag",
+          "bag_item": "TheRageBag"
+        },
+        {
+          "item": "tsorcRevamp:TheRageMask",
+          "name": "愤怒面具",
+          "name_en": "The Rage Mask",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1429,
+          "chance_text": "1/7",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheRageBag",
+          "bag_item": "TheRageBag"
+        },
+        {
+          "item": "tsorcRevamp:TheRageTrophy",
+          "name": "愤怒纪念章",
+          "name_en": "The Rage Trophy",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1,
+          "chance_text": "1/10",
+          "via": "direct",
+          "source": "NPCs/Bosses/Birds/TheRage.cs#ModifyNPCLoot"
+        }
+      ],
+      "notes": [
+        "Remix 三翼联合事件（3858,1420：永恒水晶×3、三位一体×4）不属于测试版/冒险地图，未收录。"
+      ]
+    },
+    {
+      "id": "TheSorrow",
+      "name": "寒霜飞鸟—「悲伤」",
+      "name_en": "The Sorrow",
+      "npc_id": "tsorcRevamp:TheSorrow",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:TheSorrowBag",
+          "zh": "宝藏袋（悲伤）",
+          "en": "Treasure Bag (The Sorrow)",
+          "name": "宝藏袋（悲伤）",
+          "source": "Content/Items/BossBags/BossBag.cs#TheSorrowBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:EstusFlaskShard",
+          "name": "元素瓶碎片",
+          "name_en": "Estus Flask Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "TheSorrowBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "TheSorrowBag"
+        },
+        {
+          "item": "tsorcRevamp:GoldenHairpin",
+          "name": "金钗",
+          "name_en": "Golden Hairpin",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheSorrowBag",
+          "bag_item": "TheSorrowBag"
+        },
+        {
+          "item": "tsorcRevamp:CrestOfWater",
+          "name": "凝水之冠",
+          "name_en": "Crest of Water",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheSorrowBag",
+          "bag_item": "TheSorrowBag"
+        },
+        {
+          "item": "Terraria:AdamantiteDrill",
+          "name": "精金钻头",
+          "name_en": "Adamantite Drill",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheSorrowBag",
+          "bag_item": "TheSorrowBag"
+        },
+        {
+          "item": "tsorcRevamp:TheSorrowMask",
+          "name": "悲伤面具",
+          "name_en": "The Sorrow Mask",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1429,
+          "chance_text": "1/7",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheSorrowBag",
+          "bag_item": "TheSorrowBag"
+        },
+        {
+          "item": "tsorcRevamp:TheSorrowTrophy",
+          "name": "悲伤纪念章",
+          "name_en": "The Sorrow Trophy",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1,
+          "chance_text": "1/10",
+          "via": "direct",
+          "source": "NPCs/Bosses/Birds/TheSorrow.cs#ModifyNPCLoot"
+        }
+      ],
+      "notes": [
+        "Remix 三翼联合事件（3858,1420：永恒水晶×3、三位一体×4）不属于测试版/冒险地图，未收录。"
+      ]
+    },
+    {
+      "id": "TheHunter",
+      "name": "茂林飞鸟—「猎手」",
+      "name_en": "The Hunter",
+      "npc_id": "tsorcRevamp:TheHunter",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:TheHunterBag",
+          "zh": "宝藏袋（猎手）",
+          "en": "Treasure Bag (The Hunter)",
+          "name": "宝藏袋（猎手）",
+          "source": "Content/Items/BossBags/BossBag.cs#TheHunterBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "TheHunterBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "TheHunterBag"
+        },
+        {
+          "item": "tsorcRevamp:EyeOfTheHunt",
+          "name": "Mark of the Hunt",
+          "name_en": "Mark of the Hunt",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheHunterBag",
+          "bag_item": "TheHunterBag"
+        },
+        {
+          "item": "tsorcRevamp:CrestOfEarth",
+          "name": "大地之冠",
+          "name_en": "Crest of Earth",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheHunterBag",
+          "bag_item": "TheHunterBag"
+        },
+        {
+          "item": "Terraria:Drax",
+          "name": "神圣钻头",
+          "name_en": "Drax",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheHunterBag",
+          "bag_item": "TheHunterBag"
+        },
+        {
+          "item": "tsorcRevamp:TheHunterMask",
+          "name": "猎手面具",
+          "name_en": "The Hunter Mask",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1429,
+          "chance_text": "1/7",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheHunterBag",
+          "bag_item": "TheHunterBag"
+        },
+        {
+          "item": "tsorcRevamp:TheHunterTrophy",
+          "name": "猎手纪念章",
+          "name_en": "The Hunter Trophy",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1,
+          "chance_text": "1/10",
+          "via": "direct",
+          "source": "NPCs/Bosses/Birds/TheHunter.cs#ModifyNPCLoot"
+        }
+      ],
+      "notes": [
+        "Remix 三翼联合事件（3858,1420：永恒水晶×3、三位一体×4）不属于测试版/冒险地图，未收录。"
+      ]
+    },
+    {
+      "id": "TheMachine",
+      "name": "机械旧日支配者",
+      "name_en": "The Machine",
+      "npc_id": "tsorcRevamp:TheMachine",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:TheMachineBag",
+          "zh": "宝藏袋（旧日机械支配者）",
+          "en": "Treasure Bag (The Machine)",
+          "name": "宝藏袋（旧日机械支配者）",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "tsorcRevamp:IonicFury",
+          "name": "等离子狂怒",
+          "name_en": "Ionic Fury",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "tsorcRevamp:CrestOfSteel",
+          "name": "钢铁之冠",
+          "name_en": "Crest of Steel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "Terraria:TempleKey",
+          "name": "神庙钥匙",
+          "name_en": "Temple Key",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "tsorcRevamp:DamagedMechanicalScrap",
+          "name": "损坏的机械废料",
+          "name_en": "Damaged Mechanical Scrap",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "Terraria:MechanicalBatteryPiece",
+          "name": "机械电池零件",
+          "name_en": "Mechanical Battery Piece",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "Terraria:HallowedBar",
+          "name": "神圣锭",
+          "name_en": "Hallowed Bar",
+          "qty": [
+            20,
+            35
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "Terraria:SoulofFright",
+          "name": "恐惧之魂",
+          "name_en": "Soul of Fright",
+          "qty": [
+            25,
+            40
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "tsorcRevamp:TheMachineMask",
+          "name": "旧日机械支配者面具",
+          "name_en": "The Machine Mask",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1429,
+          "chance_text": "1/7",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "Terraria:LargeRuby",
+          "name": "大红宝石",
+          "name_en": "Large Ruby",
+          "qty": [
+            2,
+            2
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TheMachineBag",
+          "bag_item": "TheMachineBag"
+        },
+        {
+          "item": "tsorcRevamp:TheMachineTrophy",
+          "name": "旧日机械支配者纪念章",
+          "name_en": "The Machine Trophy",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1,
+          "chance_text": "1/10",
+          "via": "direct",
+          "source": "NPCs/Bosses/PrimeV2/TheMachine.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "Cataluminance",
+      "name": "耀翳眼",
+      "name_en": "Cataluminance",
+      "npc_id": "tsorcRevamp:Cataluminance",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:TriadBag",
+          "zh": "宝藏袋（三子魔眼）",
+          "en": "Treasure Bag (The Triad)",
+          "name": "宝藏袋（三子魔眼）",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "tsorcRevamp:AuraOfIlluminance",
+          "name": "光辉光环",
+          "name_en": "Aura of Illuminance",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "tsorcRevamp:CrestOfSky",
+          "name": "天空之冠",
+          "name_en": "Crests of Sky",
+          "qty": [
+            3,
+            3
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "tsorcRevamp:DamagedCrystal",
+          "name": "破损的水晶",
+          "name_en": "Damaged Crystal",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "tsorcRevamp:DamagedFlameNozzle",
+          "name": "破损的火焰喷嘴",
+          "name_en": "Damaged Flame Nozzle",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "tsorcRevamp:DamagedLaser",
+          "name": "破损的激光发射器",
+          "name_en": "Damaged Laser",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "tsorcRevamp:DamagedRemote",
+          "name": "破损的遥控器",
+          "name_en": "Damaged Remote",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "Terraria:MechanicalWheelPiece",
+          "name": "机械车轮片",
+          "name_en": "Mechanical Wheel Piece",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "Terraria:HallowedBar",
+          "name": "神圣锭",
+          "name_en": "Hallowed Bar",
+          "qty": [
+            20,
+            35
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "Terraria:SoulofSight",
+          "name": "视域之魂",
+          "name_en": "Soul of Sight",
+          "qty": [
+            25,
+            40
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "tsorcRevamp:TheTriadMask",
+          "name": "三子魔眼面具",
+          "name_en": "The Triad Mask",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1429,
+          "chance_text": "1/7",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#TriadBag",
+          "bag_item": "TriadBag"
+        },
+        {
+          "item": "tsorcRevamp:CataluminanceTrophy",
+          "name": "耀翳眼纪念章",
+          "name_en": "Cataluminance Trophy",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1,
+          "chance_text": "1/10",
+          "via": "direct",
+          "source": "NPCs/Bosses/Triad/Cataluminance.cs#ModifyNPCLoot"
+        }
+      ],
+      "notes": [
+        "三子魔眼（The Triad）最终 Boss；宝藏袋 TriadBag 中文名“宝藏袋（三子魔眼）”。"
+      ]
+    },
+    {
+      "id": "Death",
+      "name": "「死神」",
+      "name_en": "Death",
+      "npc_id": "tsorcRevamp:Death",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:DeathBag",
+          "zh": "宝藏袋（死神）",
+          "en": "Treasure Bag (Death)",
+          "name": "宝藏袋（死神）",
+          "source": "Content/Items/BossBags/BossBag.cs#DeathBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "DeathBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "DeathBag"
+        },
+        {
+          "item": "tsorcRevamp:HerosCrestItem",
+          "name": "Hero's Crest",
+          "name_en": "Hero's Crest",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#DeathBag",
+          "bag_item": "DeathBag"
+        },
+        {
+          "item": "tsorcRevamp:GreatMagicShieldScroll",
+          "name": "大魔法盾",
+          "name_en": "Great Magic Shield",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#DeathBag",
+          "bag_item": "DeathBag"
+        },
+        {
+          "item": "tsorcRevamp:MagicBarrierScroll",
+          "name": "中级魔法屏障",
+          "name_en": "Magic Barrier",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#DeathBag",
+          "bag_item": "DeathBag"
+        },
+        {
+          "item": "tsorcRevamp:Laevateinn",
+          "name": "莱瓦汀",
+          "name_en": "Laevateinn",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#DeathBag",
+          "bag_item": "DeathBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            3,
+            4
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#DeathBag",
+          "bag_item": "DeathBag"
+        }
+      ],
+      "aliases": [
+        "TrueDeath"
+      ],
+      "notes": [
+        "Death 与 TrueDeath（绝对死神）共用 DeathBag，合并为“死神”。"
+      ]
+    },
+    {
+      "id": "BrokenOkiku",
+      "name": "夺心魔王幻象",
+      "name_en": "Mindflayer Illusion",
+      "npc_id": "tsorcRevamp:BrokenOkiku",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:MindflayerIllusionBag",
+          "zh": "宝藏袋（夺心魔王幻象）",
+          "en": "Treasure Bag (Mindflayer Illusion)",
+          "name": "宝藏袋（夺心魔王幻象）",
+          "source": "Content/Items/BossBags/BossBag.cs#MindflayerIllusionBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "MindflayerIllusionBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "MindflayerIllusionBag"
+        },
+        {
+          "item": "tsorcRevamp:MindflayerIllusionRelic",
+          "name": "夺心魔王幻象之遗物",
+          "name_en": "Mindflayer Illusion Relic",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#MindflayerIllusionBag",
+          "bag_item": "MindflayerIllusionBag"
+        }
+      ]
+    },
+    {
+      "id": "Attraidies",
+      "name": "阿卓迪斯",
+      "name_en": "Attraidies",
+      "npc_id": "tsorcRevamp:Attraidies",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:AttraidiesBag",
+          "zh": "宝藏袋（阿卓迪斯）",
+          "en": "Treasure Bag (Attraidies)",
+          "name": "宝藏袋（阿卓迪斯）",
+          "source": "Content/Items/BossBags/BossBag.cs#AttraidiesBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:EstusFlaskShard",
+          "name": "元素瓶碎片",
+          "name_en": "Estus Flask Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "AttraidiesBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "AttraidiesBag"
+        },
+        {
+          "item": "tsorcRevamp:AuraOfDecay",
+          "name": "腐败光环",
+          "name_en": "Aura of Decay",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AttraidiesBag",
+          "bag_item": "AttraidiesBag"
+        },
+        {
+          "item": "tsorcRevamp:BloomShards",
+          "name": "绽放碎片",
+          "name_en": "Bloom Shards",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AttraidiesBag",
+          "bag_item": "AttraidiesBag"
+        },
+        {
+          "item": "tsorcRevamp:ShatteredReflection",
+          "name": "碎镜反射",
+          "name_en": "Shattered Reflection",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AttraidiesBag",
+          "bag_item": "AttraidiesBag"
+        },
+        {
+          "item": "tsorcRevamp:SeveringDusk",
+          "name": "破碎黄昏",
+          "name_en": "Severing Dusk",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AttraidiesBag",
+          "bag_item": "AttraidiesBag"
+        },
+        {
+          "item": "tsorcRevamp:PyroclasticFlow",
+          "name": "火山喷流",
+          "name_en": "Pyroclastic Flow",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AttraidiesBag",
+          "bag_item": "AttraidiesBag"
+        },
+        {
+          "item": "tsorcRevamp:HeavenPiercer",
+          "name": "天堂穿刺者",
+          "name_en": "Heaven Piercer",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AttraidiesBag",
+          "bag_item": "AttraidiesBag"
+        },
+        {
+          "item": "tsorcRevamp:TheEnd",
+          "name": "终末还是中末",
+          "name_en": "The End",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AttraidiesBag",
+          "bag_item": "AttraidiesBag"
+        },
+        {
+          "item": "tsorcRevamp:SoulOfAttraidies",
+          "name": "阿卓迪斯之魂",
+          "name_en": "Soul of Attraidies",
+          "qty": [
+            15,
+            23
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#AttraidiesBag",
+          "bag_item": "AttraidiesBag"
+        }
+      ]
+    },
+    {
+      "id": "HeroofLumelia",
+      "name": "鲁米利亚的英雄",
+      "name_en": "Hero of Lumelia",
+      "npc_id": "tsorcRevamp:HeroofLumelia",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:HeroOfLumeliaBag",
+          "zh": "宝藏袋（鲁米利亚英雄）",
+          "en": "Treasure Bag (Hero of Lumelia)",
+          "name": "宝藏袋（鲁米利亚英雄）",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "tsorcRevamp:SilverSerpentRingItem",
+          "name": "Covetous Silver Serpent Ring",
+          "name_en": "Covetous Silver Serpent Ring",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "tsorcRevamp:SoulCoin",
+          "name": "魂币",
+          "name_en": "Soul Coin",
+          "qty": [
+            100,
+            150
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "tsorcRevamp:ArrowOfBard",
+          "name": "吟游诗人之箭",
+          "name_en": "Arrow of Bard",
+          "qty": [
+            15,
+            30
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "Terraria:WolfMountItem",
+          "name": "Wolf Mount",
+          "name_en": "Wolf Mount",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "Terraria:WaterWalkingBoots",
+          "name": "水上行走靴",
+          "name_en": "Water Walking Boots",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "tsorcRevamp:MagicBarrierScroll",
+          "name": "中级魔法屏障",
+          "name_en": "Magic Barrier",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "tsorcRevamp:Humanity",
+          "name": "人性",
+          "name_en": "Humanity",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "Terraria:ObsidianSkinPotion",
+          "name": "黑曜石皮药水",
+          "name_en": "Obsidian Skin Potion",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "tsorcRevamp:CrimsonPotion",
+          "name": "猩红药水",
+          "name_en": "Crimson Potion",
+          "qty": [
+            2,
+            5
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "tsorcRevamp:ShockwavePotion",
+          "name": "冲击波药水",
+          "name_en": "Shockwave Potion",
+          "qty": [
+            2,
+            5
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "tsorcRevamp:GreaterRestorationPotion",
+          "name": "强效恢复药水",
+          "name_en": "Greater Restoration Potion",
+          "qty": [
+            2,
+            5
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        },
+        {
+          "item": "Terraria:LifeforcePotion",
+          "name": "生命力药水",
+          "name_en": "Lifeforce Potion",
+          "qty": [
+            2,
+            5
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#HeroOfLumeliaBag",
+          "bag_item": "HeroOfLumeliaBag"
+        }
+      ]
+    },
+    {
+      "id": "SerrisX",
+      "name": "「赛里斯X型」",
+      "name_en": "Serris",
+      "npc_id": "tsorcRevamp:SerrisX",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:SerrisBag",
+          "zh": "宝藏袋（赛里斯）",
+          "en": "Treasure Bag (Serris)",
+          "name": "宝藏袋（赛里斯）",
+          "source": "Content/Items/BossBags/BossBag.cs#SerrisBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "SerrisBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "SerrisBag"
+        },
+        {
+          "item": "Terraria:HarpyWings",
+          "name": "鸟妖之翼",
+          "name_en": "Harpy Wings",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SerrisBag",
+          "bag_item": "SerrisBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            1,
+            2
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SerrisBag",
+          "bag_item": "SerrisBag"
+        },
+        {
+          "item": "tsorcRevamp:DemonDrugPotion",
+          "name": "恶魔药水",
+          "name_en": "Demon Drug",
+          "qty": [
+            3,
+            7
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SerrisBag",
+          "bag_item": "SerrisBag"
+        },
+        {
+          "item": "tsorcRevamp:ArmorDrugPotion",
+          "name": "护甲药水",
+          "name_en": "Armor Drug",
+          "qty": [
+            3,
+            7
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SerrisBag",
+          "bag_item": "SerrisBag"
+        }
+      ]
+    },
+    {
+      "id": "ShadowNinja",
+      "name": "ShadowNinja",
+      "name_en": "Shadow Ninja",
+      "npc_id": "tsorcRevamp:ShadowNinja",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "elite",
+      "bags": [],
+      "drops": [
+        {
+          "item": "tsorcRevamp:YellowTail",
+          "name": "黄尾",
+          "name_en": "Yellow Tail",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.1667,
+          "chance_text": "1/6",
+          "via": "direct",
+          "source": "NPCs/Invaders/ShadowNinja.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:TaintedBow",
+          "name": "堕落之弓",
+          "name_en": "Tainted Bow",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 0.125,
+          "chance_text": "1/8",
+          "via": "direct",
+          "source": "NPCs/Invaders/ShadowNinja.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:DarkSoulItem",
+          "name": "Dark Soul",
+          "name_en": "Dark Soul",
+          "qty": [
+            900,
+            1400
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/ShadowNinja.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "on_kill",
+          "condition_key": "OnKillFirstKill",
+          "condition": "世界首次击杀（OnKill 记入 NewSlain）",
+          "source": "NPCs/Invaders/ShadowNinja.cs#OnKill"
+        }
+      ]
+    },
+    {
+      "id": "CursedDragon",
+      "name": "CursedDragon",
+      "name_en": "Cursed Dragon",
+      "npc_id": "tsorcRevamp:CursedDragon",
+      "era": "Hardmode",
+      "era_zh": "肉后",
+      "category": "invader",
+      "bags": [],
+      "drops": [
+        {
+          "item": "tsorcRevamp:DragonCharm",
+          "name": "Dragon Charm",
+          "name_en": "Dragon Charm",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "source": "NPCs/Invaders/CursedDragon.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "FirstBossKillRule",
+          "condition": "世界首次击杀（需 NPC 记录为 Boss）",
+          "source": "NPCs/Invaders/CursedDragon.cs#ModifyNPCLoot"
+        },
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "FirstBossKillRule",
+          "condition": "世界首次击杀（需 NPC 记录为 Boss）",
+          "source": "NPCs/Invaders/CursedDragon.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "Kraken",
+      "name": "克拉肯",
+      "name_en": "Kraken",
+      "npc_id": "tsorcRevamp:Kraken",
+      "era": "SuperHardmode",
+      "era_zh": "卓后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:KrakenBag",
+          "zh": "宝藏袋（克拉肯）",
+          "en": "Treasure Bag (Kraken)",
+          "name": "宝藏袋（克拉肯）",
+          "source": "Content/Items/BossBags/BossBag.cs#KrakenBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:GuardianSoul",
+          "name": "守护之魂",
+          "name_en": "Guardian Soul",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "KrakenBag"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "KrakenBag"
+        },
+        {
+          "item": "tsorcRevamp:EstusFlaskShard",
+          "name": "元素瓶碎片",
+          "name_en": "Estus Flask Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "KrakenBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "KrakenBag"
+        },
+        {
+          "item": "tsorcRevamp:DragoonHorn",
+          "name": "龙之号角",
+          "name_en": "Dragoon Horn",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#KrakenBag",
+          "bag_item": "KrakenBag"
+        },
+        {
+          "item": "tsorcRevamp:BarrowBlade",
+          "name": "巴罗之刃",
+          "name_en": "Barrow Blade",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#KrakenBag",
+          "bag_item": "KrakenBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#KrakenBag",
+          "bag_item": "KrakenBag"
+        },
+        {
+          "item": "tsorcRevamp:KrakenFlesh",
+          "name": "克拉肯遗骸",
+          "name_en": "Kraken Flesh",
+          "qty": [
+            4,
+            8
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#KrakenBag",
+          "bag_item": "KrakenBag"
+        }
+      ]
+    },
+    {
+      "id": "FireFiendMarilith",
+      "name": "火焰恶魔马瑞丽斯",
+      "name_en": "Fire Fiend Marilith",
+      "npc_id": "tsorcRevamp:FireFiendMarilith",
+      "era": "SuperHardmode",
+      "era_zh": "卓后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:MarilithBag",
+          "zh": "宝藏袋（火焰恶魔-玛瑞丽斯）",
+          "en": "Treasure Bag (Fire Fiend Marilith)",
+          "name": "宝藏袋（火焰恶魔-玛瑞丽斯）",
+          "source": "Content/Items/BossBags/BossBag.cs#MarilithBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:GuardianSoul",
+          "name": "守护之魂",
+          "name_en": "Guardian Soul",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "tsorcRevamp:EstusFlaskShard",
+          "name": "元素瓶碎片",
+          "name_en": "Estus Flask Shard",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "tsorcRevamp:ForgottenRisingSun",
+          "name": "被遗忘的旭日",
+          "name_en": "Forgotten Rising Sun",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#MarilithBag",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "tsorcRevamp:FairyInABottle",
+          "name": "瓶中仙子",
+          "name_en": "Fairy In A Bottle",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#MarilithBag",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#MarilithBag",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "Terraria:SpectreGoggles",
+          "name": "幽灵护目镜",
+          "name_en": "Spectre Goggles",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#MarilithBag",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "tsorcRevamp:FieryScale",
+          "name": "炽焰甲片",
+          "name_en": "Fiery Scale",
+          "qty": [
+            4,
+            8
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#MarilithBag",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "tsorcRevamp:MarilithSoul",
+          "name": "Marilith Soul",
+          "name_en": "Marilith Soul",
+          "qty": [
+            2,
+            2
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#MarilithBag",
+          "bag_item": "MarilithBag"
+        },
+        {
+          "item": "Terraria:LargeSapphire",
+          "name": "大蓝宝石",
+          "name_en": "Large Sapphire",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "AdventureModeRule",
+          "condition": "仅冒险模式（AdventureMode）",
+          "source": "NPCs/Bosses/SuperHardMode/Fiends/FireFiendMarilith.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "Nahdir",
+      "name": "纳迪尔",
+      "name_en": "Nahdir",
+      "npc_id": "tsorcRevamp:Nahdir",
+      "era": "SuperHardmode",
+      "era_zh": "卓后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:LichBag",
+          "zh": "宝藏袋（纳迪尔）",
+          "en": "Treasure Bag (Nahdir)",
+          "name": "宝藏袋（纳迪尔）",
+          "source": "Content/Items/BossBags/BossBag.cs#LichBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:GuardianSoul",
+          "name": "守护之魂",
+          "name_en": "Guardian Soul",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "LichBag"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "LichBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "LichBag"
+        },
+        {
+          "item": "tsorcRevamp:ForgottenGaiaSword",
+          "name": "盖亚剑",
+          "name_en": "Gaia Blade",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#LichBag",
+          "bag_item": "LichBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#LichBag",
+          "bag_item": "LichBag"
+        },
+        {
+          "item": "tsorcRevamp:LichBone",
+          "name": "巫妖王之骨",
+          "name_en": "Lich Bone",
+          "qty": [
+            4,
+            8
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#LichBag",
+          "bag_item": "LichBag"
+        }
+      ]
+    },
+    {
+      "id": "Chaos",
+      "name": "混沌",
+      "name_en": "Chaos",
+      "npc_id": "tsorcRevamp:Chaos",
+      "era": "SuperHardmode",
+      "era_zh": "卓后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:ChaosBag",
+          "zh": "宝藏袋（混沌）",
+          "en": "Treasure Bag (Chaos)",
+          "name": "宝藏袋（混沌）",
+          "source": "Content/Items/BossBags/BossBag.cs#ChaosBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:GuardianSoul",
+          "name": "守护之魂",
+          "name_en": "Guardian Soul",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "ChaosBag"
+        },
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "ChaosBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "ChaosBag"
+        },
+        {
+          "item": "tsorcRevamp:ElfinBow",
+          "name": "精灵弓",
+          "name_en": "Elfin Bow",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ChaosBag",
+          "bag_item": "ChaosBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ChaosBag",
+          "bag_item": "ChaosBag"
+        },
+        {
+          "item": "tsorcRevamp:SoulOfChaos",
+          "name": "混沌之魂",
+          "name_en": "Soul of Chaos",
+          "qty": [
+            3,
+            6
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ChaosBag",
+          "bag_item": "ChaosBag"
+        },
+        {
+          "item": "tsorcRevamp:PurgingStone",
+          "name": "净化石",
+          "name_en": "Purging Stone",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ChaosBag",
+          "bag_item": "ChaosBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            2,
+            3
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ChaosBag",
+          "bag_item": "ChaosBag"
+        }
+      ]
+    },
+    {
+      "id": "WyvernMageShadow",
+      "name": "飞龙法师堕魂—渊影",
+      "name_en": "Wyvern Mage Shadow",
+      "npc_id": "tsorcRevamp:WyvernMageShadow",
+      "era": "SuperHardmode",
+      "era_zh": "卓后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:WyvernMageShadowBag",
+          "zh": "宝藏袋（飞龙法师堕魂）",
+          "en": "Treasure Bag (Wyvern Mage Shadow)",
+          "name": "宝藏袋（飞龙法师堕魂）",
+          "source": "Content/Items/BossBags/BossBag.cs#WyvernMageShadowBag",
+          "condition_key": "GhostWyvernMageDropCondition",
+          "condition": "击败时场上没有 GhostDragonHead 存活",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:SoulVessel",
+          "name": "灵魂容器",
+          "name_en": "Soul Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "击败时场上没有 GhostDragonHead 存活 · 每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "WyvernMageShadowBag"
+        },
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "击败时场上没有 GhostDragonHead 存活 · 每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "WyvernMageShadowBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "击败时场上没有 GhostDragonHead 存活 · 每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "WyvernMageShadowBag"
+        },
+        {
+          "item": "tsorcRevamp:RingOfPower",
+          "name": "力量戒指",
+          "name_en": "Ring of Power",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 GhostDragonHead 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#WyvernMageShadowBag",
+          "bag_item": "WyvernMageShadowBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 GhostDragonHead 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#WyvernMageShadowBag",
+          "bag_item": "WyvernMageShadowBag"
+        },
+        {
+          "item": "tsorcRevamp:GhostWyvernSoul",
+          "name": "灵鬼虬龙之魂",
+          "name_en": "Soul of the Ghost Wyvern",
+          "qty": [
+            8,
+            8
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "击败时场上没有 GhostDragonHead 存活",
+          "source": "Content/Items/BossBags/BossBag.cs#WyvernMageShadowBag",
+          "bag_item": "WyvernMageShadowBag"
+        },
+        {
+          "item": "tsorcRevamp:StarlightShardItem",
+          "name": "Starlight Shard",
+          "name_en": "Starlight Shard",
+          "qty": [
+            2,
+            4
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "CursedRule",
+          "condition": "魂模式（失火者/受诅咒）",
+          "source": "NPCs/Bosses/SuperHardMode/GhostWyvernMage/WyvernMageShadow.cs#ModifyNPCLoot"
+        }
+      ]
+    },
+    {
+      "id": "SeathTheScalelessHead",
+      "name": "无鳞的冰龙—希斯",
+      "name_en": "Seath the Scaleless",
+      "npc_id": "tsorcRevamp:SeathTheScalelessHead",
+      "era": "SuperHardmode",
+      "era_zh": "卓后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:SeathBag",
+          "zh": "宝藏袋（无鳞冰龙-希斯）",
+          "en": "Treasure Bag (Seath the Scaleless)",
+          "name": "宝藏袋（无鳞冰龙-希斯）",
+          "source": "Content/Items/BossBags/BossBag.cs#SeathBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:SublimeBoneDust",
+          "name": "崇高骨尘",
+          "name_en": "Sublime Bone Dust",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagCursedRule",
+          "condition": "每角色首次开启该宝藏袋且处于魂模式",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "SeathBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "SeathBag"
+        },
+        {
+          "item": "tsorcRevamp:WingsOfSeath",
+          "name": "希斯之翼",
+          "name_en": "Wings of Seath",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SeathBag",
+          "bag_item": "SeathBag"
+        },
+        {
+          "item": "tsorcRevamp:BlueTearstoneRing",
+          "name": "蓝泪石戒指",
+          "name_en": "Blue Tearstone Ring",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SeathBag",
+          "bag_item": "SeathBag"
+        },
+        {
+          "item": "tsorcRevamp:PurgingStone",
+          "name": "净化石",
+          "name_en": "Purging Stone",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SeathBag",
+          "bag_item": "SeathBag"
+        },
+        {
+          "item": "tsorcRevamp:DragonEssence",
+          "name": "龙之真髓",
+          "name_en": "Dragon Essence",
+          "qty": [
+            5,
+            10
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SeathBag",
+          "bag_item": "SeathBag"
+        },
+        {
+          "item": "tsorcRevamp:BequeathedSoul",
+          "name": "遗赠领主冰龙希斯的灵魂碎片",
+          "name_en": "Bequeathed Lord Soul Shard",
+          "qty": [
+            3,
+            6
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SeathBag",
+          "bag_item": "SeathBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#SeathBag",
+          "bag_item": "SeathBag"
+        }
+      ]
+    },
+    {
+      "id": "GreatSerpentHead",
+      "name": "大蟒蛇",
+      "name_en": "Great Serpent",
+      "npc_id": "tsorcRevamp:GreatSerpentHead",
+      "era": "SuperHardmode",
+      "era_zh": "卓后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "mod:OolacileSerpentBag",
+          "zh": null,
+          "en": "Treasure Bag (Great Abyssal Serpent)",
+          "name": "Treasure Bag (Great Abyssal Serpent)",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileSerpentBag",
+          "condition_key": "SuperHardmodeRule",
+          "condition": "仅卓后（Super Hardmode）",
+          "contents_complete": true
+        },
+        {
+          "item": "mod:GreatSerpentBag",
+          "zh": null,
+          "en": "Treasure Bag (Great Serpent)",
+          "name": "Treasure Bag (Great Serpent)",
+          "source": "Content/Items/BossBags/BossBag.cs#GreatSerpentBag",
+          "condition_key": "NonSuperHardmodeRule",
+          "condition": "仅非卓后（肉前/肉后）",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "仅卓后（Super Hardmode） · 每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "OolacileSerpentBag"
+        },
+        {
+          "item": "tsorcRevamp:AbyssalFang",
+          "name": "Abyssal Fang",
+          "name_en": "Abyssal Fang",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition_key": "SuperHardmodeRule",
+          "condition": "仅卓后（Super Hardmode）",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileSerpentBag",
+          "bag_item": "OolacileSerpentBag"
+        },
+        {
+          "item": "tsorcRevamp:Humanity",
+          "name": "人性",
+          "name_en": "Humanity",
+          "qty": [
+            3,
+            6
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "仅卓后（Super Hardmode）",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileSerpentBag",
+          "bag_item": "OolacileSerpentBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            2,
+            4
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "仅卓后（Super Hardmode）",
+          "source": "Content/Items/BossBags/BossBag.cs#OolacileSerpentBag",
+          "bag_item": "OolacileSerpentBag"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "仅非卓后（肉前/肉后） · 每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "GreatSerpentBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "仅非卓后（肉前/肉后） · 每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "GreatSerpentBag"
+        },
+        {
+          "item": "tsorcRevamp:GreatSerpentSoul",
+          "name": "Great Serpent Soul",
+          "name_en": "Great Serpent Soul",
+          "qty": [
+            4,
+            4
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "仅非卓后（肉前/肉后）",
+          "source": "Content/Items/BossBags/BossBag.cs#GreatSerpentBag",
+          "bag_item": "GreatSerpentBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            3,
+            3
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "condition": "仅非卓后（肉前/肉后）",
+          "source": "Content/Items/BossBags/BossBag.cs#GreatSerpentBag",
+          "bag_item": "GreatSerpentBag"
+        }
+      ],
+      "notes": [
+        "源码里有 2 个只在测试版（冒险）地图生效的 DynamicEvents 触发点：① 最终坐标 (5221,1506)（旧 5221,1306）无阶段条件，生成点最终 (5155,1518)，掉 GreatSerpentBag（含耐力容器）；② 最终坐标 (1012,721)（旧 1012,521）条件 SuperHardModeCustomCondition（卓后），生成点最终 (1012,731)，掉 OolacileSerpentBag（无耐力容器）。当前覆盖图按早先删除清单把 5221,1506 删了，所以图上只剩卓后一处。"
+      ],
+      "map_triggers": [
+        {
+          "event_id": "52555db4-1a0f-4db1-8325-e5fc2981b319",
+          "name": "非卓后/常规遭遇",
+          "center": [
+            5221,
+            1506
+          ],
+          "legacy_center": [
+            5221,
+            1306
+          ],
+          "spawn": [
+            5155,
+            1518
+          ],
+          "world_condition": "OnlyAdventureMapCondition",
+          "stage_condition": "无（Always；血量随当前进度：肉前 2万 / 肉后 5万）",
+          "bag": "GreatSerpentBag"
+        },
+        {
+          "event_id": "80597988-ab62-43cf-9b67-9025d7c84a30",
+          "name": "卓后遭遇",
+          "center": [
+            1012,
+            721
+          ],
+          "legacy_center": [
+            1012,
+            521
+          ],
+          "spawn": [
+            1012,
+            731
+          ],
+          "world_condition": "OnlyAdventureMapCondition",
+          "stage_condition": "SuperHardModeCustomCondition（仅卓后；血量 65万）",
+          "bag": "OolacileSerpentBag"
+        }
+      ]
+    },
+    {
+      "id": "Artorias",
+      "name": "亚尔特留斯",
+      "name_en": "Artorias",
+      "npc_id": "tsorcRevamp:Artorias",
+      "era": "SuperHardmode",
+      "era_zh": "卓后",
+      "category": "boss",
+      "bags": [
+        {
+          "item": "tsorcRevamp:ArtoriasBag",
+          "zh": "宝藏袋（亚尔特留斯）",
+          "en": "Treasure Bag (Artorias)",
+          "name": "宝藏袋（亚尔特留斯）",
+          "source": "Content/Items/BossBags/BossBag.cs#ArtoriasBag",
+          "contents_complete": true
+        }
+      ],
+      "drops": [
+        {
+          "item": "tsorcRevamp:GuardianSoul",
+          "name": "守护之魂",
+          "name_en": "Guardian Soul",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "ArtoriasBag"
+        },
+        {
+          "item": "tsorcRevamp:StaminaVessel",
+          "name": "耐力容器",
+          "name_en": "Stamina Vessel",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（不要求魂模式）",
+          "source": "tsorcRevamp.cs#AssignedBossExtras",
+          "bag_item": "ArtoriasBag"
+        },
+        {
+          "item": "Terraria:PotionOfReturn",
+          "name": "返回药水",
+          "name_en": "Potion of Return",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_extra",
+          "condition_key": "FirstBagRule",
+          "condition": "每角色首次开启该宝藏袋（硬核 Boss 袋附加）",
+          "source": "tsorcRevamp.cs#HardmodeBossBags;BossBag.cs#VanillaBossBag",
+          "bag_item": "ArtoriasBag"
+        },
+        {
+          "item": "tsorcRevamp:CovenantOfArtoriasItem",
+          "name": "Covenant of Artorias",
+          "name_en": "Covenant of Artorias",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ArtoriasBag",
+          "bag_item": "ArtoriasBag"
+        },
+        {
+          "item": "tsorcRevamp:RingofArtorias",
+          "name": "亚尔特留斯之戒",
+          "name_en": "Ring of Artorias",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ArtoriasBag",
+          "bag_item": "ArtoriasBag"
+        },
+        {
+          "item": "tsorcRevamp:WolfRingItem",
+          "name": "Wolf Ring",
+          "name_en": "Wolf Ring",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ArtoriasBag",
+          "bag_item": "ArtoriasBag"
+        },
+        {
+          "item": "tsorcRevamp:SoulOfArtorias",
+          "name": "亚尔特留斯之魂",
+          "name_en": "Soul of Artorias",
+          "qty": [
+            6,
+            6
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ArtoriasBag",
+          "bag_item": "ArtoriasBag"
+        },
+        {
+          "item": "tsorcRevamp:HolyWarElixir",
+          "name": "圣战神剂",
+          "name_en": "Holy War Elixir",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "bag_content",
+          "source": "Content/Items/BossBags/BossBag.cs#ArtoriasBag",
+          "bag_item": "ArtoriasBag"
+        },
+        {
+          "item": "Terraria:LargeAmethyst",
+          "name": "大紫晶",
+          "name_en": "Large Amethyst",
+          "qty": [
+            1,
+            1
+          ],
+          "chance": 1.0,
+          "chance_text": "100%",
+          "via": "direct",
+          "condition_key": "AdventureModeRule",
+          "condition": "仅冒险模式（AdventureMode）",
+          "source": "NPCs/Bosses/SuperHardMode/Artorias.cs#ModifyNPCLoot"
+        }
+      ]
+    }
+  ]
+}

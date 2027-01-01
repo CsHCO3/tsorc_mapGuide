@@ -1,0 +1,6982 @@
+{
+ "1": {
+  "name": "Iron Pickaxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 0,
+  "sell": 400
+ },
+ "3": {
+  "name": "Stone Block",
+  "type": [
+   "block",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "4": {
+  "name": "Iron Broadsword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 360
+ },
+ "5": {
+  "name": "Mushroom",
+  "type": [
+   "potion",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 250
+ },
+ "6": {
+  "name": "Iron Shortsword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 280
+ },
+ "7": {
+  "name": "Iron Hammer",
+  "type": [
+   "tool"
+  ],
+  "rare": 0,
+  "sell": 320
+ },
+ "8": {
+  "name": "Torch",
+  "type": [
+   "furniture",
+   "light source",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 10
+ },
+ "9": {
+  "name": "Wood",
+  "type": [
+   "block",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "11": {
+  "name": "Iron Ore",
+  "type": [
+   "ore",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 100
+ },
+ "16": {
+  "name": "Silver Watch",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1000
+ },
+ "17": {
+  "name": "Gold Watch",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 2000
+ },
+ "18": {
+  "name": "Depth Meter",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 2500
+ },
+ "19": {
+  "name": "Gold Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1200
+ },
+ "20": {
+  "name": "Copper Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 150
+ },
+ "21": {
+  "name": "Silver Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 600
+ },
+ "22": {
+  "name": "Iron Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 300
+ },
+ "23": {
+  "name": "Gel",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1
+ },
+ "29": {
+  "name": "Life Crystal",
+  "type": [
+   "permanent booster",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 15000
+ },
+ "31": {
+  "name": "Bottle",
+  "type": [
+   "furniture",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 4
+ },
+ "37": {
+  "name": "Goggles",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 200
+ },
+ "40": {
+  "name": "Wooden Arrow",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1
+ },
+ "41": {
+  "name": "Flaming Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 0,
+  "sell": 2
+ },
+ "42": {
+  "name": "Shuriken",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 3
+ },
+ "44": {
+  "name": "Demon Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 3600
+ },
+ "46": {
+  "name": "Light's Bane",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 2700
+ },
+ "47": {
+  "name": "Unholy Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 1,
+  "sell": 8
+ },
+ "48": {
+  "name": "Chest",
+  "type": [
+   "furniture",
+   "storage",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 100
+ },
+ "49": {
+  "name": "Band of Regeneration",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "50": {
+  "name": "Magic Mirror",
+  "type": [
+   "tool",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "51": {
+  "name": "Jester's Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 1,
+  "sell": 20
+ },
+ "53": {
+  "name": "Cloud in a Bottle",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "54": {
+  "name": "Hermes Boots",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "55": {
+  "name": "Enchanted Boomerang",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "57": {
+  "name": "Demonite Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 3000
+ },
+ "60": {
+  "name": "Vile Mushroom",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 10
+ },
+ "64": {
+  "name": "Vilethorn",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 15000
+ },
+ "65": {
+  "name": "Starfury",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "66": {
+  "name": "Purification Powder",
+  "type": [
+   "miscellaneous"
+  ],
+  "rare": 0,
+  "sell": 15
+ },
+ "67": {
+  "name": "Vile Powder",
+  "type": [
+   "miscellaneous",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "68": {
+  "name": "Rotten Chunk",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 2
+ },
+ "69": {
+  "name": "Worm Tooth",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "70": {
+  "name": "Worm Food",
+  "type": [
+   "boss summon"
+  ],
+  "rare": 1,
+  "sell": 0
+ },
+ "72": {
+  "name": "Silver Coin",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "73": {
+  "name": "Gold Coin",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "74": {
+  "name": "Platinum Coin",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "75": {
+  "name": "Fallen Star",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 500
+ },
+ "76": {
+  "name": "Copper Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 200
+ },
+ "77": {
+  "name": "Iron Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 800
+ },
+ "78": {
+  "name": "Silver Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 2000
+ },
+ "80": {
+  "name": "Copper Chainmail",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 250
+ },
+ "81": {
+  "name": "Iron Chainmail",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 1000
+ },
+ "82": {
+  "name": "Silver Chainmail",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 2500
+ },
+ "84": {
+  "name": "Grappling Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 1,
+  "sell": 4000
+ },
+ "86": {
+  "name": "Shadow Scale",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 100
+ },
+ "87": {
+  "name": "Piggy Bank",
+  "type": [
+   "furniture",
+   "storage"
+  ],
+  "rare": 0,
+  "sell": 2000
+ },
+ "88": {
+  "name": "Mining Helmet",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 8000
+ },
+ "89": {
+  "name": "Copper Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 150
+ },
+ "90": {
+  "name": "Iron Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 600
+ },
+ "91": {
+  "name": "Silver Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 1500
+ },
+ "95": {
+  "name": "Flintlock Pistol",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "96": {
+  "name": "Musket",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 15000
+ },
+ "97": {
+  "name": "Musket Ball",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1
+ },
+ "98": {
+  "name": "Minishark",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 70000
+ },
+ "99": {
+  "name": "Iron Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 280
+ },
+ "100": {
+  "name": "Shadow Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 4500
+ },
+ "101": {
+  "name": "Shadow Scalemail",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 6000
+ },
+ "102": {
+  "name": "Shadow Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 7500
+ },
+ "103": {
+  "name": "Nightmare Pickaxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 1,
+  "sell": 3600
+ },
+ "104": {
+  "name": "The Breaker",
+  "type": [
+   "tool"
+  ],
+  "rare": 1,
+  "sell": 3000
+ },
+ "105": {
+  "name": "Candle",
+  "type": [
+   "furniture",
+   "light Source",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 300
+ },
+ "109": {
+  "name": "Mana Crystal",
+  "type": [
+   "permanent booster",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 2500
+ },
+ "111": {
+  "name": "Band of Starpower",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 15000
+ },
+ "112": {
+  "name": "Flower of Fire",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 25000
+ },
+ "113": {
+  "name": "Magic Missile",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 17500
+ },
+ "115": {
+  "name": "Shadow Orb",
+  "type": [
+   "light pet"
+  ],
+  "rare": 1,
+  "sell": 15000
+ },
+ "117": {
+  "name": "Meteorite Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 1400
+ },
+ "119": {
+  "name": "Flamarang",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "120": {
+  "name": "Molten Fury",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 5400
+ },
+ "121": {
+  "name": "Volcano",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 5400
+ },
+ "126": {
+  "name": "Bottled Water",
+  "type": [
+   "potion",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 4
+ },
+ "127": {
+  "name": "Space Gun",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 4000
+ },
+ "149": {
+  "name": "Book",
+  "type": [
+   "furniture",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 300
+ },
+ "150": {
+  "name": "Cobweb",
+  "type": [
+   "block",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "151": {
+  "name": "Necro Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 2,
+  "sell": 9000
+ },
+ "152": {
+  "name": "Necro Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 2,
+  "sell": 6000
+ },
+ "153": {
+  "name": "Necro Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 2,
+  "sell": 6000
+ },
+ "154": {
+  "name": "Bone",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 10
+ },
+ "155": {
+  "name": "Muramasa",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 17500
+ },
+ "156": {
+  "name": "Cobalt Shield",
+  "type": [
+   "shield",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 17500
+ },
+ "157": {
+  "name": "Aqua Scepter",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 17500
+ },
+ "158": {
+  "name": "Lucky Horseshoe",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 5400
+ },
+ "159": {
+  "name": "Shiny Red Balloon",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 15000
+ },
+ "160": {
+  "name": "Harpoon",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 5400
+ },
+ "162": {
+  "name": "Ball O' Hurt",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 15000
+ },
+ "163": {
+  "name": "Blue Moon",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 17500
+ },
+ "164": {
+  "name": "Handgun",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 17500
+ },
+ "166": {
+  "name": "Bomb",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 60
+ },
+ "168": {
+  "name": "Grenade",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 15
+ },
+ "169": {
+  "name": "Sand Block",
+  "type": [
+   "block",
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "175": {
+  "name": "Hellstone Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 4000
+ },
+ "177": {
+  "name": "Sapphire",
+  "type": [
+   "gem",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1125
+ },
+ "178": {
+  "name": "Ruby",
+  "type": [
+   "gem",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 2250
+ },
+ "179": {
+  "name": "Emerald",
+  "type": [
+   "gem",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1500
+ },
+ "180": {
+  "name": "Topaz",
+  "type": [
+   "gem",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 750
+ },
+ "181": {
+  "name": "Amethyst",
+  "type": [
+   "gem",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 375
+ },
+ "182": {
+  "name": "Diamond",
+  "type": [
+   "gem",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 3000
+ },
+ "185": {
+  "name": "Ivy Whip",
+  "type": [
+   "tool"
+  ],
+  "rare": 3,
+  "sell": 4000
+ },
+ "186": {
+  "name": "Breathing Reed",
+  "type": [
+   "weapon",
+   "tool"
+  ],
+  "rare": 1,
+  "sell": 2000
+ },
+ "187": {
+  "name": "Flipper",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 2000
+ },
+ "188": {
+  "name": "Healing Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "189": {
+  "name": "Mana Potion",
+  "type": [
+   "potion",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 50
+ },
+ "190": {
+  "name": "Blade of Grass",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 5400
+ },
+ "191": {
+  "name": "Thorn Chakram",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 10000
+ },
+ "193": {
+  "name": "Obsidian Skull",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 5400
+ },
+ "197": {
+  "name": "Star Cannon",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 100000
+ },
+ "198": {
+  "name": "Blue Phaseblade",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 5400
+ },
+ "199": {
+  "name": "Red Phaseblade",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 5400
+ },
+ "200": {
+  "name": "Green Phaseblade",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 5400
+ },
+ "201": {
+  "name": "Purple Phaseblade",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 5400
+ },
+ "203": {
+  "name": "Yellow Phaseblade",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 5400
+ },
+ "204": {
+  "name": "Meteor Hamaxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 1,
+  "sell": 3000
+ },
+ "205": {
+  "name": "Empty Bucket",
+  "type": [
+   "tool",
+   "armor",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "209": {
+  "name": "Stinger",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 40
+ },
+ "211": {
+  "name": "Feral Claws",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 10000
+ },
+ "212": {
+  "name": "Anklet of the Wind",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 10000
+ },
+ "213": {
+  "name": "Staff of Regrowth",
+  "type": [
+   "tool",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 5000
+ },
+ "216": {
+  "name": "Shackle",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 2000
+ },
+ "218": {
+  "name": "Flamelash",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 25000
+ },
+ "219": {
+  "name": "Phoenix Blaster",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 35000
+ },
+ "220": {
+  "name": "Sunfury",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 25000
+ },
+ "223": {
+  "name": "Nature's Gift",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 5400
+ },
+ "225": {
+  "name": "Silk",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 200
+ },
+ "227": {
+  "name": "Restoration Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 300
+ },
+ "234": {
+  "name": "Meteor Shot",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 1,
+  "sell": 1
+ },
+ "235": {
+  "name": "Sticky Bomb",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 100
+ },
+ "236": {
+  "name": "Black Lens",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1000
+ },
+ "238": {
+  "name": "Wizard Hat",
+  "type": [
+   "armor"
+  ],
+  "rare": 2,
+  "sell": 2000
+ },
+ "243": {
+  "name": "Bunny Hood",
+  "type": [
+   "vanity"
+  ],
+  "rare": 0,
+  "sell": 4000
+ },
+ "247": {
+  "name": "Hero's Hat",
+  "type": [
+   "vanity"
+  ],
+  "rare": 0,
+  "sell": 2000
+ },
+ "248": {
+  "name": "Hero's Shirt",
+  "type": [
+   "vanity"
+  ],
+  "rare": 0,
+  "sell": 1000
+ },
+ "249": {
+  "name": "Hero's Pants",
+  "type": [
+   "vanity"
+  ],
+  "rare": 0,
+  "sell": 1000
+ },
+ "259": {
+  "name": "Leather",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 10
+ },
+ "262": {
+  "name": "Robe",
+  "type": [
+   "vanity",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 400
+ },
+ "264": {
+  "name": "Gold Crown",
+  "type": [
+   "vanity",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 2000
+ },
+ "265": {
+  "name": "Hellfire Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 2,
+  "sell": 20
+ },
+ "266": {
+  "name": "Sandgun",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 2000
+ },
+ "267": {
+  "name": "Guide Voodoo Doll",
+  "type": [
+   "boss summon",
+   "accessory"
+  ],
+  "rare": 0,
+  "sell": 200
+ },
+ "268": {
+  "name": "Diving Helmet",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 200
+ },
+ "271": {
+  "name": "Familiar Wig",
+  "type": [
+   "vanity"
+  ],
+  "rare": 0,
+  "sell": 2000
+ },
+ "272": {
+  "name": "Demon Scythe",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 15000
+ },
+ "273": {
+  "name": "Night's Edge",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 40000
+ },
+ "274": {
+  "name": "Dark Lance",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 25000
+ },
+ "275": {
+  "name": "Coral",
+  "type": [
+   "furniture",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 200
+ },
+ "277": {
+  "name": "Trident",
+  "type": [
+   "weapon",
+   "tool"
+  ],
+  "rare": 1,
+  "sell": 2000
+ },
+ "278": {
+  "name": "Silver Bullet",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 0,
+  "sell": 3
+ },
+ "279": {
+  "name": "Throwing Knife",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 10
+ },
+ "280": {
+  "name": "Spear",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 200
+ },
+ "281": {
+  "name": "Blowpipe",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 2000
+ },
+ "282": {
+  "name": "Glowstick",
+  "type": [
+   "miscellaneous",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 2
+ },
+ "283": {
+  "name": "Seed",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "284": {
+  "name": "Wooden Boomerang",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 2000
+ },
+ "285": {
+  "name": "Aglet",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 5000
+ },
+ "286": {
+  "name": "Sticky Glowstick",
+  "type": [
+   "miscellaneous"
+  ],
+  "rare": 0,
+  "sell": 4
+ },
+ "287": {
+  "name": "Poisoned Knife",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 12
+ },
+ "288": {
+  "name": "Obsidian Skin Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "289": {
+  "name": "Regeneration Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "290": {
+  "name": "Swiftness Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "291": {
+  "name": "Gills Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "292": {
+  "name": "Ironskin Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "293": {
+  "name": "Mana Regeneration Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "294": {
+  "name": "Magic Power Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "295": {
+  "name": "Featherfall Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "296": {
+  "name": "Spelunker Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "297": {
+  "name": "Invisibility Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "298": {
+  "name": "Shine Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "299": {
+  "name": "Night Owl Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "300": {
+  "name": "Battle Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "301": {
+  "name": "Thorns Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "302": {
+  "name": "Water Walking Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "303": {
+  "name": "Archery Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "304": {
+  "name": "Hunter Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "305": {
+  "name": "Gravitation Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "306": {
+  "name": "Gold Chest",
+  "type": [
+   "furniture",
+   "storage",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1000
+ },
+ "307": {
+  "name": "Daybloom Seeds",
+  "type": [
+   "seeds"
+  ],
+  "rare": 0,
+  "sell": 16
+ },
+ "308": {
+  "name": "Moonglow Seeds",
+  "type": [
+   "seeds"
+  ],
+  "rare": 0,
+  "sell": 16
+ },
+ "309": {
+  "name": "Blinkroot Seeds",
+  "type": [
+   "seeds"
+  ],
+  "rare": 0,
+  "sell": 16
+ },
+ "310": {
+  "name": "Deathweed Seeds",
+  "type": [
+   "seeds"
+  ],
+  "rare": 0,
+  "sell": 16
+ },
+ "312": {
+  "name": "Fireblossom Seeds",
+  "type": [
+   "seeds"
+  ],
+  "rare": 0,
+  "sell": 16
+ },
+ "314": {
+  "name": "Moonglow",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "315": {
+  "name": "Blinkroot",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "316": {
+  "name": "Deathweed",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "318": {
+  "name": "Fireblossom",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "319": {
+  "name": "Shark Fin",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 40
+ },
+ "320": {
+  "name": "Feather",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 10
+ },
+ "321": {
+  "name": "Tombstone",
+  "type": [
+   "furniture"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "322": {
+  "name": "Mime Mask",
+  "type": [
+   "vanity"
+  ],
+  "rare": 0,
+  "sell": 4000
+ },
+ "324": {
+  "name": "Illegal Gun Parts",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 40000
+ },
+ "327": {
+  "name": "Golden Key",
+  "type": [
+   "key"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "328": {
+  "name": "Shadow Chest",
+  "type": [
+   "furniture",
+   "storage",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1000
+ },
+ "329": {
+  "name": "Shadow Key",
+  "type": [
+   "key"
+  ],
+  "rare": 0,
+  "sell": 17500
+ },
+ "353": {
+  "name": "Ale",
+  "type": [
+   "potion",
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "357": {
+  "name": "Bowl of Soup",
+  "type": [
+   "food",
+   "potion"
+  ],
+  "rare": 2,
+  "sell": 2000
+ },
+ "361": {
+  "name": "Goblin Battle Standard",
+  "type": [
+   "event summon"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "368": {
+  "name": "Excalibur",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 46000
+ },
+ "371": {
+  "name": "Cobalt Hat",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 15000
+ },
+ "372": {
+  "name": "Cobalt Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 15000
+ },
+ "373": {
+  "name": "Cobalt Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 15000
+ },
+ "374": {
+  "name": "Cobalt Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 12000
+ },
+ "375": {
+  "name": "Cobalt Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 9000
+ },
+ "376": {
+  "name": "Mythril Hood",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 22500
+ },
+ "377": {
+  "name": "Mythril Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 22500
+ },
+ "378": {
+  "name": "Mythril Hat",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 22500
+ },
+ "379": {
+  "name": "Mythril Chainmail",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 18000
+ },
+ "380": {
+  "name": "Mythril Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 13500
+ },
+ "381": {
+  "name": "Cobalt Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 2100
+ },
+ "382": {
+  "name": "Mythril Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 4400
+ },
+ "389": {
+  "name": "Dao of Pow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 28800
+ },
+ "390": {
+  "name": "Mythril Halberd",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 13500
+ },
+ "391": {
+  "name": "Adamantite Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 6000
+ },
+ "393": {
+  "name": "Compass",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 2500
+ },
+ "394": {
+  "name": "Diving Gear",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "396": {
+  "name": "Obsidian Horseshoe",
+  "type": [
+   "accessory"
+  ],
+  "rare": 4,
+  "sell": 12000
+ },
+ "397": {
+  "name": "Obsidian Shield",
+  "type": [
+   "shield",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "400": {
+  "name": "Adamantite Headgear",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "401": {
+  "name": "Adamantite Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "402": {
+  "name": "Adamantite Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "403": {
+  "name": "Adamantite Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 24000
+ },
+ "404": {
+  "name": "Adamantite Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 18000
+ },
+ "406": {
+  "name": "Adamantite Glaive",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 18000
+ },
+ "410": {
+  "name": "Mining Shirt",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 1000
+ },
+ "411": {
+  "name": "Mining Pants",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 1000
+ },
+ "422": {
+  "name": "Holy Water",
+  "type": [
+   "miscellaneous",
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 40
+ },
+ "425": {
+  "name": "Fairy Bell",
+  "type": [
+   "light pet"
+  ],
+  "rare": 5,
+  "sell": 50000
+ },
+ "426": {
+  "name": "Breaker Blade",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "427": {
+  "name": "Blue Torch",
+  "type": [
+   "furniture",
+   "light source"
+  ],
+  "rare": 0,
+  "sell": 40
+ },
+ "429": {
+  "name": "Green Torch",
+  "type": [
+   "furniture",
+   "light source"
+  ],
+  "rare": 0,
+  "sell": 40
+ },
+ "430": {
+  "name": "Purple Torch",
+  "type": [
+   "furniture",
+   "light source"
+  ],
+  "rare": 0,
+  "sell": 40
+ },
+ "432": {
+  "name": "Yellow Torch",
+  "type": [
+   "furniture",
+   "light source"
+  ],
+  "rare": 0,
+  "sell": 40
+ },
+ "434": {
+  "name": "Clockwork Assault Rifle",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "435": {
+  "name": "Cobalt Repeater",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 12000
+ },
+ "437": {
+  "name": "Dual Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "481": {
+  "name": "Adamantite Repeater",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 24000
+ },
+ "482": {
+  "name": "Adamantite Sword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 27600
+ },
+ "483": {
+  "name": "Cobalt Sword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 13800
+ },
+ "485": {
+  "name": "Moon Charm",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "487": {
+  "name": "Crystal Ball",
+  "type": [
+   "furniture",
+   "crafting station"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "489": {
+  "name": "Sorcerer Emblem",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "490": {
+  "name": "Warrior Emblem",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "491": {
+  "name": "Ranger Emblem",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "492": {
+  "name": "Demon Wings",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 80000
+ },
+ "494": {
+  "name": "Magical Harp",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 40000
+ },
+ "495": {
+  "name": "Rainbow Rod",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 40000
+ },
+ "496": {
+  "name": "Ice Rod",
+  "type": [
+   "weapon",
+   "tool"
+  ],
+  "rare": 4,
+  "sell": 100000
+ },
+ "497": {
+  "name": "Neptune's Shell",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 75000
+ },
+ "499": {
+  "name": "Greater Healing Potion",
+  "type": [
+   "potion",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 1000
+ },
+ "500": {
+  "name": "Greater Mana Potion",
+  "type": [
+   "potion",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 100
+ },
+ "501": {
+  "name": "Pixie Dust",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 100
+ },
+ "502": {
+  "name": "Crystal Shard",
+  "type": [
+   "furniture",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 1600
+ },
+ "506": {
+  "name": "Flamethrower",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 100000
+ },
+ "507": {
+  "name": "Bell",
+  "type": [
+   "miscellaneous",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 2000
+ },
+ "508": {
+  "name": "Harp",
+  "type": [
+   "miscellaneous",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 2000
+ },
+ "514": {
+  "name": "Laser Rifle",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "515": {
+  "name": "Crystal Bullet",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 3,
+  "sell": 6
+ },
+ "516": {
+  "name": "Holy Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 3,
+  "sell": 16
+ },
+ "517": {
+  "name": "Magic Dagger",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 50000
+ },
+ "518": {
+  "name": "Crystal Storm",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 40000
+ },
+ "519": {
+  "name": "Cursed Flames",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 40000
+ },
+ "520": {
+  "name": "Soul of Light",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 200
+ },
+ "521": {
+  "name": "Soul of Night",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 200
+ },
+ "522": {
+  "name": "Cursed Flame",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 800
+ },
+ "523": {
+  "name": "Cursed Torch",
+  "type": [
+   "furniture",
+   "light source",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 30
+ },
+ "527": {
+  "name": "Dark Shard",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 900
+ },
+ "528": {
+  "name": "Light Shard",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 900
+ },
+ "531": {
+  "name": "Spell Tome",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "532": {
+  "name": "Star Cloak",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "533": {
+  "name": "Megashark",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 70000
+ },
+ "535": {
+  "name": "Philosopher's Stone",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "536": {
+  "name": "Titan Glove",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "537": {
+  "name": "Cobalt Naginata",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 9000
+ },
+ "544": {
+  "name": "Mechanical Eye",
+  "type": [
+   "boss summon",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 0
+ },
+ "545": {
+  "name": "Cursed Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 3,
+  "sell": 8
+ },
+ "546": {
+  "name": "Cursed Bullet",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 3,
+  "sell": 6
+ },
+ "547": {
+  "name": "Soul of Fright",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 8000
+ },
+ "548": {
+  "name": "Soul of Might",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 8000
+ },
+ "549": {
+  "name": "Soul of Sight",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 8000
+ },
+ "550": {
+  "name": "Gungnir",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 46000
+ },
+ "554": {
+  "name": "Cross Necklace",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "555": {
+  "name": "Mana Flower",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 10000
+ },
+ "560": {
+  "name": "Slime Crown",
+  "type": [
+   "boss summon"
+  ],
+  "rare": 1,
+  "sell": 0
+ },
+ "561": {
+  "name": "Light Disc",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 150000
+ },
+ "578": {
+  "name": "Hallowed Repeater",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 40000
+ },
+ "593": {
+  "name": "Snow Block",
+  "type": [
+   "block",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "602": {
+  "name": "Snow Globe",
+  "type": [
+   "event summon"
+  ],
+  "rare": 2,
+  "sell": 0
+ },
+ "656": {
+  "name": "Rich Mahogany Sword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "670": {
+  "name": "Ice Boomerang",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "672": {
+  "name": "Cutlass",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 36000
+ },
+ "674": {
+  "name": "True Excalibur",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "675": {
+  "name": "True Night's Edge",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "676": {
+  "name": "Frostbrand",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 50000
+ },
+ "678": {
+  "name": "Red Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 4,
+  "sell": 0
+ },
+ "682": {
+  "name": "Marrow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 5400
+ },
+ "683": {
+  "name": "Unholy Trident",
+  "type": [
+   "weapon"
+  ],
+  "rare": 6,
+  "sell": 100000
+ },
+ "684": {
+  "name": "Frost Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 5,
+  "sell": 50000
+ },
+ "685": {
+  "name": "Frost Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 5,
+  "sell": 40000
+ },
+ "686": {
+  "name": "Frost Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 5,
+  "sell": 30000
+ },
+ "687": {
+  "name": "Tin Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 225
+ },
+ "688": {
+  "name": "Tin Chainmail",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 375
+ },
+ "689": {
+  "name": "Tin Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 300
+ },
+ "693": {
+  "name": "Tungsten Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 2250
+ },
+ "694": {
+  "name": "Tungsten Chainmail",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 3750
+ },
+ "695": {
+  "name": "Tungsten Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 3000
+ },
+ "696": {
+  "name": "Platinum Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 4500
+ },
+ "697": {
+  "name": "Platinum Chainmail",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 7500
+ },
+ "698": {
+  "name": "Platinum Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 6000
+ },
+ "705": {
+  "name": "Tungsten Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 900
+ },
+ "706": {
+  "name": "Platinum Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1800
+ },
+ "723": {
+  "name": "Beam Sword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "724": {
+  "name": "Ice Blade",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 4000
+ },
+ "726": {
+  "name": "Frost Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 40000
+ },
+ "733": {
+  "name": "Rich Mahogany Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "734": {
+  "name": "Rich Mahogany Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "735": {
+  "name": "Rich Mahogany Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "739": {
+  "name": "Amethyst Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 400
+ },
+ "740": {
+  "name": "Topaz Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 600
+ },
+ "741": {
+  "name": "Sapphire Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 2000
+ },
+ "742": {
+  "name": "Emerald Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 3000
+ },
+ "743": {
+  "name": "Ruby Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 4000
+ },
+ "744": {
+  "name": "Diamond Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 6000
+ },
+ "756": {
+  "name": "Mushroom Spear",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 140000
+ },
+ "773": {
+  "name": "Rocket III",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 20
+ },
+ "774": {
+  "name": "Rocket IV",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "786": {
+  "name": "Bone Wings",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 80000
+ },
+ "788": {
+  "name": "Nettle Burst",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 40000
+ },
+ "792": {
+  "name": "Crimson Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "793": {
+  "name": "Crimson Scalemail",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 8000
+ },
+ "794": {
+  "name": "Crimson Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 6000
+ },
+ "795": {
+  "name": "Blood Butcherer",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 2700
+ },
+ "796": {
+  "name": "Tendon Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 3600
+ },
+ "799": {
+  "name": "Blood Lust Cluster",
+  "type": [
+   "tool"
+  ],
+  "rare": 1,
+  "sell": 2700
+ },
+ "801": {
+  "name": "The Meatball",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 5400
+ },
+ "803": {
+  "name": "Snow Hood",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 10000
+ },
+ "804": {
+  "name": "Snow Coat",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 8000
+ },
+ "805": {
+  "name": "Snow Pants",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 6000
+ },
+ "823": {
+  "name": "Spectre Wings",
+  "type": [
+   "accessory"
+  ],
+  "rare": 8,
+  "sell": 80000
+ },
+ "848": {
+  "name": "Pharaoh's Mask",
+  "type": [
+   "vanity"
+  ],
+  "rare": 1,
+  "sell": 4000
+ },
+ "855": {
+  "name": "Lucky Coin",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 10000
+ },
+ "857": {
+  "name": "Sandstorm in a Bottle",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "860": {
+  "name": "Charm of Myths",
+  "type": [
+   "accessory"
+  ],
+  "rare": 6,
+  "sell": 40000
+ },
+ "861": {
+  "name": "Moon Shell",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 6,
+  "sell": 80000
+ },
+ "863": {
+  "name": "Water Walking Boots",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 40000
+ },
+ "885": {
+  "name": "Adhesive Bandage",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "886": {
+  "name": "Armor Polish",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "887": {
+  "name": "Bezoar",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "888": {
+  "name": "Blindfold",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "889": {
+  "name": "Fast Clock",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "891": {
+  "name": "Nazar",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 20000
+ },
+ "892": {
+  "name": "Vitamins",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "893": {
+  "name": "Trifold Map",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "894": {
+  "name": "Cactus Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 40
+ },
+ "895": {
+  "name": "Cactus Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 60
+ },
+ "896": {
+  "name": "Cactus Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 50
+ },
+ "898": {
+  "name": "Lightning Boots",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 60000
+ },
+ "899": {
+  "name": "Sun Stone",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 60000
+ },
+ "900": {
+  "name": "Moon Stone",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 75000
+ },
+ "901": {
+  "name": "Armor Bracing",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "902": {
+  "name": "Medicated Bandage",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "903": {
+  "name": "The Plan",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "904": {
+  "name": "Countercurse Mantra",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "906": {
+  "name": "Lava Charm",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 60000
+ },
+ "907": {
+  "name": "Obsidian Water Walking Boots",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 60000
+ },
+ "908": {
+  "name": "Lava Waders",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 100000
+ },
+ "930": {
+  "name": "Flare Gun",
+  "type": [
+   "weapon",
+   "tool"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "931": {
+  "name": "Flare",
+  "type": [
+   "ammunition",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1
+ },
+ "935": {
+  "name": "Avenger Emblem",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 60000
+ },
+ "938": {
+  "name": "Paladin's Shield",
+  "type": [
+   "shield",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 60000
+ },
+ "939": {
+  "name": "Web Slinger",
+  "type": [
+   "tool"
+  ],
+  "rare": 2,
+  "sell": 4000
+ },
+ "950": {
+  "name": "Ice Skates",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "953": {
+  "name": "Climbing Claws",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 5000
+ },
+ "963": {
+  "name": "Black Belt",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 30000
+ },
+ "964": {
+  "name": "Boomstick",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 20000
+ },
+ "974": {
+  "name": "Ice Torch",
+  "type": [
+   "furniture",
+   "light source",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 12
+ },
+ "975": {
+  "name": "Shoe Spikes",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "976": {
+  "name": "Tiger Climbing Gear",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "977": {
+  "name": "Tabi",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 30000
+ },
+ "983": {
+  "name": "Sandstorm in a Balloon",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "984": {
+  "name": "Master Ninja Gear",
+  "type": [
+   "accessory"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "986": {
+  "name": "Blowgun",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 10000
+ },
+ "987": {
+  "name": "Blizzard in a Bottle",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "988": {
+  "name": "Frostburn Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 0,
+  "sell": 3
+ },
+ "994": {
+  "name": "Eater's Bone",
+  "type": [
+   "pet summon"
+  ],
+  "rare": 3,
+  "sell": 75000
+ },
+ "995": {
+  "name": "Blend-O-Matic",
+  "type": [
+   "furniture",
+   "crafting station"
+  ],
+  "rare": 0,
+  "sell": 20000
+ },
+ "1001": {
+  "name": "Chlorophyte Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 7,
+  "sell": 60000
+ },
+ "1002": {
+  "name": "Chlorophyte Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 7,
+  "sell": 60000
+ },
+ "1003": {
+  "name": "Chlorophyte Headgear",
+  "type": [
+   "armor"
+  ],
+  "rare": 7,
+  "sell": 60000
+ },
+ "1006": {
+  "name": "Chlorophyte Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 9000
+ },
+ "1122": {
+  "name": "Possessed Hatchet",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 70000
+ },
+ "1130": {
+  "name": "Beenade",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 500
+ },
+ "1131": {
+  "name": "Gravity Globe",
+  "type": [
+   "accessory"
+  ],
+  "rare": -12,
+  "sell": 400000
+ },
+ "1132": {
+  "name": "Honey Comb",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 20000
+ },
+ "1133": {
+  "name": "Abeemination",
+  "type": [
+   "boss summon"
+  ],
+  "rare": 1,
+  "sell": 0
+ },
+ "1141": {
+  "name": "Temple Key",
+  "type": [
+   "key"
+  ],
+  "rare": 7,
+  "sell": 0
+ },
+ "1155": {
+  "name": "Wasp Gun",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "1156": {
+  "name": "Piranha Gun",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 200000
+ },
+ "1159": {
+  "name": "Tiki Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 7,
+  "sell": 100000
+ },
+ "1160": {
+  "name": "Tiki Shirt",
+  "type": [
+   "armor"
+  ],
+  "rare": 7,
+  "sell": 100000
+ },
+ "1161": {
+  "name": "Tiki Pants",
+  "type": [
+   "armor"
+  ],
+  "rare": 7,
+  "sell": 100000
+ },
+ "1162": {
+  "name": "Leaf Wings",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 300000
+ },
+ "1163": {
+  "name": "Blizzard in a Balloon",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "1164": {
+  "name": "Bundle of Balloons",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 30000
+ },
+ "1166": {
+  "name": "Bone Sword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 1800
+ },
+ "1167": {
+  "name": "Hercules Beetle",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 80000
+ },
+ "1169": {
+  "name": "Bone Key",
+  "type": [
+   "pet summon"
+  ],
+  "rare": 3,
+  "sell": 50000
+ },
+ "1172": {
+  "name": "Lizard Egg",
+  "type": [
+   "pet summon"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "1179": {
+  "name": "Chlorophyte Bullet",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 7,
+  "sell": 10
+ },
+ "1180": {
+  "name": "Parrot Cracker",
+  "type": [
+   "pet summon"
+  ],
+  "rare": 3,
+  "sell": 750000
+ },
+ "1181": {
+  "name": "Strange Glowing Mushroom",
+  "type": [
+   "pet summon"
+  ],
+  "rare": 3,
+  "sell": 90000
+ },
+ "1183": {
+  "name": "Wisp in a Bottle",
+  "type": [
+   "light pet"
+  ],
+  "rare": 8,
+  "sell": 55000
+ },
+ "1184": {
+  "name": "Palladium Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 2700
+ },
+ "1185": {
+  "name": "Palladium Sword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 18400
+ },
+ "1186": {
+  "name": "Palladium Pike",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 12000
+ },
+ "1187": {
+  "name": "Palladium Repeater",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 16000
+ },
+ "1191": {
+  "name": "Orichalcum Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 5200
+ },
+ "1192": {
+  "name": "Orichalcum Sword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 25300
+ },
+ "1194": {
+  "name": "Orichalcum Repeater",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 22000
+ },
+ "1198": {
+  "name": "Titanium Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 6800
+ },
+ "1199": {
+  "name": "Titanium Sword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 32200
+ },
+ "1200": {
+  "name": "Titanium Trident",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 21000
+ },
+ "1201": {
+  "name": "Titanium Repeater",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 28000
+ },
+ "1205": {
+  "name": "Palladium Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 15000
+ },
+ "1206": {
+  "name": "Palladium Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 15000
+ },
+ "1207": {
+  "name": "Palladium Headgear",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 15000
+ },
+ "1208": {
+  "name": "Palladium Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 12000
+ },
+ "1209": {
+  "name": "Palladium Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 9000
+ },
+ "1210": {
+  "name": "Orichalcum Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 22500
+ },
+ "1211": {
+  "name": "Orichalcum Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 22500
+ },
+ "1212": {
+  "name": "Orichalcum Headgear",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 22500
+ },
+ "1213": {
+  "name": "Orichalcum Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 18000
+ },
+ "1214": {
+  "name": "Orichalcum Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 13500
+ },
+ "1215": {
+  "name": "Titanium Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "1216": {
+  "name": "Titanium Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "1217": {
+  "name": "Titanium Headgear",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "1218": {
+  "name": "Titanium Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 24000
+ },
+ "1219": {
+  "name": "Titanium Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 4,
+  "sell": 18000
+ },
+ "1222": {
+  "name": "Palladium Waraxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 4,
+  "sell": 14400
+ },
+ "1223": {
+  "name": "Orichalcum Waraxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 4,
+  "sell": 19800
+ },
+ "1224": {
+  "name": "Titanium Waraxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 4,
+  "sell": 25200
+ },
+ "1226": {
+  "name": "Chlorophyte Claymore",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 55200
+ },
+ "1227": {
+  "name": "Chlorophyte Saber",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 55200
+ },
+ "1228": {
+  "name": "Chlorophyte Partisan",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 36000
+ },
+ "1229": {
+  "name": "Chlorophyte Shotbow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 48000
+ },
+ "1230": {
+  "name": "Chlorophyte Pickaxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 7,
+  "sell": 43200
+ },
+ "1233": {
+  "name": "Chlorophyte Greataxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 7,
+  "sell": 43200
+ },
+ "1235": {
+  "name": "Chlorophyte Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 7,
+  "sell": 20
+ },
+ "1244": {
+  "name": "Nimbus Rod",
+  "type": [
+   "weapon"
+  ],
+  "rare": 6,
+  "sell": 35000
+ },
+ "1245": {
+  "name": "Orange Torch",
+  "type": [
+   "furniture",
+   "light source"
+  ],
+  "rare": 0,
+  "sell": 12
+ },
+ "1248": {
+  "name": "Eye of the Golem",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 50000
+ },
+ "1253": {
+  "name": "Frozen Turtle Shell",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 45000
+ },
+ "1254": {
+  "name": "Sniper Rifle",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 80000
+ },
+ "1255": {
+  "name": "Venus Magnum",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 50000
+ },
+ "1256": {
+  "name": "Crimson Rod",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 15000
+ },
+ "1257": {
+  "name": "Crimtane Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 3900
+ },
+ "1259": {
+  "name": "Flower Pow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 60000
+ },
+ "1260": {
+  "name": "Rainbow Gun",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 200000
+ },
+ "1265": {
+  "name": "Uzi",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 70000
+ },
+ "1273": {
+  "name": "Skeletron Hand",
+  "type": [
+   "tool"
+  ],
+  "rare": 2,
+  "sell": 9000
+ },
+ "1281": {
+  "name": "Skeletron Mask",
+  "type": [
+   "vanity"
+  ],
+  "rare": 1,
+  "sell": 7500
+ },
+ "1282": {
+  "name": "Amethyst Robe",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 5000
+ },
+ "1283": {
+  "name": "Topaz Robe",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 10000
+ },
+ "1284": {
+  "name": "Sapphire Robe",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 15000
+ },
+ "1285": {
+  "name": "Emerald Robe",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 20000
+ },
+ "1286": {
+  "name": "Ruby Robe",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 25000
+ },
+ "1287": {
+  "name": "Diamond Robe",
+  "type": [
+   "armor"
+  ],
+  "rare": 2,
+  "sell": 30000
+ },
+ "1290": {
+  "name": "Panic Necklace",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 15000
+ },
+ "1291": {
+  "name": "Life Fruit",
+  "type": [
+   "permanent booster",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 20000
+ },
+ "1293": {
+  "name": "Lihzahrd Power Cell",
+  "type": [
+   "boss summon"
+  ],
+  "rare": 8,
+  "sell": 10000
+ },
+ "1299": {
+  "name": "Binoculars",
+  "type": [
+   "miscellaneous",
+   "tool"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "1300": {
+  "name": "Rifle Scope",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "1301": {
+  "name": "Destroyer Emblem",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 60000
+ },
+ "1303": {
+  "name": "Jellyfish Necklace",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "1309": {
+  "name": "Slime Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "1310": {
+  "name": "Poison Dart",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 2,
+  "sell": 0
+ },
+ "1313": {
+  "name": "Book of Skulls",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 15000
+ },
+ "1316": {
+  "name": "Turtle Helmet",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 60000
+ },
+ "1317": {
+  "name": "Turtle Scale Mail",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 48000
+ },
+ "1318": {
+  "name": "Turtle Leggings",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 36000
+ },
+ "1321": {
+  "name": "Magic Quiver",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 50000
+ },
+ "1322": {
+  "name": "Magma Stone",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "1323": {
+  "name": "Obsidian Rose",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "1325": {
+  "name": "Chain Knife",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 2500
+ },
+ "1327": {
+  "name": "Death Sickle",
+  "type": [
+   "weapon"
+  ],
+  "rare": 6,
+  "sell": 75000
+ },
+ "1334": {
+  "name": "Ichor Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 3,
+  "sell": 8
+ },
+ "1335": {
+  "name": "Ichor Bullet",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 3,
+  "sell": 6
+ },
+ "1340": {
+  "name": "Flask of Venom",
+  "type": [
+   "potion"
+  ],
+  "rare": 4,
+  "sell": 500
+ },
+ "1342": {
+  "name": "Venom Bullet",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 3,
+  "sell": 8
+ },
+ "1343": {
+  "name": "Fire Gauntlet",
+  "type": [
+   "accessory"
+  ],
+  "rare": 7,
+  "sell": 60000
+ },
+ "1350": {
+  "name": "Nano Bullet",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 3,
+  "sell": 8
+ },
+ "1353": {
+  "name": "Flask of Cursed Flames",
+  "type": [
+   "potion"
+  ],
+  "rare": 4,
+  "sell": 500
+ },
+ "1354": {
+  "name": "Flask of Fire",
+  "type": [
+   "potion"
+  ],
+  "rare": 4,
+  "sell": 500
+ },
+ "1356": {
+  "name": "Flask of Ichor",
+  "type": [
+   "potion"
+  ],
+  "rare": 4,
+  "sell": 500
+ },
+ "1357": {
+  "name": "Flask of Nanites",
+  "type": [
+   "potion"
+  ],
+  "rare": 4,
+  "sell": 500
+ },
+ "1359": {
+  "name": "Flask of Poison",
+  "type": [
+   "potion"
+  ],
+  "rare": 4,
+  "sell": 500
+ },
+ "1431": {
+  "name": "Star in a Bottle",
+  "type": [
+   "furniture",
+   "light source"
+  ],
+  "rare": 0,
+  "sell": 500
+ },
+ "1445": {
+  "name": "Inferno Fork",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 60000
+ },
+ "1446": {
+  "name": "Spectre Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 60000
+ },
+ "1507": {
+  "name": "Spectre Hamaxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 8,
+  "sell": 43200
+ },
+ "1513": {
+  "name": "Paladin's Hammer",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "1522": {
+  "name": "Large Amethyst",
+  "type": [
+   "miscellaneous",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 0
+ },
+ "1524": {
+  "name": "Large Sapphire",
+  "type": [
+   "miscellaneous",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 0
+ },
+ "1526": {
+  "name": "Large Ruby",
+  "type": [
+   "miscellaneous",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 0
+ },
+ "1533": {
+  "name": "Jungle Key",
+  "type": [
+   "key"
+  ],
+  "rare": 8,
+  "sell": 0
+ },
+ "1534": {
+  "name": "Corruption Key",
+  "type": [
+   "key"
+  ],
+  "rare": 8,
+  "sell": 0
+ },
+ "1535": {
+  "name": "Crimson Key",
+  "type": [
+   "key"
+  ],
+  "rare": 8,
+  "sell": 0
+ },
+ "1536": {
+  "name": "Hallowed Key",
+  "type": [
+   "key"
+  ],
+  "rare": 8,
+  "sell": 0
+ },
+ "1537": {
+  "name": "Frozen Key",
+  "type": [
+   "key"
+  ],
+  "rare": 8,
+  "sell": 0
+ },
+ "1547": {
+  "name": "Shroomite Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 8,
+  "sell": 75000
+ },
+ "1548": {
+  "name": "Shroomite Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 8,
+  "sell": 75000
+ },
+ "1552": {
+  "name": "Shroomite Bar",
+  "type": [
+   "bar",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 10000
+ },
+ "1569": {
+  "name": "Vampire Knives",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 200000
+ },
+ "1570": {
+  "name": "Broken Hero Sword",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 75000
+ },
+ "1571": {
+  "name": "Scourge of the Corruptor",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 200000
+ },
+ "1572": {
+  "name": "Staff of the Frost Hydra",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 200000
+ },
+ "1578": {
+  "name": "Sweetheart Necklace",
+  "type": [
+   "accessory"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "1579": {
+  "name": "Flurry Boots",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "1595": {
+  "name": "Magic Cuffs",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 20000
+ },
+ "1612": {
+  "name": "Ankh Charm",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 6,
+  "sell": 30000
+ },
+ "1613": {
+  "name": "Ankh Shield",
+  "type": [
+   "shield",
+   "accessory"
+  ],
+  "rare": 7,
+  "sell": 50000
+ },
+ "1725": {
+  "name": "Pumpkin",
+  "type": [
+   "block",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 25
+ },
+ "1729": {
+  "name": "Spooky Wood",
+  "type": [
+   "block",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "1731": {
+  "name": "Pumpkin Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "1732": {
+  "name": "Pumpkin Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "1733": {
+  "name": "Pumpkin Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "1786": {
+  "name": "Sickle",
+  "type": [
+   "weapon",
+   "tool"
+  ],
+  "rare": 0,
+  "sell": 1200
+ },
+ "1800": {
+  "name": "Bat Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 3,
+  "sell": 15000
+ },
+ "1802": {
+  "name": "Raven Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "1826": {
+  "name": "The Horseman's Blade",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "1827": {
+  "name": "Bladed Glove",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "1829": {
+  "name": "Spooky Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 7,
+  "sell": 40000
+ },
+ "1835": {
+  "name": "Stake Launcher",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "1836": {
+  "name": "Stake",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 0,
+  "sell": 3
+ },
+ "1845": {
+  "name": "Necromantic Scroll",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 40000
+ },
+ "1860": {
+  "name": "Jellyfish Diving Gear",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 30000
+ },
+ "1861": {
+  "name": "Arctic Diving Gear",
+  "type": [
+   "accessory"
+  ],
+  "rare": 6,
+  "sell": 50000
+ },
+ "1862": {
+  "name": "Frostspark Boots",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 70000
+ },
+ "1865": {
+  "name": "Celestial Stone",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 80000
+ },
+ "1870": {
+  "name": "Red Ryder",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 20000
+ },
+ "1913": {
+  "name": "Star Anise",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 5
+ },
+ "1921": {
+  "name": "Hand Warmer",
+  "type": [
+   "accessory"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "1930": {
+  "name": "Razorpine",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 90000
+ },
+ "1931": {
+  "name": "Blizzard Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 90000
+ },
+ "1947": {
+  "name": "North Pole",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 90000
+ },
+ "2109": {
+  "name": "Plantera Mask",
+  "type": [
+   "vanity"
+  ],
+  "rare": 1,
+  "sell": 7500
+ },
+ "2161": {
+  "name": "Frost Core",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 10000
+ },
+ "2172": {
+  "name": "Heavy Assembler",
+  "type": [
+   "furniture",
+   "crafting station"
+  ],
+  "rare": 0,
+  "sell": 100
+ },
+ "2176": {
+  "name": "Shroomite Digging Claw",
+  "type": [
+   "tool"
+  ],
+  "rare": 8,
+  "sell": 40000
+ },
+ "2188": {
+  "name": "Venom Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 70000
+ },
+ "2189": {
+  "name": "Spectre Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 8,
+  "sell": 75000
+ },
+ "2200": {
+  "name": "Beetle Scale Mail",
+  "type": [
+   "armor"
+  ],
+  "rare": 8,
+  "sell": 48000
+ },
+ "2201": {
+  "name": "Beetle Shell",
+  "type": [
+   "armor"
+  ],
+  "rare": 8,
+  "sell": 48000
+ },
+ "2209": {
+  "name": "Super Mana Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 4,
+  "sell": 300
+ },
+ "2219": {
+  "name": "Celestial Magnet",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "2220": {
+  "name": "Celestial Emblem",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 32000
+ },
+ "2221": {
+  "name": "Celestial Cuffs",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 32000
+ },
+ "2223": {
+  "name": "Pulse Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 90000
+ },
+ "2266": {
+  "name": "Sake",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 100
+ },
+ "2269": {
+  "name": "Revolver",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 30000
+ },
+ "2273": {
+  "name": "Katana",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "2277": {
+  "name": "Gi",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 4000
+ },
+ "2279": {
+  "name": "Mystic Robe",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 7000
+ },
+ "2292": {
+  "name": "Fiberglass Fishing Pole",
+  "type": [
+   "tool"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "2296": {
+  "name": "Sitting Duck's Fishing Pole",
+  "type": [
+   "tool"
+  ],
+  "rare": 2,
+  "sell": 70000
+ },
+ "2314": {
+  "name": "Honeyfin",
+  "type": [
+   "potion",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 1500
+ },
+ "2315": {
+  "name": "Obsidifish",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 1500
+ },
+ "2316": {
+  "name": "Shrimp",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1500
+ },
+ "2323": {
+  "name": "Heartreach Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2324": {
+  "name": "Calming Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2326": {
+  "name": "Titan Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2327": {
+  "name": "Flipper Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2328": {
+  "name": "Summoning Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2329": {
+  "name": "Dangersense Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2331": {
+  "name": "Obsidian Swordfish",
+  "type": [
+   "weapon"
+  ],
+  "rare": 7,
+  "sell": 10000
+ },
+ "2332": {
+  "name": "Swordfish",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 5000
+ },
+ "2344": {
+  "name": "Ammo Reservation Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2345": {
+  "name": "Lifeforce Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2346": {
+  "name": "Endurance Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2347": {
+  "name": "Rage Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2348": {
+  "name": "Inferno Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2349": {
+  "name": "Wrath Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2350": {
+  "name": "Recall Potion",
+  "type": [
+   "potion",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2359": {
+  "name": "Warmth Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2360": {
+  "name": "Fish Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 3,
+  "sell": 4000
+ },
+ "2365": {
+  "name": "Imp Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 5400
+ },
+ "2366": {
+  "name": "Queen Spider Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 50000
+ },
+ "2423": {
+  "name": "Frog Leg",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "2424": {
+  "name": "Anchor",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 10000
+ },
+ "2427": {
+  "name": "Sashimi",
+  "type": [
+   "food",
+   "potion"
+  ],
+  "rare": 2,
+  "sell": 500
+ },
+ "2491": {
+  "name": "Hardy Saddle",
+  "type": [
+   "mount summon"
+  ],
+  "rare": 8,
+  "sell": 50000
+ },
+ "2498": {
+  "name": "Fish Costume Mask",
+  "type": [
+   "vanity"
+  ],
+  "rare": 0,
+  "sell": 10000
+ },
+ "2499": {
+  "name": "Fish Costume Shirt",
+  "type": [
+   "vanity"
+  ],
+  "rare": 0,
+  "sell": 10000
+ },
+ "2500": {
+  "name": "Fish Costume Finskirt",
+  "type": [
+   "vanity"
+  ],
+  "rare": 0,
+  "sell": 10000
+ },
+ "2502": {
+  "name": "Honeyed Goggles",
+  "type": [
+   "mount summon"
+  ],
+  "rare": 8,
+  "sell": 50000
+ },
+ "2509": {
+  "name": "Boreal Wood Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "2510": {
+  "name": "Boreal Wood Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "2511": {
+  "name": "Boreal Wood Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "2551": {
+  "name": "Spider Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 10000
+ },
+ "2584": {
+  "name": "Pirate Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 10000
+ },
+ "2586": {
+  "name": "Sticky Grenade",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 15
+ },
+ "2608": {
+  "name": "Falcon Blade",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 2000
+ },
+ "2673": {
+  "name": "Truffle Worm",
+  "type": [
+   "boss summon",
+   "bait",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 100000
+ },
+ "2747": {
+  "name": "Boreal Wood Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "2749": {
+  "name": "Xeno Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "2750": {
+  "name": "Meteor Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "2757": {
+  "name": "Vortex Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 70000
+ },
+ "2758": {
+  "name": "Vortex Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 140000
+ },
+ "2759": {
+  "name": "Vortex Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 105000
+ },
+ "2760": {
+  "name": "Nebula Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 70000
+ },
+ "2761": {
+  "name": "Nebula Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 140000
+ },
+ "2762": {
+  "name": "Nebula Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 105000
+ },
+ "2763": {
+  "name": "Solar Flare Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 70000
+ },
+ "2764": {
+  "name": "Solar Flare Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 140000
+ },
+ "2765": {
+  "name": "Solar Flare Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 105000
+ },
+ "2766": {
+  "name": "Solar Tablet Fragment",
+  "type": [
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 0
+ },
+ "2770": {
+  "name": "Mothron Wings",
+  "type": [
+   "accessory"
+  ],
+  "rare": 8,
+  "sell": 125000
+ },
+ "2781": {
+  "name": "Nebula Pickaxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 10,
+  "sell": 70000
+ },
+ "2795": {
+  "name": "Laser Machinegun",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "2796": {
+  "name": "Electrosphere Launcher",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "2797": {
+  "name": "Xenopopper",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "2800": {
+  "name": "Anti-Gravity Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 7,
+  "sell": 25000
+ },
+ "2801": {
+  "name": "Moon Mask",
+  "type": [
+   "vanity"
+  ],
+  "rare": 1,
+  "sell": 0
+ },
+ "2860": {
+  "name": "Martian Conduit Plating",
+  "type": [
+   "block",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 0
+ },
+ "2880": {
+  "name": "Influx Waver",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "2888": {
+  "name": "The Bee's Knees",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "2997": {
+  "name": "Wormhole Potion",
+  "type": [
+   "potion",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "2998": {
+  "name": "Summoner Emblem",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 20000
+ },
+ "3001": {
+  "name": "Strange Brew",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 100
+ },
+ "3003": {
+  "name": "Bone Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 0,
+  "sell": 3
+ },
+ "3004": {
+  "name": "Bone Torch",
+  "type": [
+   "furniture",
+   "light source",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 20
+ },
+ "3006": {
+  "name": "Life Drain",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 80000
+ },
+ "3010": {
+  "name": "Cursed Dart",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 3,
+  "sell": 6
+ },
+ "3012": {
+  "name": "Chain Guillotines",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 80000
+ },
+ "3015": {
+  "name": "Putrid Scent",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 6,
+  "sell": 80000
+ },
+ "3017": {
+  "name": "Flower Boots",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 60000
+ },
+ "3018": {
+  "name": "Seedler",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 100000
+ },
+ "3019": {
+  "name": "Hellwing Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 25000
+ },
+ "3021": {
+  "name": "Thorn Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 6,
+  "sell": 60000
+ },
+ "3022": {
+  "name": "Illuminant Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 6,
+  "sell": 60000
+ },
+ "3029": {
+  "name": "Daedalus Stormbow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 6,
+  "sell": 80000
+ },
+ "3030": {
+  "name": "Flying Knife",
+  "type": [
+   "weapon"
+  ],
+  "rare": 6,
+  "sell": 80000
+ },
+ "3034": {
+  "name": "Coin Ring",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "3035": {
+  "name": "Greedy Ring",
+  "type": [
+   "accessory"
+  ],
+  "rare": 6,
+  "sell": 30000
+ },
+ "3043": {
+  "name": "Magic Lantern",
+  "type": [
+   "light pet"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "3051": {
+  "name": "Crystal Vile Shard",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 80000
+ },
+ "3052": {
+  "name": "Shadowflame Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "3053": {
+  "name": "Shadowflame Hex Doll",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "3054": {
+  "name": "Shadowflame Knife",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "3069": {
+  "name": "Wand of Sparking",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 2000
+ },
+ "3103": {
+  "name": "Endless Quiver",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "3104": {
+  "name": "Endless Musket Pouch",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "3105": {
+  "name": "Toxic Flask",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "3109": {
+  "name": "Night Vision Helmet",
+  "type": [
+   "armor",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "3110": {
+  "name": "Celestial Shell",
+  "type": [
+   "accessory"
+  ],
+  "rare": 8,
+  "sell": 140000
+ },
+ "3114": {
+  "name": "Pink Torch",
+  "type": [
+   "furniture",
+   "light source",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 16
+ },
+ "3117": {
+  "name": "Peace Candle",
+  "type": [
+   "furniture",
+   "mechanism"
+  ],
+  "rare": 1,
+  "sell": 100
+ },
+ "3118": {
+  "name": "Lifeform Analyzer",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "3124": {
+  "name": "Cell Phone",
+  "type": [
+   "tool",
+   "crafting material"
+  ],
+  "rare": 7,
+  "sell": 80000
+ },
+ "3183": {
+  "name": "Golden Bug Net",
+  "type": [
+   "tool"
+  ],
+  "rare": 4,
+  "sell": 50000
+ },
+ "3187": {
+  "name": "Gladiator Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 3500
+ },
+ "3188": {
+  "name": "Gladiator Breastplate",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 2800
+ },
+ "3189": {
+  "name": "Gladiator Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 0,
+  "sell": 2100
+ },
+ "3197": {
+  "name": "Frost Daggerfish",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 16
+ },
+ "3201": {
+  "name": "Tsunami in a Bottle",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "3209": {
+  "name": "Crystal Serpent",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 40000
+ },
+ "3210": {
+  "name": "Toxikarp",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 40000
+ },
+ "3211": {
+  "name": "Bladetongue",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 40000
+ },
+ "3212": {
+  "name": "Shark Tooth Necklace",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "3225": {
+  "name": "Balloon Pufferfish",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 25000
+ },
+ "3241": {
+  "name": "Sharkron Balloon",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 30000
+ },
+ "3249": {
+  "name": "Deadly Sphere Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "3251": {
+  "name": "Amber Horseshoe Balloon",
+  "type": [
+   "accessory"
+  ],
+  "rare": 4,
+  "sell": 30000
+ },
+ "3262": {
+  "name": "Code 1",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "3269": {
+  "name": "Medusa Head",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 40000
+ },
+ "3278": {
+  "name": "Wooden Yoyo",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 100
+ },
+ "3281": {
+  "name": "Amazon",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 13000
+ },
+ "3282": {
+  "name": "Cascade",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 18000
+ },
+ "3283": {
+  "name": "Chik",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 40000
+ },
+ "3285": {
+  "name": "Rally",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 5000
+ },
+ "3295": {
+  "name": "Yellow String",
+  "type": [
+   "accessory"
+  ],
+  "rare": 1,
+  "sell": 300
+ },
+ "3306": {
+  "name": "White String",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 300
+ },
+ "3309": {
+  "name": "Black Counterweight",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 2,
+  "sell": 10000
+ },
+ "3317": {
+  "name": "Valor",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 17500
+ },
+ "3349": {
+  "name": "Exotic Scimitar",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 5000
+ },
+ "3366": {
+  "name": "Yoyo Bag",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 100000
+ },
+ "3368": {
+  "name": "Arkhalis",
+  "type": [
+   "weapon"
+  ],
+  "rare": 9,
+  "sell": 50000
+ },
+ "3374": {
+  "name": "Fossil Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 3000
+ },
+ "3375": {
+  "name": "Fossil Plate",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 5000
+ },
+ "3376": {
+  "name": "Fossil Greaves",
+  "type": [
+   "armor"
+  ],
+  "rare": 1,
+  "sell": 4000
+ },
+ "3377": {
+  "name": "Amber Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 4000
+ },
+ "3378": {
+  "name": "Bone Javelin",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 10
+ },
+ "3379": {
+  "name": "Bone Throwing Knife",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 10
+ },
+ "3381": {
+  "name": "Stardust Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 70000
+ },
+ "3382": {
+  "name": "Stardust Plate",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 140000
+ },
+ "3383": {
+  "name": "Stardust Leggings",
+  "type": [
+   "armor"
+  ],
+  "rare": 10,
+  "sell": 105000
+ },
+ "3468": {
+  "name": "Solar Wings",
+  "type": [
+   "accessory"
+  ],
+  "rare": 10,
+  "sell": 80000
+ },
+ "3469": {
+  "name": "Vortex Booster",
+  "type": [
+   "accessory"
+  ],
+  "rare": 10,
+  "sell": 80000
+ },
+ "3471": {
+  "name": "Stardust Wings",
+  "type": [
+   "accessory"
+  ],
+  "rare": 10,
+  "sell": 80000
+ },
+ "3475": {
+  "name": "Vortex Beater",
+  "type": [
+   "weapon"
+  ],
+  "rare": 10,
+  "sell": 100000
+ },
+ "3480": {
+  "name": "Platinum Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 2100
+ },
+ "3481": {
+  "name": "Platinum Hammer",
+  "type": [
+   "tool"
+  ],
+  "rare": 0,
+  "sell": 2400
+ },
+ "3483": {
+  "name": "Platinum Shortsword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 2100
+ },
+ "3486": {
+  "name": "Tungsten Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 1050
+ },
+ "3490": {
+  "name": "Tungsten Broadsword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 1350
+ },
+ "3491": {
+  "name": "Tungsten Pickaxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 0,
+  "sell": 1500
+ },
+ "3492": {
+  "name": "Lead Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 420
+ },
+ "3498": {
+  "name": "Tin Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 105
+ },
+ "3503": {
+  "name": "Tin Pickaxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 0,
+  "sell": 150
+ },
+ "3507": {
+  "name": "Copper Shortsword",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 70
+ },
+ "3510": {
+  "name": "Silver Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 700
+ },
+ "3513": {
+  "name": "Silver Shortsword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 700
+ },
+ "3514": {
+  "name": "Silver Broadsword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 900
+ },
+ "3516": {
+  "name": "Gold Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 1400
+ },
+ "3517": {
+  "name": "Gold Hammer",
+  "type": [
+   "tool"
+  ],
+  "rare": 0,
+  "sell": 1600
+ },
+ "3518": {
+  "name": "Gold Axe",
+  "type": [
+   "tool"
+  ],
+  "rare": 0,
+  "sell": 1600
+ },
+ "3519": {
+  "name": "Gold Shortsword",
+  "type": [
+   "weapon"
+  ],
+  "rare": 0,
+  "sell": 1400
+ },
+ "3520": {
+  "name": "Gold Broadsword",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 0,
+  "sell": 1800
+ },
+ "3521": {
+  "name": "Gold Pickaxe",
+  "type": [
+   "tool"
+  ],
+  "rare": 0,
+  "sell": 2000
+ },
+ "3543": {
+  "name": "Daybreak",
+  "type": [
+   "weapon"
+  ],
+  "rare": 10,
+  "sell": 100000
+ },
+ "3544": {
+  "name": "Super Healing Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 7,
+  "sell": 3000
+ },
+ "3567": {
+  "name": "Luminite Bullet",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 9,
+  "sell": 2
+ },
+ "3568": {
+  "name": "Luminite Arrow",
+  "type": [
+   "ammunition"
+  ],
+  "rare": 9,
+  "sell": 2
+ },
+ "3569": {
+  "name": "Lunar Portal Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 10,
+  "sell": 100000
+ },
+ "3572": {
+  "name": "Lunar Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 10,
+  "sell": 100000
+ },
+ "3577": {
+  "name": "Suspicious Looking Tentacle",
+  "type": [
+   "light pet"
+  ],
+  "rare": -12,
+  "sell": 100000
+ },
+ "3601": {
+  "name": "Celestial Sigil",
+  "type": [
+   "boss summon"
+  ],
+  "rare": 10,
+  "sell": 0
+ },
+ "3623": {
+  "name": "Static Hook",
+  "type": [
+   "tool"
+  ],
+  "rare": 10,
+  "sell": 100000
+ },
+ "3643": {
+  "name": "Large Amber",
+  "type": [
+   "miscellaneous",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 0
+ },
+ "3765": {
+  "name": "Red Phasesaber",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 10000
+ },
+ "3767": {
+  "name": "Purple Phasesaber",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 10000
+ },
+ "3768": {
+  "name": "White Phasesaber",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 10000
+ },
+ "3769": {
+  "name": "Yellow Phasesaber",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 10000
+ },
+ "3772": {
+  "name": "Mandible Blade",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 1000
+ },
+ "3776": {
+  "name": "Forbidden Mask",
+  "type": [
+   "armor"
+  ],
+  "rare": 5,
+  "sell": 50000
+ },
+ "3777": {
+  "name": "Forbidden Robes",
+  "type": [
+   "armor"
+  ],
+  "rare": 5,
+  "sell": 40000
+ },
+ "3778": {
+  "name": "Forbidden Treads",
+  "type": [
+   "armor"
+  ],
+  "rare": 5,
+  "sell": 30000
+ },
+ "3779": {
+  "name": "Spirit Flame",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 10000
+ },
+ "3781": {
+  "name": "Pocket Mirror",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "3787": {
+  "name": "Sky Fracture",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 60000
+ },
+ "3788": {
+  "name": "Onyx Blaster",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 50000
+ },
+ "3812": {
+  "name": "Monk's Belt",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 30000
+ },
+ "3813": {
+  "name": "Defender's Forge",
+  "type": [
+   "furniture",
+   "storage"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "3823": {
+  "name": "Brand of the Inferno",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 10000
+ },
+ "3828": {
+  "name": "Eternia Crystal",
+  "type": [
+   "event summon"
+  ],
+  "rare": 3,
+  "sell": 500
+ },
+ "3835": {
+  "name": "Sleepy Octopod",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 10000
+ },
+ "3836": {
+  "name": "Ghastly Glaive",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 10000
+ },
+ "3854": {
+  "name": "Phantom Phoenix",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 10000
+ },
+ "3856": {
+  "name": "Creeper Egg",
+  "type": [
+   "light pet"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "3880": {
+  "name": "Shinobi Infiltrator's Helmet",
+  "type": [
+   "armor"
+  ],
+  "rare": 8,
+  "sell": 30000
+ },
+ "3881": {
+  "name": "Shinobi Infiltrator's Torso",
+  "type": [
+   "armor"
+  ],
+  "rare": 8,
+  "sell": 30000
+ },
+ "3882": {
+  "name": "Shinobi Infiltrator's Pants",
+  "type": [
+   "armor"
+  ],
+  "rare": 8,
+  "sell": 30000
+ },
+ "3924": {
+  "name": "Arkhalis' Lightwings",
+  "type": [
+   "accessory"
+  ],
+  "rare": 9,
+  "sell": 80000
+ },
+ "3990": {
+  "name": "Amphibian Boots",
+  "type": [
+   "boots",
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "3991": {
+  "name": "Arcane Flower",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 100000
+ },
+ "3992": {
+  "name": "Berserker's Glove",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 100000
+ },
+ "4000": {
+  "name": "Magnet Flower",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 40000
+ },
+ "4002": {
+  "name": "Molten Quiver",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 75000
+ },
+ "4003": {
+  "name": "Molten Skull Rose",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 6,
+  "sell": 90000
+ },
+ "4006": {
+  "name": "Stalker's Quiver",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 100000
+ },
+ "4022": {
+  "name": "Golden Delight",
+  "type": [
+   "food",
+   "potion"
+  ],
+  "rare": 6,
+  "sell": 100000
+ },
+ "4034": {
+  "name": "Seafood Dinner",
+  "type": [
+   "food",
+   "potion"
+  ],
+  "rare": 2,
+  "sell": 1000
+ },
+ "4038": {
+  "name": "Molten Charm",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 5,
+  "sell": 75000
+ },
+ "4055": {
+  "name": "Dunerider Boots",
+  "type": [
+   "boots",
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "4056": {
+  "name": "Ancient Chisel",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "4060": {
+  "name": "Super Star Shooter",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 100000
+ },
+ "4061": {
+  "name": "Storm Spear",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 3000
+ },
+ "4131": {
+  "name": "Void Bag",
+  "type": [
+   "item summon",
+   "storage"
+  ],
+  "rare": 3,
+  "sell": 20000
+ },
+ "4144": {
+  "name": "Terragrim",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 50000
+ },
+ "4263": {
+  "name": "Magic Conch",
+  "type": [
+   "tool",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "4269": {
+  "name": "Sanguine Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 50000
+ },
+ "4270": {
+  "name": "Blood Thorn",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 40000
+ },
+ "4272": {
+  "name": "Drippler Crippler",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 40000
+ },
+ "4273": {
+  "name": "Vampire Frog Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 10000
+ },
+ "4281": {
+  "name": "Finch Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "4381": {
+  "name": "Blood Rain Bow",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 10000
+ },
+ "4382": {
+  "name": "Advanced Combat Techniques",
+  "type": [
+   "permanent booster"
+  ],
+  "rare": 2,
+  "sell": 0
+ },
+ "4409": {
+  "name": "Spectre Goggles",
+  "type": [
+   "accessory"
+  ],
+  "rare": 5,
+  "sell": 20000
+ },
+ "4423": {
+  "name": "Scarab Bomb",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 300
+ },
+ "4477": {
+  "name": "Lesser Luck Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "4478": {
+  "name": "Luck Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 50000
+ },
+ "4479": {
+  "name": "Greater Luck Potion",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 250000
+ },
+ "4607": {
+  "name": "Desert Tiger Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 200000
+ },
+ "4672": {
+  "name": "Leather Whip",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 10000
+ },
+ "4678": {
+  "name": "Durendal",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 46000
+ },
+ "4679": {
+  "name": "Morning Star",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 60000
+ },
+ "4680": {
+  "name": "Dark Harvest",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "4714": {
+  "name": "Desert Key",
+  "type": [
+   "key"
+  ],
+  "rare": 8,
+  "sell": 0
+ },
+ "4744": {
+  "name": "Hunter Cloak",
+  "type": [
+   "accessory",
+   "vanity"
+  ],
+  "rare": 5,
+  "sell": 30000
+ },
+ "4764": {
+  "name": "Shroomerang",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 6000
+ },
+ "4789": {
+  "name": "Shadow Jousting Lance",
+  "type": [
+   "weapon"
+  ],
+  "rare": 8,
+  "sell": 100000
+ },
+ "4790": {
+  "name": "Hallowed Jousting Lance",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 46000
+ },
+ "4811": {
+  "name": "Jewel of Light",
+  "type": [
+   "light pet"
+  ],
+  "rare": -13,
+  "sell": 50000
+ },
+ "4819": {
+  "name": "Demon Conch",
+  "type": [
+   "tool",
+   "crafting material"
+  ],
+  "rare": 4,
+  "sell": 10000
+ },
+ "4870": {
+  "name": "Potion of Return",
+  "type": [
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 200
+ },
+ "4873": {
+  "name": "Hallowed Hood",
+  "type": [
+   "armor"
+  ],
+  "rare": 5,
+  "sell": 50000
+ },
+ "4911": {
+  "name": "Cool Whip",
+  "type": [
+   "weapon"
+  ],
+  "rare": 4,
+  "sell": 40000
+ },
+ "4913": {
+  "name": "Snapthorn",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 10000
+ },
+ "4978": {
+  "name": "Fledgling Wings",
+  "type": [
+   "accessory"
+  ],
+  "rare": 0,
+  "sell": 400
+ },
+ "4980": {
+  "name": "Hook of Dissonance",
+  "type": [
+   "tool"
+  ],
+  "rare": 5,
+  "sell": 50000
+ },
+ "4988": {
+  "name": "Gelatin Crystal",
+  "type": [
+   "boss summon"
+  ],
+  "rare": 6,
+  "sell": 10000
+ },
+ "4989": {
+  "name": "Soaring Insignia",
+  "type": [
+   "accessory"
+  ],
+  "rare": -12,
+  "sell": 100000
+ },
+ "5000": {
+  "name": "Terraspark Boots",
+  "type": [
+   "boots",
+   "accessory"
+  ],
+  "rare": 7,
+  "sell": 150000
+ },
+ "5009": {
+  "name": "Teacup",
+  "type": [
+   "food",
+   "potion"
+  ],
+  "rare": 1,
+  "sell": 4
+ },
+ "5010": {
+  "name": "Treasure Magnet",
+  "type": [
+   "accessory",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 30000
+ },
+ "5011": {
+  "name": "Mace",
+  "type": [
+   "weapon",
+   "crafting material"
+  ],
+  "rare": 1,
+  "sell": 20000
+ },
+ "5012": {
+  "name": "Flaming Mace",
+  "type": [
+   "weapon"
+  ],
+  "rare": 1,
+  "sell": 20000
+ },
+ "5045": {
+  "name": "Plaguebringer's Skull",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5046": {
+  "name": "Plaguebringer's Cloak",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5047": {
+  "name": "Plaguebringer's Treads",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5048": {
+  "name": "Wandering Jingasa",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5049": {
+  "name": "Wandering Yukata",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5050": {
+  "name": "Wandering Geta",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5051": {
+  "name": "Timeless Traveler's Hood",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5052": {
+  "name": "Timeless Traveler's Cloak",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5053": {
+  "name": "Timeless Traveler's Footwear",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5054": {
+  "name": "Floret Protector Helmet",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5055": {
+  "name": "Floret Protector Shirt",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5056": {
+  "name": "Floret Protector Pants",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5057": {
+  "name": "Capricorn Helmet",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5058": {
+  "name": "Capricorn Chestplate",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5059": {
+  "name": "Capricorn Hooves",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5060": {
+  "name": "Capricorn Tail",
+  "type": [
+   "vanity"
+  ],
+  "rare": 2,
+  "sell": 100
+ },
+ "5065": {
+  "name": "Resonance Scepter",
+  "type": [
+   "weapon"
+  ],
+  "rare": 5,
+  "sell": 100000
+ },
+ "5068": {
+  "name": "Flinx Fur Coat",
+  "type": [
+   "armor"
+  ],
+  "rare": 2,
+  "sell": 25000
+ },
+ "5069": {
+  "name": "Flinx Staff",
+  "type": [
+   "weapon"
+  ],
+  "rare": 3,
+  "sell": 5000
+ },
+ "5074": {
+  "name": "Spinal Tap",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 15000
+ },
+ "5089": {
+  "name": "Glommer's Flower",
+  "type": [
+   "pet summon"
+  ],
+  "rare": 3,
+  "sell": 50000
+ },
+ "5094": {
+  "name": "Tentacle Spike",
+  "type": [
+   "weapon"
+  ],
+  "rare": 2,
+  "sell": 5000
+ },
+ "5100": {
+  "name": "Bone Helm",
+  "type": [
+   "accessory"
+  ],
+  "rare": -12,
+  "sell": 20000
+ },
+ "5107": {
+  "name": "Magiluminescence",
+  "type": [
+   "accessory"
+  ],
+  "rare": 1,
+  "sell": 10000
+ }
+}

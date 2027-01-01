@@ -1,0 +1,109 @@
+[简体中文](README.md) | English
+
+# The Story of Red Cloud · Offline Guide Map
+
+This repository contains only our own offline guide site and data build tools; it does not include the Terraria game itself, tsorcRevamp sources or game saves.
+During development the repository sits inside the Terraria game directory (usually `C:/Users/<user>/Documents/My Games/Terraria`), and that game directory
+(`Players/`, `Worlds/`, `ResourcePacks/`, `tModLoader/`, `config.json`, `favorites.json`, `input profiles.json`) is never versioned.
+Viewing the guide site (`redcloud-guide/index.html` or the single-file build) needs no game directory. The build scripts read `tModLoader/Worlds/*.twld`
+to obtain the active mod list (override with `REDCLOUD_GAME_ROOT`); save files are only also needed when re-parsing `.wld` into raw data or rendering the defeated/save-state overlay.
+
+## Features
+
+- **Offline single page, zero dependencies**: open `redcloud-guide/index.html` or the single-file build `redcloud-guide/export/redcloud-guide-single.html` directly (works over `file://`, no server and no network needed).
+- **Four views** (switch on the left):
+  - **Treasure view**: ★ key treasures, all chests (shadow chests / locked golden chests get special markers), highlight-all-chests toggle, 35 armor stands, secrets (14 soul skulls / 8 hanging skulls / 71 embers) and material markers.
+  - **Materials only view**: ores and bars, regular gems, crystal shards, souls.
+  - **Teleporters view**: 89 teleporters in 45 pairs, circled and linked according to the wires connecting them.
+  - **Flow view**: 85 boss / elite event circles (circles = pre-hardmode, squares = hardmode, triangles = super hardmode, dashed = unknown), full boss drops, 66 translucent region-name watermarks (auto-avoid overlap, opacity slider) and extra hints.
+- **Search and locate from the top bar**: search items (Chinese / English / internal names), bosses, drops (`掉落:` prefix), place names, hints and coordinates; clicking a result jumps to it and opens the detail panel. Also supports click-to-pick on the map, a nearest-distance panel, minimap, zoom bar and keyboard shortcuts (`/` search, `Esc` close, `+`/`-` zoom, `0` reset, arrow keys pan).
+- **Detail panel**: every item inside a chest is listed in full (treasure and materials merged, nothing folded away); boss details include the treasure bag, drop list, conditions, chances and source references.
+- **Chinese / English**: one-click `EN/ZH` switch in the top bar (also `?lang=en` in the URL); missing translations fall back to English.
+- **Full-map export**: three export buttons (flow view / flow + teleporters / treasure + materials). They only show a progress and preview panel; saving is done manually by the user, never by an automatic download prompt.
+- **Map version**: keeps the map version selector (currently only 1.7.11).
+
+## Screenshots
+
+![Treasure view (Chinese)](doc/images/overview-treasure.webp)
+
+*Treasure view: ★ key treasures, set / weapon / accessory labels, armor stands, secrets and embers.*
+
+![Flow view (Chinese)](doc/images/overview-flow.webp)
+
+*Flow view: boss / elite event circles with drops and region-name watermarks; the slider on the left adjusts watermark opacity.*
+
+![English UI (treasure view)](doc/images/overview-english.webp)
+
+*English interface via the `EN/ZH` switch; item and boss names are shown in English.*
+
+## Directory Layout
+
+| Path | Contents | Status |
+|---|---|---|
+| `redcloud-guide/` | Main offline single-page guide map (`index.html`, `export/redcloud-guide-single.html`, build scripts in `tools/`) | Maintained |
+| `event-map-overlay/` | Event-circle renderer and Boss drop upstream (scripts, `boss_drops.json`, `map_overrides.json`; docs in `doc/`) | Maintained |
+| `external/tsorcRevamp-1.4.4-tracked/` | tsorcRevamp source (Git submodule → `https://github.com/Zeodexic/tsorcRevamp.git`, branch `1.4.4-tracked`, pinned at commit `ca0cf628`) | Third-party, read-only |
+| `external/TerraMap/` | TerraMap sources (Git submodule → `https://github.com/TerraMap/terramap.github.io.git`, `main`, pinned at commit `19ef83a`) | Third-party, read-only |
+| `archived-guide-xelvaa/` | Archived old 0.16.4 site and historical tools (kept locally, excluded by `.gitignore`, not published) | Local archive |
+| `doc/` | Handoff, statistics and design docs (`HANDOFF.md`, `MAP_NOTES.md`, `BOSS掉落统计_专家魂模式.md`, etc.) plus README screenshots in `doc/images/` | Docs |
+
+The basemap comes from TerraMap-exported 1.7.11 world map (`redcloud-guide/tools/versions/1.7.11/basemap.png`, copied to `assets/basemap.png` during the build).
+The old `The Story of Red Cloud 1.6.87.png` reference map has been deleted. The game save files `tModLoader/Worlds/*.wld/.twld` are still used as input for
+"defeated / active mods" state in event-circle rendering; scripts derive the game root as the parent of `redcloud/`.
+
+## Dependencies and Ignore Declarations
+
+- Python 3.9+ (3.12 recommended): currently tested only on Python 3.12.10; syntax checks of the 28 active scripts pass for Python 3.7+, and the practical floor comes from `numpy>=2.0` (requires Python 3.9+) and `Pillow>=10`. The ranges in `requirements.txt` let pip pick versions compatible with the interpreter (this machine has numpy 2.4.4 / Pillow 12.3.0, which require Python >=3.11 / >=3.10 respectively). Install with `python -m pip install -r requirements.txt`.
+- Node 24: used only for `node --check` front-end syntax checks and optional TerraMap render scripts; the guide site itself has zero runtime dependencies.
+- `.gitignore` lives at the repository root: it ignores the local archive `archived-guide-xelvaa/`, historical probes and `*0164*` intermediates, manually exported `export/*.png`, world saves `*.wld` / `*.twld`, Python caches, Node `node_modules/`, and local OS/editor junk; `external/` is managed by `.gitmodules` instead of being ignored.
+- Optional environment overrides (for moving machines or repositories): `REDCLOUD_WS`, `REDCLOUD_REPO`, `REDCLOUD_OVERLAY`, `REDCLOUD_TERRAMAP`, `REDCLOUD_GAME_ROOT`, `REDCLOUD_BASEMAP`.
+- Historical probe scripts `redcloud-guide/tools/_*.py` and `*_0164.*` intermediates belong to earlier rounds; they are not part of the active build pipeline and are kept locally but excluded by `.gitignore`.
+
+## Common Commands (run from `redcloud/`)
+
+```powershell
+python -m pip install -r requirements.txt
+node --check redcloud-guide\js\app.js
+
+# Only needed when changing the supplement logic: reads external/tsorcRevamp localization -> content/full_drops_extra.json
+python -X utf8 redcloud-guide\tools\build_full_drops_extra.py
+
+# Merge event-map-overlay/boss_drops.json + full_drops_extra.json -> content/full_drops.json
+python -X utf8 redcloud-guide\tools\import_full_drops.py
+
+# Rebuild data/*.js + assets/basemap.png (default version 1.7.11; raw inputs in tools/versions/1.7.11)
+python -X utf8 redcloud-guide\tools\build_data.py
+
+# Generate the single-file offline build export/redcloud-guide-single.html
+python -X utf8 redcloud-guide\tools\export_single.py
+
+# Event-circle toolchain self-test (external repos, basemap, overrides, circle count)
+python event-map-overlay\selftest.py
+```
+
+The event-map-overlay directory has been trimmed to what is needed now: its root keeps only 8 scripts / JSON files (`render_event_map.py`, `map_style.py`, `build_boss_drops.py`, `selftest.py`,
+`crosscheck_boss_pos.py`, `make_secret_crops.py`, `boss_drops.json`, `map_overrides.json`); all Markdown docs live in the workspace-root `doc/` folder.
+Old 0.16.4 overlays, `fx_*.png` inspection crops and one-off probe/apply scripts were deleted. Rendered PNGs / crops are not kept in the directory at the moment (scripts can regenerate them).
+
+Handoff and design docs: `redcloud-guide/HANDOFF.md`, `redcloud-guide/DESIGN_NOTES.md`, `redcloud-guide/USER_REQUESTS.md`,
+`doc/HANDOFF.md`, `doc/MAP_NOTES.md`.
+
+## Archived 0.16.4 Site
+
+`archived-guide-xelvaa/` keeps its original layout (`index.html` still uses relative assets and can be opened locally);
+it is kept locally only, is not part of the repository, no longer maintained, and does not track current data/UI changes.
+
+## Repository and Publishing
+
+This workspace is initialized as a single Git repository (branch `main`, license GPL-3.0). No remote is configured and nothing has been pushed yet.
+
+- **Single-repository layout**: `redcloud-guide/`, `event-map-overlay/`, `doc/` and the root documents.
+- **Third-party repositories (Git submodules)**:
+  - `external/tsorcRevamp-1.4.4-tracked` → `https://github.com/Zeodexic/tsorcRevamp.git` (branch `1.4.4-tracked`, pinned at `ca0cf628`).
+  - `external/TerraMap` → `https://github.com/TerraMap/terramap.github.io.git` (branch `main`, pinned at `19ef83a`).
+  - Clone with `git clone --recurse-submodules <repo-url>`; for an existing clone use `git submodule update --init --recursive`.
+- **Not committed** (kept locally): `archived-guide-xelvaa/`, historical probe files under `redcloud-guide/tools/` (`_*`, `*0164*`, `*remix*`, `*chonggou*`), `tools/chonggou.wld` and `*.wld` / `*.twld`, and the manually exported `redcloud-guide/export/*.png` screenshots.
+- **Large files**: the data required for builds (`tools/versions/1.7.11/`), `assets/basemap.png` and the single-file build `export/redcloud-guide-single.html` are committed with plain Git; Git LFS is not used.
+- **License and third-party notices**: our own work is GPL-3.0 (see `LICENSE`); third-party attribution and licenses are listed in `THIRD_PARTY_NOTICES.md`.
+
+The only remaining step before release is creating an empty GitHub repository, adding it as a remote and pushing `main`.

@@ -1,0 +1,94 @@
+{
+  "events": [
+    {
+      "label": "撒旦军团",
+      "key": "OldOneArmy",
+      "x": 5376,
+      "y": 920,
+      "radius": 48,
+      "era": "PreHardmode"
+    },
+    {
+      "label": "火把神",
+      "key": "TorchGod",
+      "x": 3006,
+      "y": 1250,
+      "radius": 48,
+      "era": "PreHardmode"
+    },
+    {
+      "label": "日耀柱",
+      "key": "SolarPillar",
+      "x": 5127,
+      "y": 212,
+      "radius": 48,
+      "era": "SuperHardmode",
+      "color": [
+        255,
+        120,
+        30
+      ],
+      "note": "模组设置：打开（激活）此处的天界塔装饰品「日耀柱」，即可开启日耀柱事件（Super Hardmode）。"
+    },
+    {
+      "label": "星云柱",
+      "key": "NebulaPillar",
+      "x": 1086,
+      "y": 98,
+      "radius": 48,
+      "era": "SuperHardmode",
+      "color": [
+        200,
+        95,
+        255
+      ],
+      "note": "模组设置：打开（激活）此处的天界塔装饰品「星云柱」，即可开启星云柱事件（Super Hardmode）。"
+    },
+    {
+      "label": "星尘柱",
+      "key": "StardustPillar",
+      "x": 7874,
+      "y": 616,
+      "radius": 48,
+      "era": "SuperHardmode",
+      "color": [
+        80,
+        175,
+        255
+      ],
+      "note": "模组设置：打开（激活）此处的天界塔装饰品「星尘柱」，即可开启星尘柱事件（Super Hardmode）。"
+    },
+    {
+      "label": "星璇柱",
+      "key": "VortexPillar",
+      "x": 5408,
+      "y": 784,
+      "radius": 48,
+      "era": "SuperHardmode",
+      "color": [
+        0,
+        195,
+        170
+      ],
+      "note": "模组设置：打开（激活）此处的天界塔装饰品「星璇柱」，即可开启星璇柱事件（Super Hardmode）。"
+    },
+    {
+      "label": "猪龙鱼公爵",
+      "key": "DukeFishron",
+      "x": 500,
+      "y": 1000,
+      "radius": 40,
+      "era": "Hardmode",
+      "note": "约 (500,1000)，玩家通常在此处打猪龙鱼公爵；按指定位置手动标记。"
+    },
+    {
+      "label": "双子世吞",
+      "key": "TwinEoWFight",
+      "x": 3245,
+      "y": 1404,
+      "radius": 40,
+      "era": "PreHardmode",
+      "note": "肉前事件：同时出现 2 条世界吞噬者，需一次性同时击杀两条；完成时在场且处于魂模式（专家 + 失火者/受诅咒）的角色各获得 1 个元素瓶碎片（每位角色一次性）。官方事件名：双子吞噬者（Twin Eaters）。"
+    }
+  ]
+}

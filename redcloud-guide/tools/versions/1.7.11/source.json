@@ -1,0 +1,24 @@
+{
+ "version": 279,
+ "rev": 22260,
+ "name": "The Story of Red Cloud 1.7.11",
+ "seed": "",
+ "width": 8400,
+ "height": 2400,
+ "positions": [
+  159,
+  3407,
+  10781227,
+  10914932,
+  10974500,
+  10977611,
+  10980073,
+  10980077,
+  10980081,
+  10980093,
+  10980094
+ ],
+ "size": 10980129,
+ "sourceWld": "tModLoader/Worlds/the-story-of-red-cloud.1.7.11.wld",
+ "generated": "2026-12-31 18:47:50"
+}

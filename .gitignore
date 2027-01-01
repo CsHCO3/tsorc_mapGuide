@@ -1,0 +1,54 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- third-party repositories are tracked as Git submodules (see .gitmodules) ---
+
+# --- game / local world data ---
+*.wld
+*.twld
+*.wld.bak*
+*.twld.bak*
+*.bak
+*.bak2
+*.old
+
+# --- local archive / historical probes (kept locally, not published) ---
+/archived-guide-xelvaa/
+/redcloud-guide/tools/_*
+/redcloud-guide/tools/*0164*
+/redcloud-guide/tools/*remix*
+/redcloud-guide/tools/*chonggou*
+/redcloud-guide/tools/boss_inventory_test.json
+/redcloud-guide/tools/boss_tables_effective.json
+/redcloud-guide/tools/dyn_events_0201.json
+/redcloud-guide/content/*0164*
+
+# --- manually exported map screenshots (kept locally, not published) ---
+/redcloud-guide/export/*.png
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- logs ---
+*.log

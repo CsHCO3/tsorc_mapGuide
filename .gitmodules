@@ -1,0 +1,8 @@
+[submodule "external/tsorcRevamp-1.4.4-tracked"]
+	path = external/tsorcRevamp-1.4.4-tracked
+	url = https://github.com/Zeodexic/tsorcRevamp.git
+	branch = 1.4.4-tracked
+[submodule "external/TerraMap"]
+	path = external/TerraMap
+	url = https://github.com/TerraMap/terramap.github.io.git
+	branch = main

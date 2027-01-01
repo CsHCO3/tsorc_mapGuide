@@ -1,0 +1,188 @@
+{
+  "_comment": "Corrections applied by the map owner (2026-12-13/14). Coordinates are FINAL/runtime world coords (the 2400-tall Expanded Adventure world), matching the map PNG 1px == 1 tile.",
+  "era_terms": {
+    "PreHardmode": "肉前",
+    "Hardmode": "肉后",
+    "SuperHardmode": "卓后"
+  },
+  "era_overrides": {
+    "CursedDragon": "Hardmode",
+    "Ulhan": "PreHardmode",
+    "ShadowNinja": "Hardmode",
+    "Blaidd": "PreHardmode",
+    "DarkKnight": "SuperHardmode",
+    "Khaios": "SuperHardmode",
+    "DreadWraith": "PreHardmode",
+    "DarkrootSentry": "SuperHardmode",
+    "GreatBlackKnight": "Hardmode",
+    "Caliche": "SuperHardmode",
+    "LeonhardPhase1": "PreHardmode",
+    "GreatSerpentHead": "SuperHardmode",
+    "FeralBeast": "SuperHardmode"
+  },
+  "era_overrides_pos": [
+    {
+      "npc": "BlackKnight",
+      "x": 4508,
+      "y": 1945,
+      "era": "PreHardmode",
+      "note": "古林飞龙旁边的黑骑士"
+    },
+    {
+      "npc": "BlackKnight",
+      "x": 3897,
+      "y": 1419,
+      "era": "PreHardmode",
+      "note": "VesselOfSouls 下面的黑骑士"
+    },
+    {
+      "npc": "GreatSerpentHead",
+      "x": 5221,
+      "y": 1506,
+      "era": "PreHardmode",
+      "note": "不要求卓后的大蟒蛇：事件 52555db4-1a0f-4db1-8325-e5fc2981b319 无阶段条件（Always），肉前/肉后靠近即触发；1012,721 保留为卓后事件"
+    }
+  ],
+  "delete_npcs": [
+    "AttraidiesIllusion",
+    "DarkBloodKnight",
+    "Necromancer",
+    "RoyalKnight",
+    "TibianValkyrie",
+    "BoneChaplain",
+    "ElementalNecromancer",
+    "GhostOfTheForgottenWarrior",
+    "OolacileCultist",
+    "SkeletonWarrior",
+    "ManHunter",
+    "ObsidianGuard",
+    "QuaraHydromancer",
+    "ClericOfSorrow",
+    "CrystalKnight",
+    "OolacileAcolyte",
+    "PrimeIntro",
+    "BoreanStrider",
+    "GhostOfTheDarkmoonKnight"
+  ],
+  "delete_positions": [
+    {
+      "npc": "HellkiteDrake",
+      "x": 4400,
+      "y": 859,
+      "note": "多余的炼狱鸢龙"
+    },
+    {
+      "npc": "RedKnight",
+      "x": 6542,
+      "y": 1500,
+      "note": "错误的红骑士"
+    }
+  ],
+  "keep_positions": [
+    {
+      "npc": "DarkrootSentry",
+      "x": 2382,
+      "y": 2282,
+      "note": "只有这一处黑森林哨兵是卓后，其余全部删除"
+    }
+  ],
+  "manual_circles": [
+    {
+      "label": "阿卓迪斯幻象",
+      "npc": "AttraidiesIllusion",
+      "x": 1400,
+      "y": 500,
+      "era": "Hardmode",
+      "radius": 40
+    },
+    {
+      "label": "机械旧日支配者",
+      "npc": "TheMachine",
+      "x": 5065,
+      "y": 1210,
+      "era": "Hardmode",
+      "radius": 40
+    },
+    {
+      "label": "三子魔眼",
+      "npc": "Retinazer",
+      "x": 2883,
+      "y": 411,
+      "era": "Hardmode",
+      "radius": 42
+    },
+    {
+      "label": "石巨人",
+      "npc": "StoneGolem",
+      "x": 6792,
+      "y": 1829,
+      "era": "Hardmode",
+      "radius": 40
+    },
+    {
+      "label": "血肉之墙",
+      "npc": "WallofFlesh",
+      "x": 3400,
+      "y": 2222,
+      "era": "PreHardmode",
+      "radius": 40
+    },
+    {
+      "label": "月球领主",
+      "npc": "MoonLordHead",
+      "x": 1593,
+      "y": 2173,
+      "era": "SuperHardmode",
+      "radius": 40
+    }
+  ],
+  "name_overrides": {
+    "GreatSerpentHead": "大蟒蛇",
+    "EaterofWorldsHead": "世界吞噬者",
+    "SkeletronHead": "骷髅王",
+    "HallowBoss": "光之女皇",
+    "QueenSlimeBoss": "史莱姆女王",
+    "QueenBee": "蜂后",
+    "BrainofCthulhu": "克苏鲁之脑",
+    "KingSlime": "史莱姆王",
+    "TheDestroyer": "毁灭者",
+    "Plantera": "世纪之花",
+    "Caliche": "Caliche",
+    "Gigas": "HolyGigas",
+    "DarkrootSentry": "DarkrootSentry",
+    "TheMachine": "机械旧日支配者",
+    "Marik": "Marik of the Smoldering Bog",
+    "MarilithIntro": "火焰恶魔马瑞丽斯",
+    "AttraidiesApparition": "寒霜飞鸟—「悲伤」",
+    "EyeofCthulhu": "克苏鲁之眼"
+  },
+  "color_overrides": {
+    "LeonhardPhase1": [
+      255,
+      0,
+      0
+    ],
+    "Gigas": [
+      255,
+      0,
+      0
+    ],
+    "IceGigas": [
+      255,
+      0,
+      0
+    ],
+    "AncientDemon": [
+      255,
+      0,
+      0
+    ]
+  },
+  "stroke_overrides": {
+    "Retinazer": [
+      0,
+      0,
+      0
+    ]
+  }
+}
