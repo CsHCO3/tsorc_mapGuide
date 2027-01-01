@@ -44,22 +44,20 @@ to obtain the active mod list (override with `REDCLOUD_GAME_ROOT`); save files a
 | `event-map-overlay/` | Event-circle renderer and Boss drop upstream (scripts, `boss_drops.json`, `map_overrides.json`; docs in `doc/`) | Maintained |
 | `external/tsorcRevamp-1.4.4-tracked/` | tsorcRevamp source (Git submodule → `https://github.com/Zeodexic/tsorcRevamp.git`, branch `1.4.4-tracked`, pinned at commit `ca0cf628`) | Third-party, read-only |
 | `external/TerraMap/` | TerraMap sources (Git submodule → `https://github.com/TerraMap/terramap.github.io.git`, `main`, pinned at commit `19ef83a`) | Third-party, read-only |
-| `archived-guide-xelvaa/` | Archived old 0.16.4 site and historical tools (kept locally, excluded by `.gitignore`, not published) | Local archive |
 | `doc/` | Handoff, statistics and design docs (`HANDOFF.md`, `MAP_NOTES.md`, `BOSS掉落统计_专家魂模式.md`, etc.) plus README screenshots in `doc/images/` | Docs |
 
-The basemap comes from TerraMap-exported 1.7.11 world map (`redcloud-guide/tools/versions/1.7.11/basemap.png`, copied to `assets/basemap.png` during the build).
-The old `The Story of Red Cloud 1.6.87.png` reference map has been deleted. The game save files `tModLoader/Worlds/*.wld/.twld` are still used as input for
-"defeated / active mods" state in event-circle rendering; scripts derive the game root as the parent of `redcloud/`.
+The basemap comes from the TerraMap-exported 1.7.11 world map (`redcloud-guide/tools/versions/1.7.11/basemap.png`, copied to `assets/basemap.png` during the build).
+Event-circle rendering optionally reads `tModLoader/Worlds/*.wld/.twld` from the game directory for the "defeated / active mods" state; override it with `REDCLOUD_GAME_ROOT`, and the step is skipped automatically when the directory is missing.
 
 ## Dependencies and Ignore Declarations
 
-- Python 3.9+ (3.12 recommended): currently tested only on Python 3.12.10; syntax checks of the 28 active scripts pass for Python 3.7+, and the practical floor comes from `numpy>=2.0` (requires Python 3.9+) and `Pillow>=10`. The ranges in `requirements.txt` let pip pick versions compatible with the interpreter (this machine has numpy 2.4.4 / Pillow 12.3.0, which require Python >=3.11 / >=3.10 respectively). Install with `python -m pip install -r requirements.txt`.
+- Python 3.9+ (3.12 recommended; tested on Python 3.12.10): the practical floor comes from `numpy>=2.0` (Python 3.9+) and `Pillow>=10` (Python 3.10+). The ranges in `requirements.txt` let pip pick versions compatible with the interpreter. Install with `python -m pip install -r requirements.txt`.
 - Node 24: used only for `node --check` front-end syntax checks and optional TerraMap render scripts; the guide site itself has zero runtime dependencies.
 - `.gitignore` lives at the repository root: it ignores the local archive `archived-guide-xelvaa/`, historical probes and `*0164*` intermediates, manually exported `export/*.png`, world saves `*.wld` / `*.twld`, Python caches, Node `node_modules/`, and local OS/editor junk; `external/` is managed by `.gitmodules` instead of being ignored.
 - Optional environment overrides (for moving machines or repositories): `REDCLOUD_WS`, `REDCLOUD_REPO`, `REDCLOUD_OVERLAY`, `REDCLOUD_TERRAMAP`, `REDCLOUD_GAME_ROOT`, `REDCLOUD_BASEMAP`.
 - Historical probe scripts `redcloud-guide/tools/_*.py` and `*_0164.*` intermediates belong to earlier rounds; they are not part of the active build pipeline and are kept locally but excluded by `.gitignore`.
 
-## Common Commands (run from `redcloud/`)
+## Common Commands (run from the repository root)
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -81,29 +79,22 @@ python -X utf8 redcloud-guide\tools\export_single.py
 python event-map-overlay\selftest.py
 ```
 
-The event-map-overlay directory has been trimmed to what is needed now: its root keeps only 8 scripts / JSON files (`render_event_map.py`, `map_style.py`, `build_boss_drops.py`, `selftest.py`,
-`crosscheck_boss_pos.py`, `make_secret_crops.py`, `boss_drops.json`, `map_overrides.json`); all Markdown docs live in the workspace-root `doc/` folder.
-Old 0.16.4 overlays, `fx_*.png` inspection crops and one-off probe/apply scripts were deleted. Rendered PNGs / crops are not kept in the directory at the moment (scripts can regenerate them).
+`event-map-overlay/` keeps only the 8 scripts / JSON files needed for maintenance (`render_event_map.py`, `map_style.py`, `build_boss_drops.py`, `selftest.py`,
+`crosscheck_boss_pos.py`, `make_secret_crops.py`, `boss_drops.json`, `map_overrides.json`); all Markdown docs live in `doc/`.
+Rendered PNG overlays are not kept in the repository; regenerate them with `python event-map-overlay\render_event_map.py --all --tag final`.
 
 Handoff and design docs: `redcloud-guide/HANDOFF.md`, `redcloud-guide/DESIGN_NOTES.md`, `redcloud-guide/USER_REQUESTS.md`,
 `doc/HANDOFF.md`, `doc/MAP_NOTES.md`.
 
-## Archived 0.16.4 Site
-
-`archived-guide-xelvaa/` keeps its original layout (`index.html` still uses relative assets and can be opened locally);
-it is kept locally only, is not part of the repository, no longer maintained, and does not track current data/UI changes.
-
 ## Repository and Publishing
 
-This workspace is initialized as a single Git repository (branch `main`, license GPL-3.0). No remote is configured and nothing has been pushed yet.
+This repository is published on GitHub: <https://github.com/CsHCO3/tsorc_mapGuide> (branch `main`, license GPL-3.0).
 
-- **Single-repository layout**: `redcloud-guide/`, `event-map-overlay/`, `doc/` and the root documents.
+- **Single-repository layout**: `redcloud-guide/` (offline guide site + data pipeline), `event-map-overlay/` (event circles and boss drop upstream), `doc/` and the root documents.
+- **Clone**: `git clone --recurse-submodules https://github.com/CsHCO3/tsorc_mapGuide.git`; for an existing clone use `git submodule update --init --recursive`.
+- **Offline use**: open `redcloud-guide/index.html` directly, or use the single-file build [`redcloud-guide/export/redcloud-guide-single.html`](redcloud-guide/export/redcloud-guide-single.html) (click Raw / download it on GitHub, then open it).
 - **Third-party repositories (Git submodules)**:
   - `external/tsorcRevamp-1.4.4-tracked` → `https://github.com/Zeodexic/tsorcRevamp.git` (branch `1.4.4-tracked`, pinned at `ca0cf628`).
   - `external/TerraMap` → `https://github.com/TerraMap/terramap.github.io.git` (branch `main`, pinned at `19ef83a`).
-  - Clone with `git clone --recurse-submodules <repo-url>`; for an existing clone use `git submodule update --init --recursive`.
-- **Not committed** (kept locally): `archived-guide-xelvaa/`, historical probe files under `redcloud-guide/tools/` (`_*`, `*0164*`, `*remix*`, `*chonggou*`), `tools/chonggou.wld` and `*.wld` / `*.twld`, and the manually exported `redcloud-guide/export/*.png` screenshots.
-- **Large files**: the data required for builds (`tools/versions/1.7.11/`), `assets/basemap.png` and the single-file build `export/redcloud-guide-single.html` are committed with plain Git; Git LFS is not used.
-- **License and third-party notices**: our own work is GPL-3.0 (see `LICENSE`); third-party attribution and licenses are listed in `THIRD_PARTY_NOTICES.md`.
-
-The only remaining step before release is creating an empty GitHub repository, adding it as a remote and pushing `main`.
+- **Not included in the repository**: local archives, historical probes and 0.16.4 intermediates, game saves `*.wld` / `*.twld`, and manually exported `export/*.png` screenshots (all excluded by `.gitignore`). The remaining binary data needed for builds is committed with plain Git; Git LFS is not used.
+- **License and third-party notices**: our own work is GPL-3.0 (see [`LICENSE`](LICENSE)); third-party attribution and licenses are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
