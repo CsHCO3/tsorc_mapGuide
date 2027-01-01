@@ -3,6 +3,7 @@
 # The Story of Red Cloud · 离线攻略地图
 
 > **最快使用方式**：直接打开单文件离线版 [`redcloud-guide/export/redcloud-guide-single.html`](redcloud-guide/export/redcloud-guide-single.html)（在 GitHub 页面点 Raw / 下载按钮保存后双击，用浏览器打开即可，无需安装或联网）。
+> **在线访问**：<https://cshco3.github.io/tsorc_mapGuide/>　**离线下载**：[Releases](https://github.com/CsHCO3/tsorc_mapGuide/releases)
 
 本仓库只包含自制的离线攻略站与数据构建工具，不包含 Terraria 游戏本体、tsorcRevamp 源码或游戏存档。
 开发时仓库位于 Terraria 游戏目录（通常为 `C:/Users/<用户名>/Documents/My Games/Terraria`）的下一级，该游戏目录（`Players/`、`Worlds/`、`ResourcePacks/`、
