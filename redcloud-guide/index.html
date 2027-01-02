@@ -9,9 +9,10 @@
 <body>
 <header id="topbar">
   <button id="menuBtn" class="icon-btn m-only" title="图层与缩放" aria-label="图层与缩放">☰</button>
-  <div class="brand">
+  <div class="brand" title="The Story of Red Cloud · tsorcRevamp 0.20.1">
+    <img id="brandLogo" class="brand-logo" src="assets/tsorc_simple_logo.png" alt="The Story of Red Cloud"><div class="brandText">
     <div class="title" id="worldTitle">The Story of Red Cloud 1.7.11</div>
-    <div class="sub" id="worldSub">离线攻略地图</div>
+    <div class="sub" id="worldSub">离线攻略地图</div></div>
   </div>
   <div class="ver-wrap" id="verWrap">
     <label class="ver-label" for="worldVer">地图版本</label>
@@ -19,38 +20,42 @@
   </div>
   <div class="lang-wrap"><button id="langBtn" class="lang-btn" type="button" title="切换到全英文版">EN</button></div>
   <div class="search-wrap" id="searchWrap">
-    <span class="search-ico">⌕</span>
+    <svg class="search-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
     <input id="searchInput" type="text" autocomplete="off" spellcheck="false"
-           placeholder="搜索物品（中/英）、Boss 掉落（可写 掉落:物品名）、套装、区域、提示、坐标 x,y …">
+           aria-label="搜索地图" placeholder="搜索已揭开的物品、首领新旧名或坐标…">
+    <button id="searchSort" class="search-sort" type="button" aria-pressed="false" title="按与当前坐标的距离由近到远排序搜索结果显示（先在地图上单击一点设置当前坐标）">按距离</button>
     <button id="searchClear" class="icon-btn hidden" title="清空">✕</button>
     <div id="searchResults" class="hidden"></div>
   </div>
   <div class="shot-wrap" id="shotWrap">
-    <span class="shot-title">截图</span>
-    <button id="shotFlow" class="shot-btn" type="button" title="导出整张地图 PNG：流程视图全部内容（Boss 事件圈、Boss 掉落物、地名），不含额外提示">⬇ 流程视图</button>
-    <button id="shotFlowTele" class="shot-btn" type="button" title="导出整张地图 PNG：流程视图 + 传送机视图合并（Boss 事件圈、Boss 掉落物、地名 + 传送机对与电线连线），不含额外提示">⬇ 流程+传送机</button>
-    <button id="shotCombo" class="shot-btn" type="button" title="导出整张地图 PNG：宝藏 + 材料合并视图（★标签、宝箱、盔甲架、隐藏要素、余烬 + 矿锭/普通宝石/水晶碎块/灵魂标签）">⬇ 宝藏+材料</button>
+    <span class="shot-title">导出 PNG</span>
+    <button id="shotFlow" class="shot-btn" type="button" title="导出 PNG，保留当前探索范围">↓ 流程图</button>
+    <button id="shotFlowTele" class="shot-btn" type="button" title="导出 PNG，保留当前探索范围">↓ 流程＋传送</button>
+    <button id="shotCombo" class="shot-btn" type="button" title="导出 PNG，保留当前探索范围">↓ 宝藏＋材料</button>
   </div>
 </header>
 
 <div id="shell">
   <aside id="sidebar">
+    <section id="explorePanel">
+      <div class="panel-head">
+        <span>探索进度 <small id="revealedCount" aria-live="polite"></small></span>
+        <span class="ph-btns"><button id="exploreToggle" class="icon-btn" type="button" aria-controls="exploreBody" aria-expanded="true" aria-label="收起或展开探索进度">▾</button><button id="sideClose" class="icon-btn m-only" type="button" aria-label="关闭" title="关闭">✕</button></span>
+      </div>
+      <div id="exploreBody">
+        <div class="progress-track" aria-hidden="true"><i id="progressFill"></i></div>
+        <p id="exploreHelp"></p>
+        <div id="areaList"></div>
+        <p class="translation-note" lang="zh-CN">* 新增或改名的暂译，亦含设定有变的首领</p>
+      </div>
+    </section>
     <div id="layers">
       <div class="panel-head">
-        <span>图层</span>
-        <span class="ph-btns"><button id="layersToggle" class="icon-btn" title="收起/展开">▾</button><button id="sideClose" class="icon-btn m-only" title="关闭">✕</button></span>
+        <span>地图图层</span>
+        <span class="ph-btns"><button id="layersToggle" aria-controls="layersBody" aria-expanded="true" aria-label="收起或展开图层" class="icon-btn" title="收起/展开">▾</button></span>
       </div>
       <div id="layersBody"></div>
     </div>
-    <section id="nearPanel">
-      <div class="near-head"><span>最近距离（从地图点击点）</span><button id="nearToggle" class="icon-btn" type="button" title="收起/展开">▾</button></div>
-      <div id="nearBody">
-        <div class="near-pt" id="nearPoint"><span class="near-tip">在地图上单击一点作为起点</span></div>
-        <div class="near-row"><select id="nearCat" aria-label="最近目标类别"></select></div>
-        <div class="near-row"><input id="nearFilter" type="text" autocomplete="off" spellcheck="false" placeholder="可选：按物品名筛选（如 铁皮药水）"></div>
-        <div id="nearList" class="near-list"></div>
-      </div>
-    </section>
     <div class="side-bottom">
       <div class="minimap-wrap"><canvas id="minimap"></canvas></div>
       <div class="statusbar">
@@ -67,13 +72,62 @@
 
   <div id="sideMask"></div>
   <main id="stage">
-    <canvas id="map"></canvas>
+    <canvas id="map" aria-label="红云物语冒险地图，可拖动或缩放"></canvas>
+    <div id="spoilerHint" class="hidden" role="status" aria-live="polite"></div>
+    <div id="stageTools">
+      <div id="areaDock" role="group" aria-label="可探索区域筛选">
+        <div id="phaseBtns">
+          <button type="button" data-phase="all" aria-pressed="true">全部</button>
+          <button type="button" data-phase="PreHardmode" class="pre" title="只标出击败血肉之墙前可探索的区域"><i></i>肉前</button>
+          <button type="button" data-phase="Hardmode" class="hm" title="只标出击败血肉之墙以后新开放的区域"><i></i>肉后</button>
+          <button type="button" data-phase="SuperHardmode" class="shm" title="只标出击败阿卓迪斯真身以后新开放的区域"><i></i>卓后</button>
+        </div>
+        <button type="button" class="zonebutton" id="zoneListBtn" aria-haspopup="dialog" title="打开分区与通路目录"><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg>目录</button>
+      </div>
+      <div id="exploreDock" role="group" aria-label="探索与揭图操作">
+        <button id="drawMode" type="button" aria-pressed="false">手绘揭图</button>
+        <button id="undoReveal" type="button" disabled>撤销</button>
+        <button id="showAll" type="button" aria-pressed="false">显示全图</button>
+        <button id="hideAll" type="button">隐藏全图</button>
+        <button id="importMap" type="button" aria-label="导入 .map 地图进度（覆盖当前进度）">导入 .map（覆盖当前进度）</button>
+        <input id="importMapFile" type="file" accept=".map" hidden>
+        <button id="goSpawn" type="button">回出生点</button>
+      </div>
+    </div>
+    <div id="zoneFoot" class="hidden" aria-live="polite"></div>
+    <div class="miniZoom"><button id="smMinus" aria-label="缩小">−</button><button id="smFit" title="适应全图" aria-label="适应全图">全图</button><button id="smPlus" aria-label="放大">＋</button></div>
+
+    <button id="sideRail" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="收起或展开侧栏" title="收起或展开侧栏">‹</button>
+    <div id="brushBar" hidden>
+      <label for="brushSize">笔刷</label>
+      <input type="range" id="brushSize" min="12" max="96" step="2" value="42" aria-label="笔刷半径">
+      <button type="button" id="brushUndo">撤销</button>
+      <button type="button" id="brushDone">完成</button>
+    </div>
+    <div id="brushCursor" hidden></div>
+    <div id="blankState" hidden>
+      <b>地图已隐藏</b><button type="button" id="blankSpawn">揭开出生点</button>
+      <button type="button" id="blankDirectory">按地区揭图</button>
+    </div>
+    <div id="mobileExplore">
+      <button id="mobileList" type="button">按地区揭图</button>
+      <button id="mobileBrush" type="button">手绘</button>
+    </div>
     <div id="tooltip" class="hidden"></div>
     <div id="toast" class="hidden"></div>
   </main>
 
   <aside id="details" class="hidden"></aside>
 </div>
+
+<dialog id="zoneDirectory" aria-labelledby="zoneTitle">
+  <header><div><strong id="zoneTitle">探索分区</strong><span id="zoneCount"></span></div><button id="zoneClose" class="dt-close" aria-label="关闭分区目录">✕</button></header>
+  <p>按常规路线初次探索的阶段分组。点地名仅揭开对应区域，带 <b>≈</b> 的区域为推测。回访时的首领以地图标记为准。</p>
+  <p class="translation-note" lang="zh-CN">* 新增或更名的地区暂译</p>
+  <section id="zoneOptions" class="zone-options"></section>
+  <div id="zoneGrid"></div>
+  <footer>参照 0.20.1 冒险地图的路牌、米娅科达对话和事件脚本绘制。范围为示意，具体以门锁、机关和传送机为准。</footer>
+</dialog>
 
 <div id="shotModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="shotTitle">
   <div class="shot-card">
@@ -97,10 +151,11 @@
 <script src="data/secrets.js"></script>
 <script src="data/bosses.js"></script>
 <script src="data/regions.js"></script>
-<script src="data/hints.js"></script>
 <script src="data/routes.js"></script>
 <script src="data/places.js"></script>
 <script src="data/i18n.js"></script>
+<script src="data/atlas.js"></script>
+<script src="js/exploration.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

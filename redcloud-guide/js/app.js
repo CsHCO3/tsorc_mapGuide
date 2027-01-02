@@ -18,7 +18,7 @@ var CURRENT_VER = BASE_VER;
   if (pick && (pick === BASE_VER || VARIANT_MAP[pick])) CURRENT_VER = pick;
 })();
 var W = window.GUIDE_WORLD, IT = window.GUIDE_ITEMS, CH = window.GUIDE_CHESTS, ST = window.GUIDE_STANDS,
-    SEC = window.GUIDE_SECRETS, BOSS = window.GUIDE_BOSSES, REG = window.GUIDE_REGIONS, HINTS = window.GUIDE_HINTS,
+    SEC = window.GUIDE_SECRETS, BOSS = window.GUIDE_BOSSES, REG = window.GUIDE_REGIONS,
     RT = window.GUIDE_ROUTES, PL = window.GUIDE_PLACES || { places: [] };
 (function () {
   var V = CURRENT_VER !== BASE_VER ? VARIANT_MAP[CURRENT_VER] : null;
@@ -68,7 +68,10 @@ var LANG = 'zh';
   else if (pick === 'zh' || pick === 'zh-cn') LANG = 'zh';
 })();
 var IS_EN = LANG === 'en';
+function tr(zh, en) { return IS_EN ? en : zh; }
 var EN_DICT = (window.GUIDE_I18N_EN && window.GUIDE_I18N_EN.dict) || {};
+// Hand-written UI strings take priority over generated translations.
+Object.assign(EN_DICT, window.GUIDE_ATLAS.english);
 var T_RE = null, T_CACHE = Object.create(null);
 function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 function buildTransRegex() {
@@ -233,28 +236,29 @@ function fmtValue(v) {
 }
 
 var chests = (CH.chests || []).slice();
-// Map-placed special treasures (e.g. the Water Bolt book on a bookshelf) join the chest list as
-// pseudo-chests so they are rendered, highlighted, searched and clicked like ★ treasures.
+// Map-placed special treasures (e.g. the Water Bolt on a bookshelf) join the chest
+// list so they render, highlight, search and click like normal treasures.
 (function () {
   var sps = SEC.specialTreasures || [];
   for (var si = 0; si < sps.length; si++) {
     var sp = sps[si];
-    var nm = sp.itemName || sp.name || '特殊物品';
-    var label = sp.label || (nm + (sp.itemEn ? '（' + sp.itemEn + '）' : ''));
+    var info = itemInfo(sp.item);
+    var nm = info.zh || sp.itemName || sp.name || '特殊物品';
     chests.push({
-      id: sp.id || ('book' + sp.x + '_' + sp.y), x: sp.x, y: sp.y, book: 1,
-      cn: sp.name || ('书架上的 ' + nm),
+      id: sp.id || ('book' + sp.x + '_' + sp.y), x: sp.x, y: sp.y,
+      cn: nm,
       it: sp.it || [[sp.item, 1, 0]],
-      sl: sp.sl || [{ k: 'item', t: label, i: [sp.item], n: 1, r: 0, s: 0, e: 'weapon' }],
-      l: sp.l || [label], s: sp.s || [0], ss: sp.ss || [0],
+      sl: sp.sl || [{ k: 'item', t: nm, i: [sp.item], n: 1, r: 0, s: 0, e: 'weapon' }],
+      l: sp.l || [nm], s: sp.s || [0], ss: sp.ss || [0],
       lc: sp.lc || [140, 210, 255], sc: sp.sc || [8, 24, 44],
-      note: sp.note || ''
+      note: ''
     });
   }
 })();
 var chestById = new Map();
 var itemChests = new Map();
-(function () {
+function rebuildChestIndex() {
+  itemChests.clear(); chestById.clear();
   for (var i = 0; i < chests.length; i++) {
     var c = chests[i];
     chestById.set(c.id, c);
@@ -268,10 +272,11 @@ var itemChests = new Map();
       a.push(c);
     }
   }
-})();
+}
 var stands = ST.stands || [];
 var itemStands = new Map();
-(function () {
+function rebuildStandIndex() {
+  itemStands.clear();
   for (var i = 0; i < stands.length; i++) {
     var s = stands[i];
     s._id = 'st' + s.x + '_' + s.y;
@@ -285,7 +290,7 @@ var itemStands = new Map();
       a.push(s);
     }
   }
-})();
+}
 var searchableItems = [];
 (function () {
   for (var k in items) searchableItems.push({ id: +k, zh: items[k].z || '', en: items[k].n || '', f: items[k].f || 0 });
@@ -322,7 +327,7 @@ var DEFAULT_LAYERS = {
   stars: true, chests: true, chestHi: true, stands: true,
   bosses: true, eraPre: true, eraHm: true, eraShm: true,
   soul: true, hanging: true, emberPale: true, emberRadiant: true, emberAstral: true,
-  regions: true, hints: true, places: true
+  regions: true, places: true, onlyBoss: false, zoneFill: false
 };
 var layers = Object.assign({}, DEFAULT_LAYERS);
 try {
@@ -353,9 +358,9 @@ function eraEnabled(era) {
 // treasure = 宝藏视图（宝箱/盔甲架/隐藏要素/余烬，不含矿锭/普通宝石/灵魂）
 // mats = 仅材料视图（矿锭+普通宝石+灵魂，不含大宝石）
 // tele = 传送机视图（底图 + 电线相连的传送机对）
-// flow = 流程视图（Boss/精英事件圈 + 区域名 + 地名 + 额外提示）
+// flow = 流程视图（Boss/精英事件圈 + 区域名 + 地名）
 var BIG_GEM_IDS = { 1522: 1, 1523: 1, 1524: 1, 1525: 1, 1526: 1, 1527: 1, 3643: 1 };
-var VIEW_MODE = 'treasure';
+var VIEW_MODE = 'flow';
 var MODE_ALIASES = { normal: 'treasure', routes: 'tele', treasure: 'treasure', mats: 'mats', tele: 'tele', flow: 'flow' };
 try {
   var sv = localStorage.getItem('redcloud-guide-view-v1');
@@ -375,7 +380,7 @@ var LAYER_MODES = {
   bosses: { flow: 1 }, eraPre: { flow: 1 }, eraHm: { flow: 1 }, eraShm: { flow: 1 },
   soul: { treasure: 1 }, hanging: { treasure: 1 },
   emberPale: { treasure: 1 }, emberRadiant: { treasure: 1 }, emberAstral: { treasure: 1 },
-  regions: { flow: 1 }, places: { flow: 1 }, hints: { flow: 1 }
+  regions: { flow: 1 }, places: { flow: 1 }
 };
 function layerRowVisible(key, mode) { return !!(LAYER_MODES[key] && LAYER_MODES[key][mode]); }
 function rowLabelFor(key, mode) {
@@ -419,20 +424,662 @@ function matChestCount() {
 }
 
 var stats = W.stats || {};
+// Independent exploration overlay. Time of travel is not an NPC's spawn condition.
+var phaseList = ['PreHardmode','Hardmode','SuperHardmode'];
+var phaseDetails = ['击败血肉之墙前','击败血肉之墙后','击败阿卓迪斯真身后'];
+var roleNames = {boss:'首领',field:'小首领 / 野外首领',elite:'精英',invader:'入侵者',event:'事件',summon:'召唤物位置'};
+// Keep master datasets immutable. All discovery paths, including nearest targets
+// and drop-only searches, read the same subset as the current map.
+var atlas = RedCloudAtlas.translateAtlas(window.GUIDE_ATLAS, BOSS.bosses, PL.places, IS_EN);
+var regions = atlas.regions;
+var fog = RedCloudAtlas.createExploration(regions, CURRENT_VER, { w: WIDTH, h: HEIGHT });
+var spoilers = false, painting = false, penId = null;
+var allData = {
+  chests: chests, stands: stands, secrets: secretMarkers,
+  sources: BOSS.dropSources || [], pairs: RT.pairs
+};
+BOSS = Object.assign({}, BOSS);
+PL = Object.assign({}, PL);
+RT = Object.assign({}, RT);
+REG = { regions: [] };
+
+function refreshVisibleData() {
+  function here(p) { return fog.visible(p.x, p.y); }
+  function endpoint(index) {
+    var v = RT.tele[index];
+    return v && fog.visible(v[0], v[1]);
+  }
+  chests = allData.chests.filter(here);
+  stands = allData.stands.filter(here);
+  secretMarkers = allData.secrets.filter(here);
+  BOSS.bosses = atlas.encounters(spoilers).filter(here);
+  BOSS.dropSources = fog.full ? allData.sources : allData.sources.filter(p => p.x != null && p.y != null && here(p));
+  PL.places = atlas.locations.filter(here);
+  RT.pairs = allData.pairs.filter(p => endpoint(p.a) && endpoint(p.b));
+  REG.regions = atlas.ordered.filter(r => fog.has(r.id));
+  rebuildChestIndex();
+  rebuildStandIndex();
+  _fullDropIndex = null;
+  placeLayout = null;
+}
+
+function annotated(o, text) {
+  return !IS_EN && o.star ? text + '*' : text;
+}
+function displayPin(b) { return annotated(b, b.n); }
+function stageText(b) {
+  return b.tiers ? tr('肉前 · 一王后 · 石后', 'Pre-HM · Post-mech · Post-Golem') : phaseName(b.era);
+}
+function currentRoute(b) {
+  return b.route === 'main' ? tr('主线','Main') : b.route === 'side' ? tr('支线','Side') : '';
+}
+function badge(b) {
+  return b.route ? '<span class="chip path-' + b.route + '">' + currentRoute(b) + '</span>' : '';
+}
+function phaseTitle(era) { return IS_EN ? eras[era].en : eras[era].zh; }
+function updateExploreUI() {
+  $('revealedCount').textContent = fog.full ? tr('全图','Full map') : fog.count + ' / ' + regions.length;
+  $('progressFill').style.width = (fog.full ? 100 : 100 * fog.count / regions.length) + '%';
+  $('exploreHelp').textContent = !fog.saved ? tr('本浏览器无法保存进度。','Progress cannot be saved in this browser.')
+    : fog.full ? tr('正在预览全图，收起后恢复探索进度。','Full preview. Close it to return to your progress.')
+    : tr('按顺序点地名揭图，也可手绘。仅搜索已揭开的内容。','Pick a location or paint the map. Search covers revealed areas only.');
+  $('showAll').textContent = fog.full ? tr('收起全图','End preview') : tr('显示全图','Reveal all');
+  $('showAll').setAttribute('aria-pressed', String(fog.full));
+  $('hideAll').disabled = fog.empty;
+  $('undoReveal').disabled = $('brushUndo').disabled = !fog.canUndo;
+  $('blankState').hidden = !fog.empty || painting;
+  $('drawMode').disabled = $('mobileBrush').disabled = fog.full;
+  document.querySelectorAll('[data-z]').forEach(function (btn) {
+    var open = fog.has(+btn.dataset.z);
+    btn.classList.toggle('revealed', open);
+    btn.setAttribute('aria-pressed', String(open));
+    btn.title = open ? tr('定位已揭开的地区','Focus revealed area') : tr('只揭开这个地区','Reveal this area');
+  });
+  document.querySelectorAll('#areaList [data-era]').forEach(function (el) {
+    var list = atlas.ordered.filter(r => r.era === el.dataset.era);
+    el.textContent = list.filter(r => fog.has(r.id)).length + ' / ' + list.length;
+  });
+  var counts = { chests: chests.length, chestHi: chests.length, stands: stands.length,
+    stars: chests.filter(c => c.sl && c.sl.length).length,
+    places: PL.places.length,
+    soul: secretMarkers.filter(m => m.kind === 'soul').length, hanging: secretMarkers.filter(m => m.kind === 'hang').length };
+  ['pale', 'radiant', 'astral'].forEach(function (kind) {
+    counts['ember' + kind[0].toUpperCase() + kind.slice(1)] = secretMarkers.filter(m => m.type === kind).length;
+  });
+  if (isMatView()) counts.chestHi = counts.chests = matChestCount();
+  Object.keys(counts).forEach(function (key) {
+    var el = document.querySelector('label[data-key="' + key + '"] .ly-count');
+    if (el) el.textContent = counts[key];
+  });
+}
+function refreshMap() {
+  clearTimeout(searchInput._t);
+  clearSearch();
+  hideTip();
+  state.hover = state.clickPos = null;
+  clearSelection();
+  refreshVisibleData();
+  hits = [];
+  syncLayerUI();
+  dirty = true;
+  ensureFrame();
+}
+function focusArea(r, animate) {
+  var x = (r.rect[0] + r.rect[2]) / 2, y = (r.rect[1] + r.rect[3]) / 2;
+  var z = clamp(Math.min(viewW * .8 / (r.rect[2] - r.rect[0]), viewH * .65 / (r.rect[3] - r.rect[1])), minZoom, 3.4);
+  if (animate) flyTo(x, y, z, 420);
+  else {
+    fly = null;
+    cam.x = x; cam.y = y; cam.zoom = z;
+    clampCam(); dirty = true; ensureFrame();
+  }
+}
+function revealArea(r) {
+  if (!r) return;
+  setPainting(false);
+  document.body.classList.remove('side-open');
+  fog.reveal(r.id);
+  refreshMap();
+  focusArea(r, true);
+}
+function setPainting(value) {
+  if (fog.drawing) finishStroke();
+  painting = !!value && !fog.full;
+  $('brushBar').hidden = !painting;
+  $('brushCursor').hidden = true;
+  $('drawMode').setAttribute('aria-pressed', String(painting));
+  $('blankState').hidden = !fog.empty || painting;
+  stageEl.classList.toggle('painting', painting);
+  if (painting) {
+    document.body.classList.remove('side-open');
+    clearSelection();
+    hideTip();
+    closeResults();
+    fly = null;
+    showSpoilerHint();
+  }
+}
+var spoilerHintTimer = 0;
+function showSpoilerHint() {
+  var el = $('spoilerHint'); if (!el) return;
+  var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  el.textContent = touch
+    ? tr('防剧透已开启：按住拖动涂开黑幕，或点左侧地名逐区揭开。', 'Fog of war is on: drag to paint or pick an area on the left.')
+    : tr('防剧透已开启：左键清除黑幕，中键拖动移动地图。', 'Fog of war is on: left-click to clear the fog, middle-drag to pan.');
+  el.classList.remove('hidden');
+  clearTimeout(spoilerHintTimer);
+  spoilerHintTimer = setTimeout(function () { el.classList.add('hidden'); }, 2000);
+}
+function finishStroke() {
+  if (!fog.drawing) return;
+  penId = null;
+  fog.end();
+  refreshMap();
+}
+function handleBrush(e) {
+  if (!painting) return;
+  if (e.type === 'pointerdown') {
+    if (e.button !== 0 || (e.buttons & 4)) return;
+  } else {
+    if (penId === null || penId !== e.pointerId || (e.buttons & 4)) return;
+  }
+  e.stopImmediatePropagation();
+  if (penId !== null && penId !== e.pointerId) return;
+  var pt = eventPos(e), wp = worldAt(pt.x, pt.y), r = +$('brushSize').value;
+  var cursor = $('brushCursor');
+  cursor.hidden = e.pointerType === 'touch' || e.type === 'pointercancel' || e.type === 'pointerleave';
+  cursor.style.width = cursor.style.height = (2 * r) + 'px';
+  cursor.style.transform = 'translate(' + (pt.x - r) + 'px,' + (pt.y - r) + 'px)';
+  if (e.type === 'pointerdown') {
+    fly = null;
+    penId = e.pointerId;
+    canvas.setPointerCapture(e.pointerId);
+    fog.begin(wp.x, wp.y, r / cam.zoom);
+  } else if (e.type === 'pointermove') {
+    if (!fog.drawing) return;
+    fog.extend(wp.x, wp.y);
+  } else if (e.type === 'pointerup' || e.type === 'pointercancel') {
+    if (e.type === 'pointerup') fog.extend(wp.x, wp.y);
+    finishStroke();
+  }
+  dirty = true;
+  ensureFrame();
+}
+function pickMapFile() {
+  var input = $('importMapFile');
+  if (typeof window.showOpenFilePicker === 'function' && window.isSecureContext !== false) {
+    try {
+      var opened = window.showOpenFilePicker({
+        id: 'redcloud-map-import',
+        multiple: false,
+        startIn: 'documents',
+        types: [{ description: tr('Terraria 地图文件 (.map)', 'Terraria map file (.map)'),
+          accept: { 'application/octet-stream': ['.map'] } }]
+      });
+      opened.then(function (handles) {
+        if (!handles || !handles.length) return null;
+        return handles[0].getFile();
+      }).then(function (file) {
+        if (!file) return;
+        input.value = '';
+        importMapFile(file);
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        input.value = '';
+        input.click();
+      });
+      return;
+    } catch (e) {}
+  }
+  input.value = '';
+  input.click();
+}
+function importMapErrorMessage(err) {
+  var code = err && err.code ? err.code : '';
+  if (code === 'size') {
+    var dims = err.width && err.height ? err.width + '×' + err.height : '?';
+    return tr('世界尺寸不匹配：文件为 ' + dims + '，当前地图为 ' + WIDTH + '×' + HEIGHT + '。请选择同一世界的地图文件。',
+      'World size mismatch: file is ' + dims + ', this map is ' + WIDTH + '×' + HEIGHT + '. Choose a .map from the same world.');
+  }
+  if (code === 'magic' || code === 'kind') return tr('这不是有效的 Terraria .map 文件。','This is not a valid Terraria .map file.');
+  if (code === 'inflate' || code === 'format') return tr('无法解析地图数据（文件可能已损坏或由其他版本生成）。','Could not read the map data (the file may be corrupted or from another version).');
+  if (code === 'empty') return tr('文件里没有已揭示的区域。','The file contains no explored area.');
+  if (code === 'truncated' || code === 'tiles') return tr('地图文件不完整或数据尺寸不符。','The map file is incomplete or its tile data does not match.');
+  if (code === 'too_complex') return tr('探索区域过于零散，无法导入。','The explored area is too fragmented to import.');
+  return tr('导入失败：无法读取这个文件。','Import failed: could not read this file.');
+}
+function importMapFile(file) {
+  if (!file) return Promise.resolve();
+  var btn = $('importMap');
+  var oldLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = tr('正在解析…', 'Reading…');
+  var buffer;
+  return file.arrayBuffer().then(function (buf) {
+    buffer = buf;
+    // Let the button repaint before the synchronous decoding work.
+    return new Promise(function (done) { setTimeout(done, 30); });
+  }).then(function () {
+    return RedCloudAtlas.parseTerrariaMap(buffer, WIDTH, HEIGHT);
+  }).then(function (mask) {
+    mask.fileName = file.name;
+    var world = mask.worldName || tr('未知世界', 'Unknown world');
+    var pct = (Math.round(mask.percent * 10) / 10) + '%';
+    var revNo = Number(mask.revealedTiles || 0).toLocaleString('en-US');
+    var totNo = Number(mask.totalTiles || 0).toLocaleString('en-US');
+    var revLine = tr('已揭示：' + pct + '（' + revNo + ' / ' + totNo + ' 可达格，不含四周 40 格世界边界）',
+      'Revealed: ' + pct + ' (' + revNo + ' / ' + totNo + ' accessible tiles; the 40-tile outer border is excluded)');
+    var ok = window.confirm(tr(
+      '导入 .map 会覆盖浏览器里当前保存的探索进度：已揭开的分区、手绘笔迹和撤销记录都会被替换。\n\n' +
+      '文件：' + file.name + '\n世界：' + world + '（' + mask.width + '×' + mask.height + '）\n' +
+      revLine + '\n\n确定导入吗？',
+      'Importing a .map file overwrites the exploration saved in this browser: revealed areas, painted strokes and undo history will be replaced.\n\n' +
+      'File: ' + file.name + '\nWorld: ' + world + ' (' + mask.width + '×' + mask.height + ')\n' +
+      revLine + '\n\nImport this file?'));
+    if (!ok) { toast(tr('已取消导入。', 'Import cancelled.')); return; }
+    var result = fog.importMask(mask);
+    setPainting(false);
+    refreshMap();
+    fitAll();
+    document.body.classList.remove('side-open');
+    var msg = tr('已导入「' + world + '」的地图进度：揭示 ' + pct + '（按可达区域统计，不含四周 40 格边界），覆盖了浏览器此前保存的揭示区域。',
+      'Imported map progress from "' + world + '": ' + pct + ' revealed (accessible area; outer 40-tile border excluded); previous browser progress was overwritten.');
+    if (!result.saved) msg += tr('（浏览器无法保存，刷新后需要重新导入）', ' (browser storage unavailable; re-import after reload)');
+    toast(msg, 5200);
+  }).catch(function (err) {
+    toast(importMapErrorMessage(err), 5200);
+  }).then(function () {
+    btn.disabled = false;
+    btn.textContent = oldLabel;
+  });
+}
+function bindExploration() {
+  if ($('importMap')) $('importMap').title = tr(
+    '从 Terraria / tModLoader 的 .map 文件导入已探索区域；会覆盖浏览器里当前的揭示进度。文件通常在 文档\\My Games\\Terraria\\Players\\<角色名>\\ 或 tModLoader\\Players\\<角色名>\\ 下。',
+    'Import explored areas from a Terraria / tModLoader .map file; overwrites the exploration stored in this browser. Usually under Documents\\My Games\\Terraria\\Players\\<character>\\ or tModLoader\\Players\\<character>\\.');
+  var areaList = $('areaList');
+  areaList.innerHTML = phaseList.map(function (era, i) {
+    var list = atlas.ordered.filter(r => r.era === era);
+    return '<details class="' + ['pre','hm','shm'][i] + '"' + (i === 0 ? ' open' : '') + '>' +
+      '<summary><i></i>' + phaseTitle(era) + '<small data-era="' + era + '"></small></summary>' +
+      '<div class="area-scroll">' + list.map(function (r) {
+        var num = String(atlas.ordered.indexOf(r) + 1).padStart(2, '0');
+        return '<button type="button" data-z="' + r.id + '"><small>' + num + '</small><span>' +
+          esc(annotated(r,r.name)) + '</span></button>';
+      }).join('') + '</div></details>';
+  }).join('');
+  areaList.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-z]');
+    if (btn) revealArea(regions[+btn.dataset.z]);
+  });
+  areaList.querySelectorAll('details').forEach(function (el) {
+    el.addEventListener('toggle', function () {
+      if (el.open) areaList.querySelectorAll('details').forEach(other => { if (other !== el) other.open = false; });
+    });
+  });
+  $('exploreToggle').onclick = function () {
+    var hide = $('exploreBody').hidden = !$('exploreBody').hidden;
+    this.textContent = hide ? '▸' : '▾';
+    this.setAttribute('aria-expanded', String(!hide));
+  };
+  $('sideRail').onclick = function () {
+    var closed = document.body.classList.toggle('side-collapsed');
+    this.setAttribute('aria-expanded', String(!closed));
+    this.textContent = closed ? '›' : '‹';
+    resize();
+  };
+  $('importMap').onclick = function () { pickMapFile(); };
+  $('importMapFile').onchange = function () {
+    var input = this, file = input.files && input.files[0];
+    if (!file) return;
+    importMapFile(file).then(function () { input.value = ''; });
+  };
+  $('drawMode').onclick = $('mobileBrush').onclick = function () { setPainting(!painting); };
+  $('brushDone').onclick = function () { setPainting(false); };
+  $('mobileList').onclick = $('blankDirectory').onclick = function () { $('zoneDirectory').showModal(); };
+  $('undoReveal').onclick = $('brushUndo').onclick = function () {
+    if (fog.drawing) return;
+    fog.undo();
+    if (fog.full) setPainting(false);
+    refreshMap();
+  };
+  $('showAll').onclick = function () {
+    setPainting(false);
+    fog.toggleFull();
+    refreshMap();
+    if (fog.full) fitAll();
+    else if (fog.count) focusArea(fog.last, true);
+    document.body.classList.remove('side-open');
+  };
+  $('hideAll').onclick = function () {
+    setPainting(false);
+    fog.reset(false);
+    refreshMap();
+    document.body.classList.remove('side-open');
+  };
+  $('goSpawn').onclick = $('blankSpawn').onclick = function () { revealArea(regions[0]); };
+  ['pointerdown','pointermove','pointerup','pointercancel','pointerleave'].forEach(function (type) {
+    canvas.addEventListener(type, handleBrush, true);
+  });
+  canvas.addEventListener('lostpointercapture', finishStroke);
+  window.addEventListener('blur', finishStroke);
+  document.addEventListener('keydown', function (e) {
+    if (!painting || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') { setPainting(false); e.stopImmediatePropagation(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      $('brushUndo').click();
+    }
+  }, true);
+  updateExploreUI();
+}
+
+var filterPhase = 'all';
+try {var fp=localStorage.getItem('redcloud-zone-filter');if(phaseList.indexOf(fp)>=0)filterPhase=fp;}catch(e){}
+function phaseName(era){return (eras[era]||{}).zh||era;}
+function roleName(b){return roleNames[b.role]||'遭遇';}
+function isBossEntry(b){return b.role==='boss'||b.role==='field';}
+function pinVisible(b){return layers.bosses&&(eraEnabled(b.era)||(b.tiers&&layers.eraHm))&&(!layers.onlyBoss||isBossEntry(b));}
+function zoneVisible(r){return fog.has(r.id)&&layers.regions&&(filterPhase==='all'||r.era===filterPhase);}
+function zonePath(r,z,ox,oy){
+  ctx.beginPath();
+  for(var i=0;i<r.poly.length;i++){var p=r.poly[i],x=p[0]*z+ox,y=p[1]*z+oy;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
+  ctx.closePath();
+}
+function zoneContains(r,x,y){
+  if(x<r.rect[0]||x>r.rect[2]||y<r.rect[1]||y>r.rect[3])return false;
+  var on=false;
+  for(var i=0,j=r.poly.length-1;i<r.poly.length;j=i++){
+    var p=r.poly[i],q=r.poly[j];
+    if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1])+p[0])on=!on;
+  }
+  return on;
+}
+function regionAt(x,y,visibleOnly){
+  for(var i=0;i<regions.length;i++){
+    var r=regions[i];
+    if(fog.has(r.id)&&(!visibleOnly||zoneVisible(r))&&zoneContains(r,x,y))return r;
+  }
+  return null;
+}
+function drawZones(z,ox,oy,cw,ch){
+  ctx.save();ctx.lineJoin='round';
+  var solo=filterPhase!=='all', sel=state.selected;
+  if(solo){ctx.fillStyle='rgba(3,8,17,.33)';ctx.fillRect(ox,oy,WIDTH*z,HEIGHT*z);}
+  for(var i=0;i<regions.length;i++){
+    var r=regions[i],a=r.rect;
+    if(!zoneVisible(r)||a[0]*z+ox>cw||a[1]*z+oy>ch||a[2]*z+ox<0||a[3]*z+oy<0)continue;
+    var focus=sel&&sel.kind==='region'&&sel.ref===r;
+    zonePath(r,z,ox,oy);
+    if(layers.zoneFill){
+      var density=solo?.37:z<.28?.235:z<.7?.155:.107;
+      if(EXPORT_ACTIVE&&!solo)density=.10;
+      if(r.estimate)density*=.67;
+      ctx.fillStyle=rgba(r.color,focus?.32:density);
+      ctx.fill();
+    }
+    ctx.setLineDash(r.estimate?[5,4]:[]);
+    var size=(focus?2.9:solo?2:1.18)+.26*Math.min(2,z);
+    ctx.lineWidth=size+1.55;ctx.strokeStyle='rgba(5,11,22,.54)';ctx.stroke();
+    ctx.lineWidth=size;ctx.strokeStyle=rgba(r.color,focus?1:solo?.99:.88);ctx.stroke();
+  }
+  ctx.restore();
+}
+function ensurePhase(era){
+  var k={PreHardmode:'eraPre',Hardmode:'eraHm',SuperHardmode:'eraShm'}[era];if(k)layers[k]=true;
+}
+function syncZones(){
+  var flow=isFlowView(),all=filterPhase==='all',dock=$('areaDock');
+  dock.classList.remove('hidden');
+  dock.querySelectorAll('[data-phase]').forEach(function(btn){btn.setAttribute('aria-pressed',String(layers.regions&&btn.dataset.phase===filterPhase));});
+  var foot=$('zoneFoot'),show=flow&&layers.regions;
+  foot.classList.toggle('hidden',!show);
+  var count=regions.filter(zoneVisible).length;
+  if (IS_EN) foot.innerHTML = all ? '<b>Areas</b> First access (border colour)　·　<b>Shapes</b> Encounter phase　·　Select an area for tips' : phaseTitle(filterPhase) + ' · ' + count + ' areas · ' + T(phaseDetails[phaseList.indexOf(filterPhase)]);
+  else foot.innerHTML=all?'<b>分区</b> 首次探索阶段（边框颜色）　<span>·</span>　<b>外框</b> 遭遇阶段　<span>·</span>　点分区查看通路':'<b>'+phaseName(filterPhase)+' · '+count+' 处</b>　'+phaseDetails[phaseList.indexOf(filterPhase)]+'可新探索的区域　<span>·</span>　首领标记独立显示';
+  var areaGroup=$('regionControls');if(areaGroup)areaGroup.hidden=!layers.regions;
+  ['eraPre','eraHm','eraShm'].forEach(function(key,i){var num=document.querySelector('label[data-key="'+key+'"] .ly-count');if(num)num.textContent=BOSS.bosses.filter(function(b){return b.era===phaseList[i]&&(!layers.onlyBoss||isBossEntry(b));}).length;});
+  var countNode=$('zoneVisibleCount');if(countNode)countNode.textContent=count+' / '+regions.length;
+  var note=$('regionRule');if(note)note.hidden=!layers.regions;
+  var n=$('markerCount');if(n)n.textContent=BOSS.bosses.filter(pinVisible).length;
+  var only=$('bossOnly');if(only){only.setAttribute('aria-pressed',String(!!layers.onlyBoss));only.disabled=!layers.bosses;}
+  syncStageToolsBottom();
+}
+function setZones(value){
+  if(VIEW_MODE!=='flow'){VIEW_MODE='flow';saveViewMode();clearSelection();renderLayerPanel();}
+  layers.regions=value!=='off';
+  if(layers.regions)filterPhase=value;
+  try{localStorage.setItem('redcloud-zone-filter',filterPhase);}catch(e){}
+  if(state.selected&&state.selected.kind==='region'&&!zoneVisible(state.selected.ref))clearSelection();
+  saveLayers();syncLayerUI();hideTip();dirty=true;ensureFrame();
+}
+function zoneZoom(r){
+  var width=r.rect[2]-r.rect[0],height=r.rect[3]-r.rect[1];
+  return clamp(Math.min(viewW*.78/width,viewH*.7/height),minZoom,1.25);
+}
+function openZone(r){
+  if(!r||!fog.has(r.id))return;
+  if(VIEW_MODE!=='flow'){VIEW_MODE='flow';saveViewMode();renderLayerPanel();}
+  if(filterPhase!=='all'&&filterPhase!==r.era)filterPhase=r.era;
+  setZones(filterPhase);
+  selectObj('region',r);
+  flyTo((r.rect[0]+r.rect[2])/2,(r.rect[1]+r.rect[3])/2,zoneZoom(r),550);
+}
+function bindAtlas(){
+  $('areaDock').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.phase)setZones(b.dataset.phase);
+    if(b.id==='zoneListBtn'){$('zoneDirectory').showModal();hideTip();}
+  });
+  $('smPlus').onclick=function(){zoomCenter(1.45);};
+  $('smMinus').onclick=function(){zoomCenter(1/1.45);};
+  $('smFit').onclick=function(){clearSelection();fitAll();};
+  var dlg=$('zoneDirectory');
+  $('zoneCount').textContent=IS_EN?regions.length+' areas':'共 '+regions.length+' 处';
+  $('zoneGrid').innerHTML=phaseList.map(function(era,i){
+    var list=atlas.ordered.filter(function(z){return z.era===era;});
+    return '<section class="'+['pre','hm','shm'][i]+'"><h3><i></i>'+phaseName(era)+' <small>'+list.length+'</small></h3><p>'+phaseDetails[i]+'</p>'+
+      list.map(function(z){return '<button type="button" data-z="'+z.id+'">'+(z.estimate?'<b>≈</b> ':'')+esc(annotated(z,z.name))+'</button>';}).join('')+'</section>';
+  }).join('');
+  $('zoneClose').onclick=function(){dlg.close();};
+  dlg.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-z]');if(b){dlg.close();revealArea(regions[+b.dataset.z]);}
+    if(e.target===dlg){var box=dlg.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dlg.close();}
+  });
+}
+
+function lookupKey(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[\s,.，。·*—_’'“”"「」【】（）()&\-:：]/g,'');}
+function nameRank(b,text){
+  var query=lookupKey(text);if(!query)return 50;
+  if(lookupKey(b.n)===query)return 0;
+  if([b.en,b.k,b.old,b.legacy].concat(b.aliases||[]).some(function(a){return lookupKey(a)===query;}))return 1;
+  if(lookupKey(b.n).indexOf(query)>=0)return 2;
+  if((b.aliases||[]).some(function(a){return lookupKey(a).indexOf(query)>=0;}))return 3;
+  return 50;
+}
+function pinSearchRow(b){
+  var sub=(b.route?currentRoute(b)+' · ':'')+roleName(b)+' · '+stageText(b);
+  if(b.epithet)sub+=' · '+b.epithet;
+  if(!IS_EN&&b.en)sub+=' · '+b.en;
+  if(b.special)sub+=' · '+b.special;
+  else if(b.k==='Gigas'||b.k==='RedKnight'||b.k==='IceGigas'||b.k==='BlackKnight'||b.k==='Deerclops'||b.k==='AncientDemon'){
+    var r=regionAt(b.x,b.y,false);if(r)sub+=' · '+annotated(r,r.name);
+  }
+  sub+=' · ('+b.x+', '+b.y+')';
+  return {group:isBossEntry(b)?'首领定位':(b.role==='summon'?'召唤物位置':'其他标记'),ico:b.sh==='square'?'□':b.sh==='triangle'?'△':'○',title:displayPin(b),sub:sub,kind:'boss',ref:b,pinMatch:true};
+}
+function areaRow(r){
+  return {group:'可探索区域 · '+phaseName(r.era),ico:r.estimate?'≈':'▧',title:annotated(r,r.name),sub:(r.estimate?'推测 · ':'')+r.desc.slice(0,48),kind:'region',ref:r};
+}
+function specialSearch(ql){
+  var key=ql.replace('pre-hardmode','肉前').replace('super hardmode','卓后').replace('hardmode','肉后').replace('regions','区域').replace('areas','区域').replace('bosses','boss').replace('main','主线').replace('side','支线').replace(/[\s·]/g,'');
+  if (key === 'dawnborn' || key === '黎明之子') {
+    return BOSS.bosses.filter(b => b.epithetEn === 'Dawnborn').map(pinSearchRow);
+  }
+  if(/^(主线|支线)(?:boss|首领)?$/i.test(key)){
+    return BOSS.bosses.filter(b=>b.route===(key.startsWith('主线')?'main':'side')).map(pinSearchRow);
+  }
+  if(/^(boss|bosses|首领|所有首领|全部首领|boss列表|首领列表)$/i.test(key)){
+    return BOSS.bosses.filter(isBossEntry).sort(function(a,b){return phaseList.indexOf(a.era)-phaseList.indexOf(b.era);}).map(pinSearchRow);
+  }
+  if(/^(肉前|肉后|卓后)?(区域|分区|可探索区域|探索分区|可探索|地图区域)?$/.test(key)&&key){
+    var stage=key.match(/^(肉前|肉后|卓后)/);
+    return REG.regions.filter(function(r){return !stage||phaseName(r.era)===stage[1];}).sort(function(a,b){return phaseList.indexOf(a.era)-phaseList.indexOf(b.era);}).map(areaRow);
+  }
+  var query=key.match(/^(肉前|肉后|卓后)(?:boss|首领)$/i);
+  if(query)return BOSS.bosses.filter(function(b){return isBossEntry(b)&&phaseName(b.era)===query[1];}).map(pinSearchRow);
+  return null;
+}
+
+function markerPath(b,x,y,r){
+  ctx.beginPath();
+  if(b.sh==='square')ctx.rect(x-r,y-r,r*2,r*2);
+  else if(b.sh==='triangle'){
+    ctx.moveTo(x,y-r);ctx.lineTo(x-r*.87,y+r*.5);ctx.lineTo(x+r*.87,y+r*.5);ctx.closePath();
+  }else ctx.arc(x,y,r,0,Math.PI*2);
+}
+function drawEncounterPins(z,ox,oy,cw,ch,pct){
+  var labels=[];
+  if(!layers.bosses)return labels;
+  var seq=BOSS.bosses.filter(pinVisible).slice().sort(function(a,b){return Number(isBossEntry(a))-Number(isBossEntry(b))||b.r-a.r;});
+  ctx.save();ctx.lineJoin='round';
+  for(var i=0;i<seq.length;i++){
+    var b=seq[i], x=b.x*z+ox,y=b.y*z+oy,main=isBossEntry(b);
+    var sr=Math.max(b.r*z,main?Math.min(6.5,3.5+z*14):Math.min(4.35,2.35+z*11));
+    if(b.sh==='triangle')sr=Math.max(sr,main?Math.min(8.4,4.1+z*19):4.8);
+    var pad=sr+85;
+    if(x<-pad||y<-pad||x>cw+pad||y>ch+pad)continue;
+    var strong=main?'#ffe4ad':b.role==='summon'?'#88e3ff':b.role==='event'?'#b7d2ff':'#d3dcea';
+    var lw=clamp((main?1.58:1.16)+z*1.8,1,4.8);
+    ctx.save();
+    if(!main&&sr>5.7)ctx.setLineDash([4,3]);
+    markerPath(b,x,y,sr);
+    ctx.lineWidth=lw+(main?2.75:2.15);ctx.strokeStyle='rgba(8,11,18,.94)';ctx.stroke();
+    ctx.lineWidth=lw;ctx.strokeStyle=strong;ctx.stroke();
+    if(sr<13){ctx.fillStyle=main?'rgba(95,21,30,.85)':'rgba(15,29,51,.83)';ctx.fill();}
+    ctx.setLineDash([]);
+    var dot=main?clamp(1.8+z*3,2,5.3):clamp(1.6+z*2.2,1.8,4);
+    if(main){
+      ctx.beginPath();ctx.arc(x,y,dot,0,Math.PI*2);ctx.fillStyle=b.route==='main'?'#ffbb50':'#73caff';ctx.fill();
+      ctx.strokeStyle=sr<13?'#fff2d8':'#1b0e12';ctx.lineWidth=sr<13?.68:1.4;ctx.stroke();
+    }else if(b.role==='summon'){
+      drawDiamond(x,y,dot+1,'#8ae7ff','#122038',1.2);
+    }else{
+      ctx.beginPath();ctx.moveTo(x-dot,y-dot);ctx.lineTo(x+dot,y+dot);ctx.moveTo(x-dot,y+dot);ctx.lineTo(x+dot,y-dot);
+      ctx.lineWidth=3.1;ctx.strokeStyle='#091321';ctx.stroke();ctx.lineWidth=1.3;ctx.strokeStyle=strong;ctx.stroke();
+    }
+    ctx.restore();
+    hits.push({kind:'boss',ref:b,type:'circle',cx:x,cy:y,r:Math.max(7,sr+lw/2),visualRadius:sr});
+    var d=Math.min(15,sr+2);
+    placed.push({x0:x-d,y0:y-d,x1:x+d,y1:y+d});
+    if(pct>=34||(state.selected&&state.selected.ref===b))labels.push({b:b,sx:x,sy:y,sr:sr,main:main});
+  }
+  ctx.restore();return labels;
+}
+function drawEncounterLabels(labels,z,pct){
+  if(!labels.length)return;
+  ctx.save();ctx.lineJoin='round';ctx.textAlign='center';ctx.textBaseline='middle';
+  labels.sort(function(a,b){
+    var sel=state.selected&&state.selected.ref;
+    return Number(sel===b.b)-Number(sel===a.b)||Number(b.main)-Number(a.main)||Number(!!b.b.epithet)-Number(!!a.b.epithet)||a.b.y-b.b.y;
+  });
+  for(var i=0;i<labels.length;i++){
+    var L=labels[i],b=L.b,strong=L.main,selected=state.selected&&state.selected.ref===b;
+    var fs=clamp(10+z*(strong?10:6.5),12,strong?24:18);
+    if (IS_EN && b.n && b.n.length > 22) fs=Math.min(fs,Math.max(12,viewW*1.35/b.n.length));
+    var lines=[],extra=pct>=55?bossFullDropExtra(b):null,summary=bossDropSummary(b);
+    function line(text,size,color,weight){
+      ctx.font=weight+' '+size+'px '+FONT;
+      lines.push({text:text,font:ctx.font,sz:size,w:ctx.measureText(text).width,fill:color,h:size+3});
+    }
+    if (b.route) line((b.epithet ? b.epithet + '  ·  ' : '') + currentRoute(b),
+      Math.max(10, fs * .64), b.route === 'main' ? '#ffcd71' : '#93d3ff', '800');
+    if (b.tiers) line(stageText(b), Math.max(10, fs * .74), '#e2cbff', '800');
+    line(displayPin(b),fs,strong?'#ff625b':b.role==='summon'?'#98e7ff':'#e5ecfa',strong?'900':'700');
+    if(summary)line('掉落  '+summary,clamp(fs*.72,10,14.5),'#ffdc80','700');
+    if(extra&&extra.text)line(summary?extra.text:extra.text.replace(/^另有：/,'掉落  '),clamp(fs*.61,10,12.8),'#e4ebfc','600');
+    var chosen=null,bw=0,bh=0;
+    var gap=L.sr+8,cx=L.sx,cy=L.sy;
+    var topFirst=b.k!=='Plantera'&&b.k!=='CursedDragon'&&b.k!=='TrueDeath';
+    for(var pass=0;pass<3&&!chosen;pass++){
+      bw=Math.max.apply(null,lines.map(function(l){return l.w;}))+9;
+      bh=lines.reduce(function(n,l){return n+l.h;},0)+4;
+      var yd=gap+bh/2,xd=gap+bw/2,sg=topFirst?-1:1;
+      var slots=[[0,sg*yd],[0,-sg*yd],[xd,0],[-xd,0],[0,sg*(yd+bh+5)],[0,-sg*(yd+bh+5)],[xd,sg*yd],[-xd,sg*yd],[xd,-sg*yd],[-xd,-sg*yd],[0,sg*(yd+bh*2+9)],[0,-sg*(yd+bh*2+9)]];
+      if (!fog.full) slots.splice(2, 0, [bw*.23,sg*yd],[-bw*.23,sg*yd],[bw*.23,-sg*yd],[-bw*.23,-sg*yd]);
+      var candidates=slots.map(function(s){
+        var xx=clamp(cx+s[0],bw/2+3,viewW-bw/2-3),yy=clamp(cy+s[1],bh/2+2,viewH-bh/2-2);
+        return {x:xx,y:yy,x0:xx-bw/2,x1:xx+bw/2,y0:yy-bh/2,y1:yy+bh/2};
+      });
+      for(var j=0;j<candidates.length;j++){
+        var a=candidates[j];
+        var wp = worldAt(a.x, a.y);
+        if (inView(a) && !collides(a,1.5) && insideFogWindow(wp.x, wp.y, bw/z, bh/z)) { chosen=a; break; }
+      }
+      if(chosen||lines.length<=((b.route||b.tiers)?2:1))break;
+      lines.pop();
+    }
+    if(!chosen)continue;
+    placed.push(chosen);
+    if(Math.abs(chosen.x-cx)>16||Math.abs(chosen.y-cy)>gap+bh/2+10){
+      var endX=clamp(cx,chosen.x0,chosen.x1),endY=clamp(cy,chosen.y0,chosen.y1);
+      var len=Math.hypot(endX-cx,endY-cy);
+      if(len>L.sr+1){
+        ctx.beginPath();ctx.moveTo(cx+(endX-cx)*L.sr/len,cy+(endY-cy)*L.sr/len);ctx.lineTo(endX,endY);
+        ctx.lineWidth=2.5;ctx.strokeStyle='#10151cbb';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='#ffeac3cf';ctx.stroke();
+      }
+    }
+    var yy=chosen.y0+2;
+    for(var k=0;k<lines.length;k++){
+      var l=lines[k];ctx.font=l.font;
+      var base=yy+l.h/2;
+      ctx.lineWidth=clamp(l.sz*.28,3.1,6.8);ctx.strokeStyle='#080912';ctx.strokeText(l.text,chosen.x,base);
+      ctx.fillStyle=l.fill;ctx.fillText(l.text,chosen.x,base);yy+=l.h;
+    }
+    hits.push({kind:'boss',ref:b,type:'rect',x0:chosen.x0,y0:chosen.y0,x1:chosen.x1,y1:chosen.y1});
+  }
+  ctx.restore();
+}
+function hitAt(mx,my){
+  var pos = worldAt(mx, my);
+  if (!fog.visible(pos.x, pos.y)) return null;
+  var pick=null,score=Infinity;
+  for(var i=hits.length-1;i>=0;i--){
+    var h=hits[i];
+    if(h.type==='circle'){
+      var dx=mx-h.cx,dy=my-h.cy,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist>h.r)continue;
+      if(h.kind!=='boss')return h;
+      // The closest centre wins, even when two encounters share a large ring.
+      var v=dist<7?dist:Math.min(12+dist,10+Math.abs(dist-h.visualRadius));
+      if(v<score){pick=h;score=v;}
+    }else if(mx>=h.x0&&mx<=h.x1&&my>=h.y0&&my<=h.y1){
+      if(h.kind!=='region')return h;
+      if(!pick){pick=h;score=8;}
+    }
+  }
+  if(pick)return pick;
+  if(isFlowView()&&layers.regions){
+    var wp=worldAt(mx,my),zone=regionAt(wp.x,wp.y,true);
+    if(zone)return {kind:'region',ref:zone};
+  }
+  return null;
+}
+
 var layerDefs = [
   { title: '宝藏（宝箱）', rows: [
-    { key: 'stars', label: '★ 重要宝藏标签', sw: '<span style="color:#ffd166">★</span>', count: (stats.chestsStarred || 0) + (stats.specialTreasures || 0), tip: '去重后：稀有度≥4 的装备全部列出 + 评分≥' + (CH.threshold || 64) + ' 的物品；缩放 ≥ 42% 显示（含书架水矢标签）' },
-    { key: 'chests', label: '全部宝箱（含矿锭）', sw: '<span style="color:#e0b05a">▣</span>', count: (stats.chestsNonEmpty || 0) + (stats.specialTreasures || 0), tip: '非空宝箱（不再单独区分矿锭箱；未上锁的暗影宝箱也按普通宝箱显示）；缩放 ≥ 28% 显示，矿锭名称在 ≥ 55% 显示；另有 ' + (stats.specialTreasures || 0) + ' 处地图直接放置的书架水矢（蓝色书本图标，等同于宝藏）' },
+    { key: 'stars', label: '★ 重要宝藏标签', sw: '<span style="color:#ffd166">★</span>', count: (stats.chestsStarred || 0) + (stats.specialTreasures || 0), tip: '去重后：稀有度≥4 的装备全部列出 + 评分≥' + (CH.threshold || 64) + ' 的物品；缩放 ≥ 42% 显示' },
+    { key: 'chests', label: '全部宝箱（含矿锭）', sw: '<span style="color:#e0b05a">▣</span>', count: (stats.chestsNonEmpty || 0) + (stats.specialTreasures || 0), tip: '非空宝箱（不再单独区分矿锭箱；未上锁的暗影宝箱也按普通宝箱显示）；缩放 ≥ 28% 显示，矿锭名称在 ≥ 55% 显示' },
     { key: 'chestHi', label: '高亮全部宝箱', sw: '<span style="color:#fff3b0">◎</span>', count: (stats.chestsNonEmpty || 0) + (stats.specialTreasures || 0), tip: '给所有宝箱加亮色光环与描边，普通/无★宝箱也一眼可见；仅影响外观，缩放 ≥ 28% 生效' }
   ] },
   { title: '盔甲架 / 套装', rows: [
     { key: 'stands', label: '盔甲架（DisplayDoll）', sw: '<span style="color:#8fe8ff">⛨</span>', count: stats.stands, tip: '共 ' + (stats.stands || 0) + ' 个有装备的盔甲架；缩放 ≥ 26% 显示图标，≥ 36% 显示套装名' }
   ] },
-  { title: 'Boss / 精英事件圈', rows: [
-    { key: 'bosses', label: '事件圈 + 掉落物', sw: '<span style="color:#ffcf66">◯</span>', count: stats.bosses },
-    { key: 'eraPre', label: '肉前（圆形）', sw: '○', sub: true, tip: 'PreHardmode' },
-    { key: 'eraHm', label: '肉后（方形）', sw: '□', sub: true, tip: 'Hardmode' },
-    { key: 'eraShm', label: '卓后（三角）', sw: '△', sub: true, tip: 'SuperHardmode' }
+  { title: '遭遇标记', rows: [
+    { key: 'bosses', label: '标记与掉落', sw: '<span style="color:#ffcf66">◯</span>', count: stats.bosses },
+    { key: 'eraPre', label: '肉前', sw: '○', sub: true, tip: '肉前首领与遭遇点 · 圆形', count: 32 },
+    { key: 'eraHm', label: '肉后', sw: '□', sub: true, tip: '肉后首领与遭遇点 · 方形', count: 21 },
+    { key: 'eraShm', label: '卓后', sw: '△', sub: true, tip: '卓后首领与遭遇点 · 三角形', count: 35 }
   ] },
   { title: '隐藏要素', rows: [
     { key: 'soul', label: '绿色骷髅头（含战利品）', sw: '<span style="color:#6ff07a">☠</span>', count: stats.soulSkulls, tip: '共 ' + (stats.soulSkulls || 0) + ' 处（含原灵魂奖励骷髅 1 处，已合并；不再区分左右方向）；缩放 ≥ 36% 显示战利品文字，其中武器/饰品奖励自动标注（不会被其他标签挤掉）' },
@@ -442,49 +1089,72 @@ var layerDefs = [
     { key: 'emberPale', label: '苍白余烬（Pale Ember）', sw: '<span style="color:#ffe1a0">✦</span>', count: stats.emberPale, tip: '武器强化 +1～+5 段材料；世界存档里是 2×2 黄队块，开档时由模组转成浮动余烬' },
     { key: 'emberRadiant', label: '辉光余烬（Radiant Ember）', sw: '<span style="color:#ff8fd4">✦</span>', count: stats.emberRadiant, tip: '武器强化 +6～+8 段材料；世界存档里是 2×2 粉队块' },
     { key: 'emberAstral', label: '星界余烬（Astral Ember）', sw: '<span style="color:#8fe9ff">✦</span>', count: stats.emberAstral, tip: '武器强化 +9/+10 段材料，世界拾取极少；世界存档里是 2×2 蓝队块' }
-  ] },
-  { title: '标注', rows: [
-    { key: 'places', label: '地名（半透明水印，自动避让）', sw: IS_EN ? '<span style="color:#ffe3b0">T</span>' : '<span style="color:#ffe3b0">文</span>', count: (PL && PL.places ? PL.places.length : 0) },
-    { key: 'hints', label: '额外提示', sw: '<span style="color:#ffbe50">!</span>', count: (HINTS && HINTS.hints ? HINTS.hints.length : 0) }
   ] }
 ];
+var geoLayerDefs = [
+  { key: 'regions', label: '探索分区', sw: '<span class="miniSw"></span>', count: regions.length, tip: '切换地图的分区边框与阶段底色，不改变首领标记' },
+  { key: 'places', label: '地名水印', sw: '<span style="color:#ffe3b0">文</span>', count: (PL && PL.places ? PL.places.length : 0) }
+];
 
+function layerRowHtml(r) {
+  var label = rowLabelFor(r.key, VIEW_MODE) || r.label;
+  var html = '<label class="ly-row' + (r.sub ? ' ly-sub' : '') + '" data-key="' + r.key + '"' + (r.tip ? ' title="' + esc(r.tip) + '"' : '') + '>' +
+    '<input type="checkbox" data-key="' + r.key + '">' +
+    '<span class="ly-swatch">' + (r.sw || '') + '</span>' +
+    '<span class="ly-label">' + esc(label) + '</span>' +
+    '<span class="ly-count"' + (r.key==='regions'?' id="zoneVisibleCount"':r.key==='bosses'?' id="markerCount"':'') + '>' + (r.count != null ? esc(String(r.count)) : '') + '</span></label>';
+  if(r.key==='eraShm')html+='<div class="markerKey"><span><b style="color:#ffbb50">●</b> 主线　<b style="color:#73caff">●</b> 支线</span><button id="bossOnly" type="button" title="隐藏入侵、精英、事件及召唤物标记">只看首领</button></div>';
+  if(r.key==='regions')html+='<div id="regionControls"><div class="areaParts"><label><input type="checkbox" data-key="zoneFill">分区底色</label></div></div><div id="regionRule">虚线或 ≈ 表示推测，点分区查看通路。</div>';
+  if (r.key === 'places' && VIEW_MODE === 'flow') {
+    html += '<div class="ly-slider" id="placeAlphaWrap" title="拖动滑块调节地名水印的不透明度">' +
+      '<div class="ly-slider-head"><span>地名不透明度</span><span id="placeAlphaVal">' + Math.round(placeAlpha * 100) + '%</span></div>' +
+      '<input id="placeAlpha" type="range" min="' + Math.round(PLACE_ALPHA_MIN * 100) + '" max="' + Math.round(PLACE_ALPHA_MAX * 100) +
+      '" step="1" value="' + Math.round(placeAlpha * 100) + '" aria-label="地名不透明度"></div>';
+  }
+  return html;
+}
+function renderZoneOptions() {
+  var host = $('zoneOptions');
+  if (!host) return;
+  var rows = geoLayerDefs.filter(function (r) { return layerRowVisible(r.key, VIEW_MODE); });
+  var html = '<div class="zo-col zo-geo"><div class="ly-group">' + tr('地理标注', 'Geography') + '</div>';
+  if (!rows.length) html += '<p class="zo-note">' + tr('探索分区和地名水印仅在流程视图生效。', 'Areas and place names are available in Combat view.') + '</p>';
+  rows.forEach(function (r) { html += layerRowHtml(r); });
+  html += '</div><div class="zo-col zo-notes"><div class="ly-group">' + tr('标记与资料说明', 'Map key &amp; notes') + '</div>' +
+    tr('<p>区域边框颜色表示首次探索阶段（绿肉前、橙肉后、紫卓后）；首领标记外框表示遭遇阶段：○ 肉前　□ 肉后　△ 卓后。金点主线，蓝点支线，× 为其他遭遇。主支线综合首领登记与深渊印记的要求整理。地名旁的时期只表示通常能抵达的阶段。</p><p>地区边界为示意，≈ 代表推测。计数和搜索按已揭开的范围更新。传送机两端都揭开后才连线，导出 PNG 也保留黑幕。</p>',
+      '<p>Region border colours show first access (green Pre-Hardmode, orange Hardmode, purple Super Hardmode); encounter marker shapes show encounter phase: ○ Pre-Hardmode　□ Hardmode　△ Super Hardmode. Gold dots mark main bosses, blue dots mark side bosses, and × marks other encounters. Routes follow the encounter registry and the Abyss seal requirements.</p><p>Area phases show first access. Boundaries are approximate. ≈ marks a suggested route. Counts and search follow exploration. Connections require both ends. PNGs preserve the fog.</p>') +
+    '</div>';
+  host.innerHTML = html;
+}
 function renderLayerPanel() {
   var body = $('layersBody');
-  var html = '<div class="ly-group">显示模式</div>' +
+  var html = '' +
     '<div id="viewMode" class="view-mode">' +
       '<button type="button" data-mode="treasure" class="vm-btn' + (VIEW_MODE === 'treasure' ? ' active' : '') + '" title="宝藏视图：只显示 ★ 标签、宝箱、盔甲架、隐藏要素与余烬">宝藏视图</button>' +
       '<button type="button" data-mode="mats" class="vm-btn' + (VIEW_MODE === 'mats' ? ' active' : '') + '" title="仅材料视图：只显示矿锭、普通宝石（不含大宝石）与 XX之魂">仅材料视图</button>' +
       '<button type="button" data-mode="tele" class="vm-btn' + (VIEW_MODE === 'tele' ? ' active' : '') + '" title="传送机视图：只显示底图与由电线连接的传送机对">传送机视图</button>' +
-      '<button type="button" data-mode="flow" class="vm-btn' + (VIEW_MODE === 'flow' ? ' active' : '') + '" title="流程视图：Boss / 精英事件圈（含 Boss 掉落物）、地名与额外提示的总览">流程视图</button>' +
+      '<button type="button" data-mode="flow" class="vm-btn' + (VIEW_MODE === 'flow' ? ' active' : '') + '" title="探索分区、首领与其他遭遇与地名">流程视图</button>' +
     '</div>' +
     '<div class="vm-note" id="viewModeNote"></div>';
   layerDefs.forEach(function (g) {
     var rows = g.rows.filter(function (r) { return layerRowVisible(r.key, VIEW_MODE); });
     if (!rows.length) return;
     html += '<div class="ly-group">' + esc(g.title) + '</div>';
-    rows.forEach(function (r) {
-      var label = rowLabelFor(r.key, VIEW_MODE) || r.label;
-      html += '<label class="ly-row' + (r.sub ? ' ly-sub' : '') + '" data-key="' + r.key + '"' + (r.tip ? ' title="' + esc(r.tip) + '"' : '') + '>' +
-        '<input type="checkbox" data-key="' + r.key + '">' +
-        '<span class="ly-swatch">' + (r.sw || '') + '</span>' +
-        '<span class="ly-label">' + esc(label) + '</span>' +
-        '<span class="ly-count">' + (r.count != null ? esc(String(r.count)) : '') + '</span></label>';
-      if (r.key === 'places' && VIEW_MODE === 'flow') {
-        html += '<div class="ly-slider" id="placeAlphaWrap" title="拖动滑块调节地名水印的不透明度">' +
-          '<div class="ly-slider-head"><span>地名不透明度（可拖动）</span><span id="placeAlphaVal">' + Math.round(placeAlpha * 100) + '%</span></div>' +
-          '<input id="placeAlpha" type="range" min="' + Math.round(PLACE_ALPHA_MIN * 100) + '" max="' + Math.round(PLACE_ALPHA_MAX * 100) +
-          '" step="1" value="' + Math.round(placeAlpha * 100) + '" aria-label="地名不透明度"></div>';
-      }
-    });
+    rows.forEach(function (r) { html += layerRowHtml(r); });
   });
   body.innerHTML = html;
+  renderZoneOptions();
   syncLayerUI();
 }
 function buildLayerPanel() {
   var body = $('layersBody');
   renderLayerPanel();
   body.addEventListener('click', function (e) {
+    if(e.target.closest('#bossOnly')){
+      layers.onlyBoss=!layers.onlyBoss;
+      if(state.selected&&state.selected.kind==='boss'&&!pinVisible(state.selected.ref))clearSelection();
+      saveLayers();syncLayerUI();dirty=true;ensureFrame();return;
+    }
     var btn = e.target.closest('button[data-mode]');
     if (!btn) return;
     var m = btn.dataset.mode;
@@ -496,22 +1166,30 @@ function buildLayerPanel() {
     else if (state.selected) updateDetails();
     hideTip(); renderLayerPanel(); dirty = true; ensureFrame();
   });
-  body.addEventListener('change', function (e) {
+  function onLayerCheck(e) {
     var cb = e.target.closest('input[type=checkbox]');
     if (!cb) return;
     var key = cb.dataset.key;
     layers[key] = cb.checked;
+    if(state.selected&&((state.selected.kind==='boss'&&!pinVisible(state.selected.ref))||(state.selected.kind==='region'&&!layers.regions)))clearSelection();
     saveLayers(); syncLayerUI(); dirty = true; ensureFrame();
     if (cb.checked) layerHint(key);
-  });
-  body.addEventListener('input', function (e) {
+  }
+  function onLayerInput(e) {
     if (!e.target || e.target.id !== 'placeAlpha') return;
     placeAlpha = clamp(parseInt(e.target.value, 10) / 100, PLACE_ALPHA_MIN, PLACE_ALPHA_MAX);
     savePlaceAlpha();
     var pav = $('placeAlphaVal');
     if (pav) pav.textContent = Math.round(placeAlpha * 100) + '%';
     dirty = true; ensureFrame();
-  });
+  }
+  body.addEventListener('change', onLayerCheck);
+  body.addEventListener('input', onLayerInput);
+  var zoneOpts = $('zoneOptions');
+  if (zoneOpts) {
+    zoneOpts.addEventListener('change', onLayerCheck);
+    zoneOpts.addEventListener('input', onLayerInput);
+  }
 }
 function syncLayerUI() {
   var matMode = isMatView(), teleMode = isTeleView(), flowMode = isFlowView();
@@ -520,17 +1198,19 @@ function syncLayerUI() {
     vmBtns[vb].classList.toggle('active', vmBtns[vb].dataset.mode === VIEW_MODE);
   }
   var vnote = $('viewModeNote');
-  if (vnote) vnote.textContent = teleMode
-    ? '传送机视图：只显示底图与 ' + ((RT && RT.pairs) ? RT.pairs.length : 0) + ' 组由电线连接的传送机对。每台传送机用圆圈圈出，同一组的 2 台用同色直线相连（颜色对应红/蓝/绿/黄电线）。'
-    : (matMode
-      ? '仅材料视图：地图上只显示 ' + matChestCount() + ' 个含矿锭/普通宝石/水晶碎块/灵魂的宝箱（不含大宝石）；打开宝箱详情会完整显示箱内全部物品。材料地图名在缩放 ≥ 55% 显示。'
-      : (flowMode
-        ? '流程视图：Boss / 精英事件圈（圈名下方显示 Boss 掉落物）、地名与额外提示的总览。地名以相对地图固定大小的半透明水印文字贴在对应位置中心（不画圈），会自动错开避免彼此重叠、并限制在地图范围内；不透明度可拖动图层栏里的滑块调节，共 ' + ((PL && PL.places) ? PL.places.length : 0) + ' 处。'
-        : '宝藏视图：地图上只显示 ★ 标签、宝箱、盔甲架、隐藏要素与余烬；打开宝箱详情会完整显示箱内全部物品。仅材料地图标记与 Boss / 地名 / 提示分别在「仅材料视图」「流程视图」。'));
+  if (vnote && IS_EN) vnote.textContent = teleMode ? RT.pairs.length + ' visible pairs. Line colors match the wires.'
+    : matMode ? matChestCount() + (matChestCount() === 1 ? ' material chest.' : ' material chests.') + ' Zoom to 55% for names.'
+    : flowMode ? 'Names appear at 34% zoom. Select a marker for details.' : 'Chests at 28% zoom. Starred gear at 42%.';
+  else if (vnote) vnote.textContent = teleMode ? '共 '+RT.pairs.length+' 组传送机，连线颜色对应电线。'
+      : matMode ? '共 '+matChestCount()+' 个材料宝箱。放大到 55% 可见材料名称。'
+      : flowMode ? '放大到 34% 显示名称，点标记查看详情。'
+      : '放大到 28% 显示宝箱，42% 显示星标装备。';
+  syncZones();
+  updateExploreUI();
   var paEl = $('placeAlpha'), pavEl = $('placeAlphaVal');
   if (paEl) paEl.value = String(Math.round(placeAlpha * 100));
   if (pavEl) pavEl.textContent = Math.round(placeAlpha * 100) + '%';
-  var cbs = document.querySelectorAll('#layersBody input[type=checkbox]');
+  var cbs = document.querySelectorAll('#layersBody input[type=checkbox], #zoneOptions input[type=checkbox]');
   for (var i = 0; i < cbs.length; i++) {
     var cb = cbs[i], key = cb.dataset.key;
     cb.checked = !!layers[key];
@@ -563,7 +1243,11 @@ var dirty = true, frameReq = 0, fly = null;
 var EXPORT_ACTIVE = false, EXPORT_KIND = null;
 var hits = [], placed = [], placeDrawn = 0;
 var pointer = { x: -1, y: -1, cx: -1, cy: -1 };
-var state = { selected: null, hover: null, clickPos: null, search: { q: '', rows: [], active: -1 } };
+var SEARCH_SORT_KEY = 'redcloud-search-sort-v1';
+var savedSearchSort = '';
+try { savedSearchSort = localStorage.getItem(SEARCH_SORT_KEY) || ''; } catch (e) {}
+var state = { selected: null, hover: null, clickPos: null,
+  search: { q: '', rows: [], view: [], notice: '', sort: savedSearchSort === 'distance' ? 'distance' : 'relevance', active: -1 } };
 
 function clampCam() {
   var hw = viewW / (2 * cam.zoom), hh = viewH / (2 * cam.zoom);
@@ -611,8 +1295,10 @@ var hashTimer = 0;
 function scheduleHash() {
   clearTimeout(hashTimer);
   hashTimer = setTimeout(function () {
-    var h = '#x=' + Math.round(cam.x) + '&y=' + Math.round(cam.y) + '&z=' + cam.zoom.toFixed(3);
-    try { history.replaceState(null, '', h); } catch (e) { try { location.hash = h.slice(1); } catch (e2) {} }
+    // View state stays out of the URL; only strip legacy #x=&y=&z= fragments.
+    if (location.hash) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
   }, 250);
 }
 function eventPos(e) {
@@ -721,12 +1407,12 @@ function drawLockIcon(cx, cy, s, fill, dark) {
 }
 // Post-Plantera locked biome chests: distinct palette + glow/sparkle effect per biome.
 var LOCKED_BIOME = {
-  locked_jungle: { fill: '#63c23c', stroke: '#e4ffcd', latch: '#143307', lid: 'rgba(8,40,0,.42)', lock: '#f0ffdc', lockStroke: '#103005', glow: 'rgba(112,236,76,.95)', spark: '#e6ffd2', text: [231, 255, 208], textStroke: [9, 32, 4], note: '需要击败世纪之花后，用丛林钥匙打开。' },
-  locked_corruption: { fill: '#9b6bff', stroke: '#efe2ff', latch: '#231047', lid: 'rgba(22,6,52,.46)', lock: '#f2e8ff', lockStroke: '#1a0838', glow: 'rgba(170,116,255,.95)', spark: '#f1e4ff', text: [239, 225, 255], textStroke: [22, 8, 48], note: '需要击败世纪之花后，用腐化钥匙打开。' },
-  locked_crimson: { fill: '#ff5b6e', stroke: '#ffe0e3', latch: '#4c0a12', lid: 'rgba(60,0,8,.44)', lock: '#ffe6e9', lockStroke: '#3c050b', glow: 'rgba(255,92,112,.95)', spark: '#ffe1e5', text: [255, 224, 228], textStroke: [56, 4, 10], note: '需要击败世纪之花后，用猩红钥匙打开。' },
-  locked_hallowed: { fill: '#ff92da', stroke: '#fff0fb', latch: '#52103d', lid: 'rgba(70,8,50,.4)', lock: '#fff1fb', lockStroke: '#430a32', glow: 'rgba(255,146,218,.95)', spark: '#fff0fa', text: [255, 228, 248], textStroke: [54, 8, 40], note: '需要击败世纪之花后，用神圣钥匙打开。' },
-  locked_frozen: { fill: '#7fd8ff', stroke: '#e8fbff', latch: '#0a3a55', lid: 'rgba(0,40,62,.42)', lock: '#f0fdff', lockStroke: '#08344c', glow: 'rgba(114,214,255,.95)', spark: '#e6faff', text: [225, 247, 255], textStroke: [4, 36, 54], note: '需要击败世纪之花后，用冰冻钥匙打开。' },
-  locked_desert: { fill: '#f0a83a', stroke: '#fff0cf', latch: '#4f2c00', lid: 'rgba(64,34,0,.42)', lock: '#fff3d8', lockStroke: '#422400', glow: 'rgba(255,190,86,.95)', spark: '#fff1d2', text: [255, 240, 210], textStroke: [48, 26, 2], note: '需要击败世纪之花后，用沙漠钥匙打开。' }
+  locked_jungle: { fill: '#63c23c', stroke: '#e4ffcd', latch: '#143307', lid: 'rgba(8,40,0,.42)', lock: '#f0ffdc', lockStroke: '#103005', glow: 'rgba(112,236,76,.95)', spark: '#e6ffd2', text: [231, 255, 208], textStroke: [9, 32, 4], note: tr('击败苍翠君王后，用丛林钥匙打开。', 'Defeat the Verdurous Monarch, then use the Jungle Key.') },
+  locked_corruption: { fill: '#9b6bff', stroke: '#efe2ff', latch: '#231047', lid: 'rgba(22,6,52,.46)', lock: '#f2e8ff', lockStroke: '#1a0838', glow: 'rgba(170,116,255,.95)', spark: '#f1e4ff', text: [239, 225, 255], textStroke: [22, 8, 48], note: tr('击败苍翠君王后，用腐化钥匙打开。', 'Defeat the Verdurous Monarch, then use the Corruption Key.') },
+  locked_crimson: { fill: '#ff5b6e', stroke: '#ffe0e3', latch: '#4c0a12', lid: 'rgba(60,0,8,.44)', lock: '#ffe6e9', lockStroke: '#3c050b', glow: 'rgba(255,92,112,.95)', spark: '#ffe1e5', text: [255, 224, 228], textStroke: [56, 4, 10], note: tr('击败苍翠君王后，用猩红钥匙打开。', 'Defeat the Verdurous Monarch, then use the Crimson Key.') },
+  locked_hallowed: { fill: '#ff92da', stroke: '#fff0fb', latch: '#52103d', lid: 'rgba(70,8,50,.4)', lock: '#fff1fb', lockStroke: '#430a32', glow: 'rgba(255,146,218,.95)', spark: '#fff0fa', text: [255, 228, 248], textStroke: [54, 8, 40], note: tr('击败苍翠君王后，用神圣钥匙打开。', 'Defeat the Verdurous Monarch, then use the Hallowed Key.') },
+  locked_frozen: { fill: '#7fd8ff', stroke: '#e8fbff', latch: '#0a3a55', lid: 'rgba(0,40,62,.42)', lock: '#f0fdff', lockStroke: '#08344c', glow: 'rgba(114,214,255,.95)', spark: '#e6faff', text: [225, 247, 255], textStroke: [4, 36, 54], note: tr('击败苍翠君王后，用冰冻钥匙打开。', 'Defeat the Verdurous Monarch, then use the Frozen Key.') },
+  locked_desert: { fill: '#f0a83a', stroke: '#fff0cf', latch: '#4f2c00', lid: 'rgba(64,34,0,.42)', lock: '#fff3d8', lockStroke: '#422400', glow: 'rgba(255,190,86,.95)', spark: '#fff1d2', text: [255, 240, 210], textStroke: [48, 26, 2], note: tr('击败苍翠君王后，用沙漠钥匙打开。', 'Defeat the Verdurous Monarch, then use the Desert Key.') }
 };
 function drawSparkle(cx, cy, s, color) {
   if (s < 1.2) return;
@@ -799,33 +1485,6 @@ function drawChestIcon(cx, cy, w, ct, starred) {
     drawLockIcon(cx + w * 0.34, y - h * 0.16, w * 0.36, ct === 'locked_gold' ? '#fff3c4' : '#ead9ff', ct === 'locked_gold' ? '#3a2000' : '#150a2c');
   }
 }
-function drawBookIcon(cx, cy, w, starred) {
-  var h = w * 0.86;
-  var x = cx - w / 2, y = cy - h / 2;
-  var fill = starred ? '#a9e8ff' : '#7cc6e8';
-  var stroke = '#0a2740';
-  // dark halo for separation from terrain
-  roundRectPath(ctx, x - 1.8, y - 1.8, w + 3.6, h + 3.6, w * 0.18);
-  ctx.fillStyle = 'rgba(0,0,0,.62)'; ctx.fill();
-  // cover
-  roundRectPath(ctx, x, y, w, h, w * 0.14);
-  ctx.fillStyle = fill; ctx.fill();
-  ctx.lineWidth = 1.2; ctx.strokeStyle = stroke; ctx.stroke();
-  // spine
-  ctx.fillStyle = 'rgba(8,40,66,.55)';
-  ctx.fillRect(x + w * 0.14, y + 1, w * 0.12, h - 2);
-  // page edge
-  ctx.fillStyle = '#eaf8ff';
-  ctx.fillRect(x + w * 0.72, y + h * 0.16, w * 0.16, h * 0.68);
-  // water-drop glyph on the cover
-  ctx.fillStyle = '#e6fbff';
-  ctx.beginPath();
-  ctx.moveTo(cx - w * 0.04, y + h * 0.28);
-  ctx.quadraticCurveTo(cx + w * 0.14, y + h * 0.55, cx - w * 0.04, y + h * 0.68);
-  ctx.quadraticCurveTo(cx - w * 0.22, y + h * 0.55, cx - w * 0.04, y + h * 0.28);
-  ctx.fill();
-  drawSparkle(cx + w * 0.42, y - h * 0.08, w * 0.2, '#bfefff');
-}
 function drawStandIcon(cx, cy, s) {
   var fill = '#8fe8ff', dark = '#06202c';
   ctx.save();
@@ -890,7 +1549,15 @@ function placeLabel(cands, w, h) {
 // them overlap each other (same result at every zoom), and every label is clamped fully
 // inside the map rectangle [0..WIDTH] x [0..HEIGHT].
 var PLACE_WORLD_FS = 45; // world tiles per line; screen font px = zoom * this
-function placeWorldFs() { return IS_EN ? 30 : PLACE_WORLD_FS; }
+function placeWorldFs() { return fog.full ? (IS_EN ? 30 : PLACE_WORLD_FS) : (IS_EN ? 21 : 29); }
+// Labels must stay on visible terrain, even when just one room has been revealed.
+function insideFogWindow(cx, cy, w, h) {
+  if (fog.full) return true;
+  for (var i = -1; i <= 1; i++) {
+    if (!fog.visible(cx + i * w/2, cy - h/2) || !fog.visible(cx + i * w/2, cy + h/2)) return false;
+  }
+  return true;
+}
 var placeLayout = null;
 function buildPlaceLayout() {
   var pls = (PL && PL.places) ? PL.places : [];
@@ -900,9 +1567,10 @@ function buildPlaceLayout() {
   ctx.font = '900 ' + FS + 'px ' + FONT;
   for (var i = 0; i < pls.length; i++) {
     var pl = pls[i];
+    var offsetY = !fog.full && pl.x === 4919 && pl.y === 1073 ? -48 : 0;
     items.push({
-      i: i, pl: pl, ox: pl.x, oy: pl.y, x: pl.x, y: pl.y,
-      w: Math.ceil(ctx.measureText(pl.zh).width), h: Math.ceil(FS * 1.04), hidden: false
+      i: i, pl: pl, ox: pl.x, oy: pl.y + offsetY, x: pl.x, y: pl.y,
+      w: Math.ceil(ctx.measureText(annotated(pl,pl.zh)).width), h: Math.ceil(FS * 1.04), hidden: false
     });
   }
   ctx.restore();
@@ -935,6 +1603,7 @@ function buildPlaceLayout() {
     for (var ci = 0; ci < cands.length; ci++) {
       var cx = clamp(it.ox + cands[ci][0], limX, WIDTH - limX);
       var cy = clamp(it.oy + cands[ci][1], limY, HEIGHT - limY);
+      if (!insideFogWindow(cx, cy, it.w, it.h)) continue;
       var r = { x0: cx - it.w / 2, y0: cy - it.h / 2, x1: cx + it.w / 2, y1: cy + it.h / 2 };
       var ov = 0;
       for (var pi = 0; pi < placedRects.length; pi++) {
@@ -1031,74 +1700,45 @@ function draw() {
   var treasureMode = isTreasureView() || comboMode;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
-  ctx.fillStyle = '#07090d'; ctx.fillRect(0, 0, cw, ch);
+  if(EXPORT_ACTIVE){ctx.fillStyle='#080d16';ctx.fillRect(0,0,cw,ch);}
   var ox = cw / 2 - cam.x * z, oy = ch / 2 - cam.y * z;
   hits = []; placed = []; placeDrawn = 0;
   ctx.lineJoin = 'round';
+  ctx.save();
+  if (!fog.full) {
+    ctx.fillStyle = '#030507';
+    ctx.fillRect(0, 0, cw, ch);
+    fog.clip(ctx, ox, oy, z);
+  }
 
   if (basemap.complete && basemap.naturalWidth) {
     ctx.imageSmoothingEnabled = z < 1;
     ctx.drawImage(basemap, ox, oy, WIDTH * z, HEIGHT * z);
+    if(!EXPORT_ACTIVE&&oy>1){ctx.strokeStyle='#536782';ctx.lineWidth=1;ctx.strokeRect(ox-.5,oy-.5,WIDTH*z+1,HEIGHT*z+1);}
   }
   if (teleMode) drawRouteOverlay(z, ox, oy, cw, ch);
 
-  // ---- regions
-  if (flowMode && layers.regions && REG && REG.regions) {
-    for (var ri = 0; ri < REG.regions.length; ri++) {
-      var r = REG.regions[ri];
-      var col = r.color || [120, 180, 255];
-      if (r.rect) {
-        var rx0 = r.rect[0] * z + ox, ry0 = r.rect[1] * z + oy, rx1 = r.rect[2] * z + ox, ry1 = r.rect[3] * z + oy;
-        if (rx1 > 0 && rx0 < cw && ry1 > 0 && ry0 < ch) {
-          ctx.fillStyle = rgba(col, 0.075);
-          ctx.fillRect(rx0, ry0, rx1 - rx0, ry1 - ry0);
-          ctx.save();
-          ctx.setLineDash([6, 4]);
-          ctx.lineWidth = 1.5;
-          ctx.strokeStyle = rgba(col, 0.8);
-          ctx.strokeRect(rx0 + 0.5, ry0 + 0.5, rx1 - rx0 - 1, ry1 - ry0 - 1);
-          ctx.restore();
-        }
-      }
-      var lp = r.label || r.pin || null;
-      if (lp) {
-        var lx = lp[0] * z + ox, ly = lp[1] * z + oy;
-        var fsR = clamp(12 + z * 5, 12, 20);
-        ctx.font = '700 ' + fsR + 'px ' + FONT;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        var twR = ctx.measureText(r.name).width;
-        var offsR = [0, fsR * 1.5, -fsR * 1.5, fsR * 3, -fsR * 3];
-        for (var oi = 0; oi < offsR.length; oi++) {
-          var rly = ly + offsR[oi];
-          var rectR = { x0: lx - twR / 2 - 3, y0: rly - fsR / 2 - 2, x1: lx + twR / 2 + 3, y1: rly + fsR / 2 + 2 };
-          if (rectR.x1 < 0 || rectR.x0 > cw || rectR.y1 < 0 || rectR.y0 > ch) continue;
-          if (collides(rectR, 1)) continue;
-          ctx.lineWidth = 3.5;
-          ctx.strokeStyle = 'rgba(0,0,0,.85)';
-          ctx.strokeText(r.name, lx, rly);
-          ctx.fillStyle = rgb(col);
-          ctx.fillText(r.name, lx, rly);
-          placed.push(rectR);
-          hits.push({ kind: 'region', ref: r, type: 'rect', x0: rectR.x0, y0: rectR.y0, x1: rectR.x1, y1: rectR.y1 });
-          break;
-        }
-      }
-      if (r.pin) {
-        var px = r.pin[0] * z + ox, py = r.pin[1] * z + oy;
-        ctx.fillStyle = rgb(col);
-        ctx.strokeStyle = 'rgba(0,0,0,.85)';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        hits.push({ kind: 'region', ref: r, type: 'circle', cx: px, cy: py, r: 9 });
-      }
-    }
+  if(!EXPORT_ACTIVE){
+    $('zoneFoot').classList.toggle('space',oy>91&&ch-(oy+HEIGHT*z)>93);
+    stageEl.classList.toggle('overview',oy>125);
   }
+  if(flowMode&&!EXPORT_ACTIVE){
+    var sRect=stageEl.getBoundingClientRect();
+    [$('areaDock'),$('exploreDock')].forEach(function(ui){
+      if(!ui||ui.classList.contains('hidden'))return;
+      var ur=ui.getBoundingClientRect();
+      placed.push({x0:ur.left-sRect.left-4,x1:ur.right-sRect.left+4,y0:ur.top-sRect.top-2,y1:ur.bottom-sRect.top+3});
+    });
+    if(window.innerWidth<=820)placed.push({x0:cw-126,y0:ch-50,x1:cw,y1:ch});
+  }
+  if(flowMode&&layers.regions)drawZones(z,ox,oy,cw,ch);
+  ctx.restore();
 
   // ---- place names (flow view: watermark text at a fixed world-space size; world-space
   // positions are pre-resolved in buildPlaceLayout so labels never overlap each other and
   // never spill past the map edge)
   if (flowMode && layers.places && PL && PL.places && PL.places.length) {
-    var fsP = z * placeWorldFs();
+    var fsP = Math.min(IS_EN ? 31 : 44, z * placeWorldFs());
     if (fsP >= 0.4) {
       var plLayout = placeLayout || buildPlaceLayout();
       ctx.save();
@@ -1113,44 +1753,20 @@ function draw() {
         var plx = pitem.x * z + ox, ply = pitem.y * z + oy;
         var halfW = pitem.w * z / 2, halfH = pitem.h * z / 2;
         if (plx + halfW < 0 || plx - halfW > cw || ply + halfH < 0 || ply - halfH > ch) continue;
-        ctx.strokeText(pitem.pl.zh, plx, ply);
-        ctx.fillText(pitem.pl.zh, plx, ply);
+        var placeTitle = annotated(pitem.pl, pitem.pl.zh);
+        ctx.strokeText(placeTitle, plx, ply);
+        ctx.fillText(placeTitle, plx, ply);
         placeDrawn++;
       }
       ctx.restore();
     }
   }
 
-  // ---- boss rings
-  var bossLabels = [];
-  if (flowMode && layers.bosses) {
-    var bosses = BOSS.bosses || [];
-    for (var bi = 0; bi < bosses.length; bi++) {
-      var b = bosses[bi];
-      if (!eraEnabled(b.era)) continue;
-      var sr = b.r * z;
-      var bx = b.x * z + ox, by = b.y * z + oy;
-      var padB = sr + 70;
-      if (bx < -padB || bx > cw + padB || by < -padB || by > ch + padB) continue;
-      var lw = clamp(6 * z, 1.1, 6);
-      ctx.strokeStyle = rgb(b.c);
-      ctx.lineWidth = lw;
-      if (b.sh === 'unknown') {
-        ctx.save(); ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.arc(bx, by, Math.max(sr, 1), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-      } else if (b.sh === 'square') {
-        ctx.beginPath(); ctx.rect(bx - sr, by - sr, sr * 2, sr * 2); ctx.stroke();
-      } else if (b.sh === 'triangle') {
-        ctx.beginPath(); ctx.moveTo(bx, by - sr); ctx.lineTo(bx - sr * 0.87, by + sr * 0.5); ctx.lineTo(bx + sr * 0.87, by + sr * 0.5); ctx.closePath(); ctx.stroke();
-      } else {
-        ctx.beginPath(); ctx.arc(bx, by, Math.max(sr, 0.6), 0, Math.PI * 2); ctx.stroke();
-      }
-      var dotR = clamp(5 * z, 1.3, 5);
-      ctx.fillStyle = rgb(b.c);
-      ctx.beginPath(); ctx.arc(bx, by, dotR, 0, Math.PI * 2); ctx.fill();
-      hits.push({ kind: 'boss', ref: b, type: 'circle', cx: bx, cy: by, r: Math.max(9, sr + lw / 2) });
-      if (pct >= 34) bossLabels.push({ b: b, sx: bx, sy: by, sr: sr });
-    }
-  }
+  ctx.save();
+  if (!fog.full) fog.clip(ctx, ox, oy, z);
+
+  // Keep NPC markers in the original event layer.
+  var bossLabels=flowMode?drawEncounterPins(z,ox,oy,cw,ch,pct):[];
 
   // ---- chests (chest-shaped icons)
   if ((treasureMode || matMode) && layers.chests && pct >= 28) {
@@ -1163,15 +1779,14 @@ function draw() {
       var cst = matMode ? hasMaterialContent(c) : !!(c.sl && c.sl.length);
       var cw2 = cs * (c.ct ? 1.24 : (cst ? 1.12 : 0.9));
       if (layers.chestHi) {
-        var hh2 = cw2 * (c.book ? 0.86 : 0.8);
+        var hh2 = cw2 * 0.8;
         ctx.save();
         roundRectPath(ctx, csx - cw2 / 2 - 4, csy - hh2 / 2 - 4, cw2 + 8, hh2 + 8, 5);
-        ctx.fillStyle = c.book ? 'rgba(150,225,255,.22)' : 'rgba(255,232,140,.22)'; ctx.fill();
-        ctx.strokeStyle = c.book ? 'rgba(200,242,255,.92)' : 'rgba(255,246,196,.92)'; ctx.lineWidth = Math.max(1.2, cw2 * 0.12); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,232,140,.22)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,246,196,.92)'; ctx.lineWidth = Math.max(1.2, cw2 * 0.12); ctx.stroke();
         ctx.restore();
       }
-      if (c.book) drawBookIcon(csx, csy, cw2, cst);
-      else drawChestIcon(csx, csy, cw2, c.ct, cst);
+      drawChestIcon(csx, csy, cw2, c.ct, cst);
       hits.push({ kind: 'chest', ref: c, type: 'circle', cx: csx, cy: csy, r: Math.max(9, cw2 * 0.72) });
     }
   }
@@ -1217,48 +1832,9 @@ function draw() {
     }
   }
 
-  // ---- hints (markers; labels later)
-  var hintLabels = [];
-  if (flowMode && layers.hints && HINTS && HINTS.hints) {
-    for (var hi = 0; hi < HINTS.hints.length; hi++) {
-      var hnt = HINTS.hints[hi];
-      var hx = hnt.x * z + ox, hy = hnt.y * z + oy;
-      if (hx < -240 || hx > cw + 240 || hy < -90 || hy > ch + 90) continue;
-      var hcol = hnt.color || [255, 190, 80];
-      ctx.beginPath(); ctx.arc(hx, hy, 8, 0, Math.PI * 2);
-      ctx.fillStyle = rgb(hcol); ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.lineWidth = 1.6; ctx.stroke();
-      ctx.fillStyle = '#1a1205';
-      ctx.font = '800 12px "Segoe UI",sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('!', hx, hy + 0.5);
-      hits.push({ kind: 'hint', ref: hnt, type: 'circle', cx: hx, cy: hy, r: 12 });
-      if (pct >= 20) hintLabels.push({ h: hnt, sx: hx, sy: hy, col: hcol });
-    }
-  }
+  ctx.restore();
 
   // ================= labels (collision-avoiding, priority order) =================
-
-  // ---- hint labels
-  for (var hli = 0; hli < hintLabels.length; hli++) {
-    var HL = hintLabels[hli];
-    var hlx = (HL.h.lx != null ? HL.h.lx : HL.h.x) * z + ox;
-    var hly = (HL.h.ly != null ? HL.h.ly : HL.h.y) * z + oy;
-    hly = Math.min(hly, HL.sy - 18);
-    var fsH = clamp(9 + z * 6, 12, 16);
-    ctx.font = '700 ' + fsH + 'px ' + FONT;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var twH = ctx.measureText(HL.h.title).width;
-    var rectH = { x0: hlx - twH / 2 - 4, y0: hly - fsH / 2 - 3, x1: hlx + twH / 2 + 4, y1: hly + fsH / 2 + 3 };
-    if (inView(rectH) && !collides(rectH, 1)) {
-      ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(0,0,0,.9)';
-      ctx.strokeText(HL.h.title, hlx, hly);
-      ctx.fillStyle = rgb(HL.col);
-      ctx.fillText(HL.h.title, hlx, hly);
-      placed.push(rectH);
-      hits.push({ kind: 'hint', ref: HL.h, type: 'rect', x0: rectH.x0, y0: rectH.y0, x1: rectH.x1, y1: rectH.y1 });
-    }
-  }
 
   // ---- armor stand labels
   if (treasureMode && layers.stands && pct >= 36) {
@@ -1512,84 +2088,15 @@ function draw() {
     }
   }
 
-  // ---- boss labels (drop line sits directly under the boss name)
-  if (flowMode && layers.bosses && pct >= 34 && bossLabels.length) {
-    var fsBo = clamp(7 + 9 * z, 10.5, 18);
-    var fsDr = clamp(fsBo * 0.78, 8.5, 13.5);
-    var gap = 8, lineGap = 1.5;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    bossLabels.sort(function (a3, b3) { return (a3.b.y - b3.b.y) || (a3.b.x - b3.b.x); });
-    for (var blo = 0; blo < bossLabels.length; blo++) {
-      var L = bossLabels[blo];
-      var txtO = L.b.n;
-      var dropSum = bossDropSummary(L.b);
-      var dropTxt = dropSum ? ('掉落：' + dropSum) : '';
-      var fdExtra = bossFullDropExtra(L.b);
-      var fdTxt = (pct >= 55 && fdExtra) ? fdExtra.text : '';
-      if (fdTxt && !dropTxt) fdTxt = fdTxt.replace(/^另有：/, '掉落：');
-      var fsFd = clamp(fsDr * 0.86, 7.5, 11.5);
-      ctx.font = '600 ' + fsBo + 'px ' + FONT;
-      var twO = ctx.measureText(txtO).width, twD = 0, twF = 0;
-      if (dropTxt) { ctx.font = '600 ' + fsDr + 'px ' + FONT; twD = ctx.measureText(dropTxt).width; }
-      if (fdTxt) { ctx.font = '500 ' + fsFd + 'px ' + FONT; twF = ctx.measureText(fdTxt).width; }
-      var blockW = Math.max(twO, twD, twF);
-      var lineH = fsBo + 2;
-      var dropH = dropTxt ? (fsDr + 2) : 0;
-      var fdH = fdTxt ? (fsFd + 2) : 0;
-      var blockH = lineH + (dropTxt ? (lineGap + dropH) : 0) + (fdTxt ? (lineGap + fdH) : 0);
-      var candsO = [
-        [L.sx, L.sy - L.sr - gap - blockH / 2],
-        [L.sx, L.sy + L.sr + gap + blockH / 2],
-        [L.sx, L.sy - L.sr - gap - blockH * 1.5 - 6],
-        [L.sx, L.sy + L.sr + gap + blockH * 1.5 + 6],
-        [L.sx - L.sr - gap - blockW / 2, L.sy],
-        [L.sx + L.sr + gap + blockW / 2, L.sy]
-      ];
-      var chosen = null;
-      for (var ci2 = 0; ci2 < candsO.length; ci2++) {
-        var lx2 = candsO[ci2][0], ly2 = candsO[ci2][1];
-        var rectO = { x0: lx2 - blockW / 2 - 3, y0: ly2 - blockH / 2 - 1, x1: lx2 + blockW / 2 + 3, y1: ly2 + blockH / 2 + 1 };
-        if (!inView(rectO) || collides(rectO, 2)) continue;
-        chosen = { lx: lx2, ly: ly2, rect: rectO };
-        break;
-      }
-      if (!chosen) continue;
-      placed.push(chosen.rect);
-      var topY = chosen.ly - blockH / 2;
-      var nameY = topY + lineH / 2;
-      ctx.font = '600 ' + fsBo + 'px ' + FONT;
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = rgb(L.b.s);
-      ctx.strokeText(txtO, chosen.lx, nameY);
-      ctx.fillStyle = rgb(L.b.c);
-      ctx.fillText(txtO, chosen.lx, nameY);
-      if (dropTxt) {
-        var dropY = topY + lineH + lineGap + dropH / 2;
-        ctx.font = '600 ' + fsDr + 'px ' + FONT;
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = '#120c04';
-        ctx.strokeText(dropTxt, chosen.lx, dropY);
-        ctx.fillStyle = '#ffe2a2';
-        ctx.fillText(dropTxt, chosen.lx, dropY);
-      }
-      if (fdTxt) {
-        var fdY = topY + lineH + (dropTxt ? (lineGap + dropH) : 0) + lineGap + fdH / 2;
-        ctx.font = '500 ' + fsFd + 'px ' + FONT;
-        ctx.lineWidth = 2.2;
-        ctx.strokeStyle = '#0a1019';
-        ctx.strokeText(fdTxt, chosen.lx, fdY);
-        ctx.fillStyle = '#c5d3e6';
-        ctx.fillText(fdTxt, chosen.lx, fdY);
-      }
-      hits.push({ kind: 'boss', ref: L.b, type: 'rect', x0: chosen.rect.x0, y0: chosen.rect.y0, x1: chosen.rect.x1, y1: chosen.rect.y1 });
-    }
+  if(flowMode){
+    drawEncounterLabels(bossLabels,z,pct);
   }
 
   // ---- selection highlight + click coordinate pin
   if (state.selected) drawSelection(state.selected);
   if (state.clickPos) drawClickPos();
-  if (state.clickPos) drawNearLine();
 
+  if (EXPORT_ACTIVE) return;
   $('zoomPct').textContent = Math.round(cam.zoom * 100) + '%';
   drawMinimap();
 }
@@ -1639,7 +2146,7 @@ function drawSelection(sel) {
     ctx.beginPath(); ctx.arc(s.x * z + ox, s.y * z + oy, Math.max(16, 7 + 4 * z), 0, Math.PI * 2); ctx.stroke();
   } else if (sel.kind === 'boss') {
     var b = sel.ref;
-    var bx = b.x * z + ox, by = b.y * z + oy, sr = b.r * z + 4;
+    var bx = b.x * z + ox, by = b.y * z + oy, sr = Math.max(b.r * z,7) + 4;
     ctx.beginPath();
     if (b.sh === 'square') ctx.rect(bx - sr, by - sr, sr * 2, sr * 2);
     else if (b.sh === 'triangle') { ctx.moveTo(bx, by - sr); ctx.lineTo(bx - sr * 0.87, by + sr * 0.5); ctx.lineTo(bx + sr * 0.87, by + sr * 0.5); ctx.closePath(); }
@@ -1651,18 +2158,8 @@ function drawSelection(sel) {
   } else if (sel.kind === 'secret' || sel.kind === 'ember') {
     var m = sel.ref;
     ctx.beginPath(); ctx.arc(m.x * z + ox, m.y * z + oy, 19, 0, Math.PI * 2); ctx.stroke();
-  } else if (sel.kind === 'hint') {
-    var h = sel.ref;
-    ctx.beginPath(); ctx.arc(h.x * z + ox, h.y * z + oy, 15, 0, Math.PI * 2); ctx.stroke();
   } else if (sel.kind === 'region') {
-    var r = sel.ref;
-    if (r.rect) {
-      var rx0 = r.rect[0] * z + ox, ry0 = r.rect[1] * z + oy, rx1 = r.rect[2] * z + ox, ry1 = r.rect[3] * z + oy;
-      ctx.strokeRect(rx0, ry0, rx1 - rx0, ry1 - ry0);
-    } else {
-      var p = r.pin || r.label;
-      if (p) { ctx.beginPath(); ctx.arc(p[0] * z + ox, p[1] * z + oy, 16, 0, Math.PI * 2); ctx.stroke(); }
-    }
+    if(zoneVisible(sel.ref)){zonePath(sel.ref,z,ox,oy);ctx.stroke();}
   }
   ctx.restore();
 }
@@ -1671,7 +2168,7 @@ function drawSelection(sel) {
 function secretTitle(m) {
   if (m.kind === 'soul') return '绿色骷髅头' + (m.s.rewardSkull ? '（灵魂奖励骷髅）' : '');
   if (m.kind === 'hang') return '绿色悬挂骷髅';
-  if (m.kind === 'ember') return EMBER_META[m.type].zh + '（' + EMBER_META[m.type].en + '）';
+  if (m.kind === 'ember') return IS_EN ? EMBER_META[m.type].en : EMBER_META[m.type].zh + '（' + EMBER_META[m.type].en + '）';
   return '';
 }
 function rewardText(rw) {
@@ -1697,26 +2194,6 @@ function matsText(c) {
   return out.join(' ');
 }
 function barsText(c) { return matsText(c); }
-function hitAt(mx, my) {
-  for (var i = hits.length - 1; i >= 0; i--) {
-    var h = hits[i];
-    if (h.type === 'circle') {
-      var dx = mx - h.cx, dy = my - h.cy;
-      if (dx * dx + dy * dy <= h.r * h.r) return h;
-    } else if (mx >= h.x0 && mx <= h.x1 && my >= h.y0 && my <= h.y1) {
-      return h;
-    }
-  }
-  if (isFlowView() && layers.regions && REG && REG.regions) {
-    var wp = worldAt(mx, my);
-    for (var ri = 0; ri < REG.regions.length; ri++) {
-      var r = REG.regions[ri];
-      if (!r.rect) continue;
-      if (wp.x >= r.rect[0] && wp.x <= r.rect[2] && wp.y >= r.rect[1] && wp.y <= r.rect[3]) return { kind: 'region', ref: r };
-    }
-  }
-  return null;
-}
 function bossDropSummary(b) {
   var ds = (b && b.drops) || [];
   var agg = {}, order = [];
@@ -1729,7 +2206,7 @@ function bossDropSummary(b) {
   var out = [];
   for (var k = 0; k < order.length; k++) {
     var a = agg[order[k]];
-    out.push(a.item + (a.n > 1 ? ' ×' + a.n : ''));
+    out.push((IS_EN ? T(a.item) : a.item) + (a.n > 1 ? ' ×' + a.n : ''));
   }
   return out.join('、');
 }
@@ -1780,8 +2257,8 @@ var FD_EXTRA_PERM = {
   PermanentSoulSiphonPotion: 1, SoulVessel: 1, StaminaVessel: 1, SublimeBoneDust: 1, WorldRune: 1
 };
 var FD_EXTRA_SETS = {
-  LordGwynHelm: '葛温套装', LordGwynArmor: '葛温套装', LordGwynLeggings: '葛温套装',
-  StuddedLeatherHelmet: '柳钉皮套装', StuddedLeatherArmor: '柳钉皮套装', StuddedLeatherGreaves: '柳钉皮套装',
+  LordGwynHelm: '初晓套装', LordGwynArmor: '初晓套装', LordGwynLeggings: '初晓套装',
+  StuddedLeatherHelmet: '铆钉皮套装', StuddedLeatherArmor: '铆钉皮套装', StuddedLeatherGreaves: '铆钉皮套装',
   RedClothHat: '红布套装', RedClothTunic: '红布套装', RedClothPants: '红布套装',
   Eyebrella: '眼球伞'
 };
@@ -1826,7 +2303,7 @@ function bossFullDropExtra(b) {
       if (!nm || core[nm]) continue;
       var raw = d.item || '';
       var internal = raw.indexOf(':') >= 0 ? raw.slice(raw.indexOf(':') + 1) : raw;
-      var r = -1, show = nm;
+      var r = -1, show = (IS_EN && d.nameEn) || nm;
       if (FD_EXTRA_PERM[internal]) r = 0;
       else if (FD_EXTRA_WEAPON[internal]) r = 1;
       else if (FD_EXTRA_SETS[internal]) { r = 2; show = FD_EXTRA_SETS[internal]; }
@@ -1851,7 +2328,7 @@ function fullDropsTableHtml(groups, heading) {
     '<div class="fd-sum">共 ' + st.n + ' 条掉落 · ' + st.items + ' 种物品' + (groups.length > 1 ? ' · ' + groups.length + ' 个来源' : '') + '</div>';
   for (var gi = 0; gi < groups.length; gi++) {
     var g = groups[gi];
-    var gName = T(g.zh || g.id);
+    var gName = (IS_EN && g.en) || T(g.zh || g.id);
     var gEn = g.en || '';
     h += '<div class="fd-group"><div class="fd-head"><span class="fd-name">' + esc(gName) + '</span>' +
       (gEn && gEn !== gName ? '<span class="fd-en-inline">' + esc(gEn) + '</span>' : '') +
@@ -1913,21 +2390,11 @@ function dropSourceDetailsHtml(d) {
   return detailsShell(esc(d.zh), chips, body);
 }
 function tipHtml(h) {
-  if (h.kind === 'boss') {
-    var b = h.ref;
-    var era = eras[b.era] || { zh: b.era };
-    var glyph = b.sh === 'square' ? '□' : b.sh === 'triangle' ? '△' : b.sh === 'unknown' ? '◌' : '○';
-    var dsum = bossDropSummary(b), dsrc = bossDropBriefSources(b);
-    var fstat = fullDropStats(b.fullDrops);
-    return '<b>' + esc(b.n) + '</b><div class="tt-sub">' + esc(era.zh) + ' · ' + glyph + ' · 半径 ' + b.r + ' · (' + Math.round(b.x) + ', ' + Math.round(b.y) + ')</div>' +
-      (dsum ? '<div class="tt-sub tt-drop">掉落：' + esc(dsum + (dsrc ? '（' + dsrc + '）' : '')) + '</div>' : '') +
-      (fstat.n ? '<div class="tt-sub">完整掉落：' + fstat.n + ' 条 · ' + fstat.items + ' 种物品（点开查看）</div>' : '');
-  }
+  if(h.kind==='boss')return bossTip(h.ref);
   if (h.kind === 'chest') {
     var c = h.ref;
     var t = '<b>' + esc(c.cn || '宝箱') + ' (' + c.x + ', ' + c.y + ')</b>';
     var subs = [];
-    if (c.book) subs.push('书架水矢（等同于宝藏）');
     if (!isMatView()) {
       var starL = chestStarLabels(c);
       if (starL.length) subs.push('★ ' + starL.join(' / '));
@@ -1951,14 +2418,7 @@ function tipHtml(h) {
     var m2 = h.ref;
     return '<b>' + esc(secretTitle(m2)) + '</b><div class="tt-sub">' + esc(secretSub(m2)) + '</div>';
   }
-  if (h.kind === 'region') {
-    var r = h.ref;
-    return '<b>' + esc(r.name) + '</b>' + (r.en ? '<div class="tt-sub">' + esc(r.en) + '</div>' : '');
-  }
-  if (h.kind === 'hint') {
-    var n = h.ref;
-    return '<b>' + esc(n.title) + '</b>' + (n.text ? '<div class="tt-sub">' + esc(n.text) + '</div>' : '');
-  }
+  if(h.kind==='region')return regionTip(h.ref);
   return '';
 }
 function showTip(html, x, y) {
@@ -2035,9 +2495,9 @@ function chestDetailsHtml(c) {
   if (c.t) chips += '<span class="chip tier-' + c.t + '">★ ' + c.t + ' 级</span>';
   if (c.ct === 'locked_gold') chips += '<span class="chip chest-lock">上锁金宝箱</span>';
   else if (c.ct === 'locked_shadow') chips += '<span class="chip chest-shadow">上锁暗影宝箱</span>';
-  else if (c.ct && LOCKED_BIOME[c.ct]) chips += '<span class="chip chest-biome">' + esc(c.cn || '上锁花后环境宝箱') + '</span>';
+  else if (c.ct && LOCKED_BIOME[c.ct]) chips += '<span class="chip chest-biome">' + esc(c.cn || '上锁的环境宝箱') + '</span>';
   if (c.tag) chips += '<span class="chip">' + esc(c.tag) + '</span>';
-  chips += '<span class="chip">' + (c.book ? '书架水矢（等同于宝藏）' : '非空宝箱') + '</span>';
+  chips += '<span class="chip">非空宝箱</span>';
   if (isMatView()) chips += '<span class="chip">仅材料视图</span>';
   var body = coordBlock(c.x, c.y, 1.05);
   var starGroups = [];
@@ -2112,7 +2572,7 @@ function chestDetailsHtml(c) {
       body += '</table></div>';
     }
   }
-  if (c.ct && LOCKED_BIOME[c.ct]) body += '<div class="dt-sec"><div class="dt-sec-title">上锁花后环境宝箱</div><div class="dt-desc">' + esc(LOCKED_BIOME[c.ct].note) + ' 击败世纪之花前无法打开；地图图标带彩色光环、锁徽标与星光特效。</div></div>';
+  if (c.ct && LOCKED_BIOME[c.ct]) body += '<div class="dt-sec"><div class="dt-sec-title">上锁的环境宝箱</div><div class="dt-desc">' + esc(LOCKED_BIOME[c.ct].note) + '</div></div>';
   if (c.note) body += '<div class="dt-note">' + esc(c.note) + '</div>';
   return detailsShell(esc(c.cn || '宝箱'), chips, body);
 }
@@ -2153,37 +2613,70 @@ function secretDetailsHtml(m) {
 function emberDetailsHtml(m) {
   var M = EMBER_META[m.type];
   var cnt = m.type === 'pale' ? (stats.emberPale || 0) : m.type === 'radiant' ? (stats.emberRadiant || 0) : (stats.emberAstral || 0);
-  var chips = '<span class="chip ember-' + m.type + '">' + esc(M.zh) + '</span><span class="chip">2×2</span><span class="chip">全图 ' + cnt + ' 处</span>';
+  if (!fog.full) cnt = secretMarkers.filter(t => t.kind === 'ember' && t.type === m.type).length;
+  var chips = '<span class="chip ember-' + m.type + '">' + esc(M.zh) + '</span><span class="chip">2×2</span><span class="chip">' + (fog.full ? tr("全图 ", "World total ") : tr("已揭开 ", "Revealed ")) + cnt + ' 处</span>';
   var desc;
   if (m.type === 'pale') desc = '武器强化低段材料：在篝火处用于把武器强化到 +1～+5。进入超级困难模式后爆破专家也会出售。';
   else if (m.type === 'radiant') desc = '武器强化中段材料：用于 +6～+8。世界上限达到 +8 后，爆破专家也会出售。';
   else desc = '武器强化顶级材料：只用于 +9、+10。主要来自卓后（Super Hardmode）Boss 首杀的保底掉落（每次 2 个），世界里的自然放置非常稀少。';
   var note = '游戏内形态：2×2 浮动的余烬（EmberVessel）。模组开档时会把世界里的 2×2 黄/粉/蓝队伍方块转换为余烬，右键拾取后变成「已认领」（不可见）。本存档尚未用新版模组开档，所以这里按原始 2×2 队伍方块定位，均视为未认领。';
-  if (m.type === 'astral') note += ' 右下角调色板/图例区的一块 10×10 蓝色方块和几枚 2×2 队伍方块样本属于地图装饰，已排除。';
+  if (fog.full && m.type === 'astral') note += ' 右下角调色板/图例区的一块 10×10 蓝色方块和几枚 2×2 队伍方块样本属于地图装饰，已排除。';
   var body = coordBlock(Math.round(m.x), Math.round(m.y), 1.1) +
     '<div class="dt-sec"><div class="dt-sec-title">用途（' + esc(M.en) + '）</div><div class="dt-desc">' + esc(desc) + '</div></div>' +
     '<div class="dt-note">' + esc(note) + '</div>';
   return detailsShell(M.zh, chips, body);
 }
-function regionDetailsHtml(r) {
-  var chips = r.en ? '<span class="chip">' + esc(r.en) + '</span>' : '';
-  var body = '';
-  if (r.rect) {
-    var cx = Math.round((r.rect[0] + r.rect[2]) / 2), cy = Math.round((r.rect[1] + r.rect[3]) / 2);
-    body += '<div class="dt-sec"><div class="dt-coord">范围 x ' + r.rect[0] + '–' + r.rect[2] + ' · y ' + r.rect[1] + '–' + r.rect[3] + '</div>' +
-      '<div class="dt-btns"><button class="btn ghost" data-act="focus" data-x="' + cx + '" data-y="' + cy + '" data-zoom="0.62">聚焦区域</button></div></div>';
-  } else {
-    var p = r.pin || r.label;
-    if (p) body += coordBlock(p[0], p[1], 0.9);
-  }
-  if (r.desc) body += '<div class="dt-sec"><div class="dt-sec-title">说明</div><div class="dt-desc">' + esc(r.desc) + '</div></div>';
-  return detailsShell(esc(r.name), chips, body);
+function phaseChip(era){return '<span class="chip era-'+era+'">'+esc(phaseName(era))+'</span>';}
+function coloredZone(r){return '<span class="chip era-'+r.era+'">'+esc(phaseName(r.era))+' · '+(r.estimate?'推测':'可探索')+'</span>';}
+function titledPin(b) {
+  return (b.epithet ? '<span class="byname">' + esc(b.epithet) + '</span>' : '') + esc(displayPin(b));
 }
-function hintDetailsHtml(h) {
-  var chips = '<span class="chip warn">额外提示</span>';
-  return detailsShell(esc(h.title || '提示'), chips,
-    coordBlock(h.x, h.y, 0.9) + (h.text ? '<div class="dt-sec"><div class="dt-desc">' + esc(h.text) + '</div></div>' : ''));
+function linkEncounter(b){
+  return '<button class="linkPin" data-act="entry" data-i="'+BOSS.bosses.indexOf(b)+'">'+badge(b)+phaseChip(b.era)+'<span>'+titledPin(b)+'</span><em>↗</em></button>';
 }
+function linkRegion(r){
+  return '<button class="linkPin" data-act="zone" data-i="'+r.id+'">'+coloredZone(r)+'<span>'+esc(annotated(r,r.name))+'</span><em>↗</em></button>';
+}
+function regionDetailsHtml(r){
+  var chips=coloredZone(r)+'<span class="chip">'+phaseDetails[phaseList.indexOf(r.era)]+'</span>';
+  var body='<div class="dt-sec"><div class="dt-sec-title">探索路线</div><div class="dt-desc">'+esc(r.desc)+'</div>'+
+   '<div class="dt-btns"><button class="btn" data-act="zone" data-i="'+r.id+'">聚焦区域</button><button class="btn ghost" data-act="directory">分区目录</button></div></div>';
+  if(r.again)body+='<div class="returnNote"><b>回访提示</b>'+esc(r.again)+'</div>';
+  var entries=BOSS.bosses.filter(function(b){return isBossEntry(b)&&zoneContains(r,b.x,b.y);});
+  entries.sort(function(a,b){return phaseList.indexOf(a.era)-phaseList.indexOf(b.era);});
+  if(entries.length)body+='<div class="dt-sec"><div class="dt-sec-title">区域内的首领 · 按遭遇阶段</div>'+entries.map(linkEncounter).join('')+'</div>';
+  body+='<div class="dt-note">'+(r.estimate?'未查到明确的开门条件，本区按建议路线标注，可能提早抵达。':'按常规流程初次探索的阶段标注。')+'边界为示意，门锁、机关和传送机以游戏为准。</div>';
+  return detailsShell(esc(annotated(r,r.name)),chips,body);
+}
+function bossDetailsHtml(b){
+  var chips=badge(b)+(b.tiers?'<span class="chip">'+stageText(b)+'</span>':phaseChip(b.era))+'<span class="chip">'+esc(roleName(b))+'</span>';
+  if (!IS_EN && b.star) chips += '<span class="chip provisional">* 新版暂译</span>';
+  if(b.special)chips+='<span class="chip warn">'+esc(b.special)+'</span>';
+  var title=titledPin(b);
+  var body=(!IS_EN&&b.en?'<div class="bossEN">'+esc(b.en)+'</div>':'');
+  if(b.epithet && b.epithetSource)body+='<div class="oldName">称号出自'+esc(b.epithetSource)+'</div>';
+  if(b.note)body+='<div class="dt-sec"><div class="dt-sec-title">'+(b.role==='summon'?'存放位置':'遭遇提示')+'</div><div class="dt-desc">'+esc(b.note)+'</div></div>';
+  body+=coordBlock(Math.round(b.x),Math.round(b.y),.93);
+  var r=regionAt(b.x,b.y,false);
+  if(r)body+='<div class="dt-sec"><div class="dt-sec-title">'+(b.special?'原地图参照位置':'所在区域')+'</div>'+linkRegion(r)+'</div>';
+  var nearby=BOSS.bosses.filter(function(other){return other!==b&&((other.k===b.k&&other.era===b.era)||Math.hypot(other.x-b.x,other.y-b.y)<=20);});
+  if(nearby.length)body+='<div class="dt-sec"><div class="dt-sec-title">重叠标记或其他遭遇点</div>'+nearby.map(linkEncounter).join('')+'</div>';
+  body+=bossDropTableHtml(b,'关键掉落')+fullDropsTableHtml(b.fullDrops,'掉落记录 · 专家与魂模式');
+  if((!b.fullDrops||!b.fullDrops.length)&&b.k==='PrimeGwyn')body+='<div class="dt-note">本图没有原初形态的独立掉落表。普通扎伊尔的奖励请查看西海墓穴标记。</div>';
+  return detailsShell(title,chips,body);
+}
+function bossTip(b){
+  var r=regionAt(b.x,b.y,false),g=IS_EN?'':isBossEntry(b)?'遭遇':'标记',d=bossDropSummary(b);
+  return badge(b)+(b.epithet?'<span class="byname">'+esc(b.epithet)+'</span>':'')+'<b>'+esc(displayPin(b))+'</b>'+
+   '<div class="tt-sub">'+esc(roleName(b))+' · '+stageText(b)+g+' · ('+b.x+', '+b.y+')</div>'+
+   (b.special?'<div class="tt-sub tt-drop">仅限'+esc(b.special)+'</div>':r?'<div class="tt-sub">'+esc(annotated(r,r.name))+' · '+phaseName(r.era)+(r.estimate?'路线推测':'可探索')+'</div>':'')+
+   (d?'<div class="tt-sub tt-drop">'+esc(d)+'</div>':'');
+}
+function regionTip(r){
+  return '<b style="color:'+rgb(r.color)+'">'+phaseName(r.era)+'</b>　<b>'+esc(annotated(r,r.name))+'</b>'+
+   '<div class="tt-sub">'+(r.estimate?'建议阶段 · 推测':'常规路线')+' · '+phaseDetails[phaseList.indexOf(r.era)]+'</div><div class="tt-sub">点击查看通路'+(r.again?'与回访提示':'')+'</div>';
+}
+
 function updateDetails() {
   var el = $('details');
   var sel = state.selected;
@@ -2196,28 +2689,10 @@ function updateDetails() {
   else if (sel.kind === 'secret') html = secretDetailsHtml(sel.ref);
   else if (sel.kind === 'ember') html = emberDetailsHtml(sel.ref);
   else if (sel.kind === 'region') html = regionDetailsHtml(sel.ref);
-  else if (sel.kind === 'hint') html = hintDetailsHtml(sel.ref);
   el.innerHTML = html;
   el.classList.remove('hidden');
   el.scrollTop = 0;
   resize();
-}
-function bossDetailsHtml(b) {
-  var era = eras[b.era] || { zh: b.era };
-  var glyph = b.sh === 'square' ? '▢' : b.sh === 'triangle' ? '△' : b.sh === 'unknown' ? '◌' : '◯';
-  var shapeZh = b.sh === 'square' ? '方形（肉后）' : b.sh === 'triangle' ? '三角形（卓后）' : b.sh === 'unknown' ? '虚线圈（阶段未知）' : '圆形（肉前）';
-  var chips = '<span class="chip era-' + esc(b.era) + '">' + esc(era.zh) + '</span>' +
-    '<span class="chip">' + glyph + ' ' + shapeZh + '</span>' +
-    (b.man ? '<span class="chip warn">手动补充</span>' : '');
-  var bx = Math.round(b.x), by = Math.round(b.y);
-  var body = coordBlock(bx, by, 0.8) +
-    '<div class="dt-sec"><div class="dt-sec-title">事件信息</div><div class="dt-desc">事件 NPC：' + esc(b.k) +
-    '\n圈半径：' + b.r + ' 格' +
-    '\n形状表示阶段：○ 肉前 · □ 肉后 · △ 卓后' + (b.note ? '\n' + b.note : (b.man && b.k === 'OldOneArmy' ? '\n此圈为手动补充：撒旦军团（旧日军团）在事件数据里缺失，按坐标标注为肉前圆形' : (b.man && b.k === 'TorchGod' ? '\n此圈为手动补充：火把神（Torch God），按坐标标注为肉前圆形' : (b.man ? '\n此圈来自 map_overrides.json 的 manual_circles（事件数据里缺失）' : '')))) +
-    '</div></div>' +
-    bossDropTableHtml(b) +
-    fullDropsTableHtml(b.fullDrops);
-  return detailsShell(esc(b.n), chips, body);
 }
 function selectedWorldPos() {
   var sel = state.selected;
@@ -2227,7 +2702,6 @@ function selectedWorldPos() {
   if (sel.kind === 'boss') return { x: sel.ref.x, y: sel.ref.y };
   if (sel.kind === 'dropnote') return (sel.ref.x != null && sel.ref.y != null) ? { x: sel.ref.x, y: sel.ref.y } : null;
   if (sel.kind === 'secret' || sel.kind === 'ember') return { x: sel.ref.x, y: sel.ref.y };
-  if (sel.kind === 'hint') return { x: sel.ref.x, y: sel.ref.y };
   if (sel.kind === 'region') {
     var r = sel.ref;
     if (r.rect) return { x: (r.rect[0] + r.rect[2]) / 2, y: (r.rect[1] + r.rect[3]) / 2 };
@@ -2260,6 +2734,7 @@ function buildFullDropIndex() {
   return idx;
 }
 function fullDropMatchScore(d, ql) {
+  if((d.aliases||[]).some(function(s){return String(s).toLowerCase().indexOf(ql)>=0;}))return 1;
   var nm = (d.name || '').toLowerCase(), en = (d.nameEn || '').toLowerCase();
   var raw = (d.item || '').toLowerCase();
   var internal = raw.indexOf(':') >= 0 ? raw.slice(raw.indexOf(':') + 1) : raw;
@@ -2298,12 +2773,12 @@ function pushFullDrops(rows, ql, allMode) {
   var grp = allMode ? 'Boss 掉落物（完整总表 · 全部）' : 'Boss 掉落物（完整总表）';
   for (var hi = 0; hi < hits.length && added < cap; hi++) {
     var it2 = hits[hi].it, d = it2.d, g = it2.g, o = it2.o;
-    var nm = d.name || d.nameEn || d.item || '';
+    var nm = (IS_EN && d.nameEn) || d.name || d.nameEn || d.item || '';
     var qs = fdQtyShort(d.qty);
     var viaL = FD_VIA[d.via] || d.via || '';
     var catL = FD_CAT[g.cat] || g.cat || '';
     var parts = [];
-    parts.push((g.zh || g.id) + '（' + catL + (viaL ? ' · ' + viaL : '') + (d.bag ? ' · ' + d.bag : '') + '）');
+    parts.push(((IS_EN && g.en) || g.zh || g.id) + '（' + catL + (viaL ? ' · ' + viaL : '') + (d.bag ? ' · ' + d.bag : '') + '）');
     if (d.chance && d.chance !== '100%') parts.push('概率 ' + d.chance);
     if (d.cond) parts.push(d.cond);
     if (o.x != null && o.y != null) parts.push('(' + Math.round(o.x) + ', ' + Math.round(o.y) + ')');
@@ -2319,12 +2794,13 @@ function pushFullDrops(rows, ql, allMode) {
   }
 }
 function doSearch(raw) {
-  var q = raw.trim();
+  var q = raw.trim().replace(/[＊*]$/, '');
   var S = state.search;
   S.q = q; S.active = -1;
   var rows = [];
   if (!q) { S.rows = rows; renderResults(); return; }
-  var ql = q.toLowerCase();
+  var ql = q.toLowerCase().replace(/embers$/, 'ember');
+  var special=specialSearch(ql);if(special){S.rows=special;renderResults();return;}
   var dm = /^(?:boss\s*掉落|boss掉落|掉落|drop)\s*[:：]\s*(.*)$/i.exec(q);
   if (dm) {
     pushFullDrops(rows, dm[1].trim().toLowerCase(), true);
@@ -2403,10 +2879,10 @@ function doSearch(raw) {
       for (var k2 = 0; k2 < es.length; k2++) cnt += c.it[es[k2]][1];
       var starred = !!(c.s && c.s.indexOf(es[0]) >= 0);
       rows.push({
-        group: c.book ? '物品 → 书架水矢' : '物品 → 宝箱', ico: starred ? '★' : '▢',
+        group: '物品 → 宝箱', ico: starred ? '★' : '▢',
         title: itemLabel(sIt.id, cnt),
         sub: sIt.zh + ' · ' + (c.cn || '宝箱') + ' (' + c.x + ', ' + c.y + ')' +
-          (c.book ? ' · 书架水矢 · 等同于宝藏' : ' · 共 ' + list.length + ' 箱') + (c.t ? ' · ★ ' + c.t : ''),
+          ' · 共 ' + list.length + ' 箱' + (c.t ? ' · ★ ' + c.t : ''),
         kind: 'chest', cid: c.id
       });
       itemRowCount++; shownChests++;
@@ -2469,7 +2945,7 @@ function doSearch(raw) {
   var bHits = [];
   for (var bi = 0; bi < (BOSS.bosses || []).length; bi++) {
     var b = BOSS.bosses[bi];
-    var bhay = ((b.n || '') + ' ' + (b.nEn || '') + ' ' + (b.k || '')).toLowerCase();
+    var bhay = ((b.n || '') + ' ' + (b.k || '')).toLowerCase();
     var bfd = b.fullDrops || [];
     for (var bfi = 0; bfi < bfd.length; bfi++) {
       bhay += ' ' + ((bfd[bfi].id || '') + ' ' + (bfd[bfi].zh || '') + ' ' + (bfd[bfi].en || '') + ' ' + (bfd[bfi].aliases || []).join(' ')).toLowerCase();
@@ -2479,29 +2955,15 @@ function doSearch(raw) {
       var bd = bds[bdi];
       bhay += ' ' + ((bd.src || '') + ' ' + (bd.srcEn || '') + ' ' + (bd.item || '') + ' ' + (bd.itemEn || '') + ' ' + (bd.how || '')).toLowerCase();
     }
-    if (bhay.indexOf(ql) >= 0) bHits.push(b);
+    if(nameRank(b,ql)<50||bhay.indexOf(ql)>=0)bHits.push(b);
   }
-  function bossHintScore(b) {
-    var n = ((b.n || '') + ' ' + (b.nEn || '')).toLowerCase();
-    if (n.indexOf(ql) === 0) return 0;
-    if (n.indexOf(ql) >= 0) return 1;
-    var ds2 = b.drops || [];
-    for (var z2 = 0; z2 < ds2.length; z2++) {
-      if ((ds2[z2].item || '').toLowerCase().indexOf(ql) >= 0) return 2;
-    }
-    return 3;
-  }
-  bHits.sort(function (a, b) { return (bossHintScore(a) - bossHintScore(b)) || (a.y - b.y); });
+  bHits.sort(function(a,b){return nameRank(a,ql)-nameRank(b,ql)||Number(!!b.special)-Number(!!a.special)||a.y-b.y;});
+  var pinRows=[];
   for (var bh = 0; bh < bHits.length && bh < 40; bh++) {
-    var bb = bHits[bh];
-    var bsum = bossDropSummary(bb), bsrc = bossDropBriefSources(bb);
-    var subB = ((eras[bb.era] || {}).zh || bb.era) + ' · 半径 ' + bb.r + ' · (' + Math.round(bb.x) + ', ' + Math.round(bb.y) + ')' + (bb.man ? ' · 手动补充' : '');
-    if (bsum) subB += ' · 掉落：' + bsum + (bsrc ? '（' + bsrc + '）' : '');
-    rows.push({
-      group: 'Boss / 精英事件圈', ico: bb.sh === 'square' ? '▢' : bb.sh === 'triangle' ? '△' : bb.sh === 'unknown' ? '◌' : '◯',
-      title: bb.n, sub: subB, kind: 'boss', ref: bb
-    });
+    var bb=bHits[bh];var row=pinSearchRow(bb);
+    if(nameRank(bb,ql)<50)pinRows.push(row);else rows.push(row);
   }
+
   if (BOSS.dropSources) {
     for (var dsi = 0; dsi < BOSS.dropSources.length; dsi++) {
       var ds = BOSS.dropSources[dsi];
@@ -2551,35 +3013,41 @@ function doSearch(raw) {
     if (emberRows.radiant.length) secRows.push(emberRows.radiant.shift());
     if (emberRows.astral.length) secRows.push(emberRows.astral.shift());
   }
-  for (var sr = 0; sr < secRows.length && sr < 24; sr++) {
+  var emberQuery = /^(?:余烬|余火|苍白余烬|辉光余烬|星界余烬|(?:pale |radiant |astral )?embers?)$/i.test(ql);
+  if (emberQuery) { rows = []; pinRows = []; }
+  for (var sr = 0; sr < secRows.length; sr++) {
     var mk2 = secRows[sr];
     var isEm2 = mk2.kind === 'ember';
     rows.push({ group: isEm2 ? '余烬（Ember）' : '隐藏要素', ico: isEm2 ? '✦' : '☠', title: secretTitle(mk2), sub: secretSub(mk2), kind: isEm2 ? 'ember' : 'secret', ref: mk2 });
   }
 
+  if (emberQuery) { S.rows=rows; renderResults(); return; }
+  if (!fog.full && !pinRows.length && lookupKey(q).length >= 2) {
+    var matches = atlas.encounters(spoilers).filter(b => !fog.visible(b.x,b.y) && nameRank(b,q) <= 1);
+    // Hide the new name, coordinates and all loot until the player chooses to uncover it.
+    matches.forEach(function (b, i) {
+      var zone = atlas.ordered.find(r => zoneContains(r,b.x,b.y));
+      if (zone) pinRows.push({
+        kind: 'revealPin', ico: '◇', group: tr('未揭开的区域','Unexplored areas'),
+        title: tr('揭开该标记所在区域','Reveal the matching area') + (matches.length>1 ? ' ' + (i+1) : ''),
+        sub: tr('将显示这一个地区的地图和标记','Show the map and markers for this area only'),
+        zoneId: zone.id, marker: { x: b.x, y: b.y, k: b.k }
+      });
+    });
+  }
+  rows=pinRows.concat(rows);
   if (REG && REG.regions) {
     for (var rgi = 0; rgi < REG.regions.length; rgi++) {
       var rg = REG.regions[rgi];
-      var hay = ((rg.name || '') + ' ' + (rg.en || '') + ' ' + (rg.desc || '')).toLowerCase();
-      if (hay.indexOf(ql) >= 0) rows.push({ group: '区域名', ico: '▭', title: rg.name, sub: (rg.en ? rg.en + ' · ' : '') + (rg.desc || '').slice(0, 40), kind: 'region', ref: rg });
-    }
-  }
-  if (HINTS && HINTS.hints) {
-    for (var hhi = 0; hhi < HINTS.hints.length; hhi++) {
-      var hh = HINTS.hints[hhi];
-      var hay2 = ((hh.title || '') + ' ' + (hh.text || '') + ' ' + T(hh.title || '') + ' ' + T(hh.text || '')).toLowerCase();
-      if (hay2.indexOf(ql) >= 0) rows.push({ group: '额外提示', ico: '!', title: hh.title, sub: (hh.text || '').slice(0, 44), kind: 'hint', ref: hh });
+      var hay=[rg.name,rg.keys,rg.short,rg.desc,rg.again,rg.en].join(' ').toLowerCase();
+      if(hay.indexOf(ql)>=0)rows.push(areaRow(rg));
     }
   }
   if (PL && PL.places) {
     for (var pli2 = 0; pli2 < PL.places.length; pli2++) {
       var pl2 = PL.places[pli2];
-      var hay3 = ((pl2.zh || '') + ' ' + (pl2.en || '')).toLowerCase();
-      if (hay3.indexOf(ql) >= 0) {
-        var plTitle = IS_EN ? (pl2.en || pl2.zh) : pl2.zh;
-        var plSub = (IS_EN ? '' : (pl2.en ? pl2.en + ' · ' : '')) + '(' + pl2.x + ', ' + pl2.y + ')';
-        rows.push({ group: '地名', ico: '文', title: plTitle, sub: plSub, kind: 'place', x: pl2.x, y: pl2.y });
-      }
+      var hay3 = [pl2.zh,pl2.en,(pl2.aliases||[]).join(' ')].join(' ').toLowerCase();
+      if (hay3.indexOf(ql) >= 0) rows.push({ group: '地名', ico: '文', title: annotated(pl2,pl2.zh), sub: (IS_EN ? '' : pl2.en + ' · ') + '(' + pl2.x + ', ' + pl2.y + ')', kind: 'place', x: pl2.x, y: pl2.y });
     }
   }
 
@@ -2589,14 +3057,19 @@ function doSearch(raw) {
 function renderResults() {
   var S = state.search;
   $('searchClear').classList.toggle('hidden', !S.q);
-  if (!S.q) { searchBox.classList.add('hidden'); searchBox.innerHTML = ''; return; }
-  var rows = S.rows || [];
+  if (!S.q) { S.view = []; S.notice = ''; searchBox.classList.add('hidden'); searchBox.innerHTML = ''; return; }
+  var view = buildSearchView(S);
+  S.view = view.rows;
+  S.notice = view.notice || '';
+  var rows = S.view || [];
+  var noticeHtml = S.notice ? '<div class="sr-notice">' + esc(S.notice) + '</div>' : '';
   if (!rows.length) {
     searchBox.classList.remove('hidden');
-    searchBox.innerHTML = '<div class="sr-empty">没有匹配的结果</div>';
+    searchBox.innerHTML = noticeHtml + '<div class="sr-empty">' + (fog.full ? tr('没有匹配的结果','No results') :
+      tr('已揭开的范围内没有结果。可先在地区目录中揭图。','No matches in revealed areas. Open a location in the area list first.')) + '</div>';
     return;
   }
-  var html = '', lastGroup = null;
+  var html = noticeHtml, lastGroup = null;
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     if (r.group !== lastGroup) { html += '<div class="sr-group">' + esc(r.group) + '</div>'; lastGroup = r.group; }
@@ -2613,12 +3086,31 @@ function renderResults() {
 function closeResults() { searchBox.classList.add('hidden'); }
 function clearSearch() {
   searchInput.value = '';
-  state.search.q = ''; state.search.rows = []; state.search.active = -1;
+  state.search.q = ''; state.search.rows = []; state.search.view = []; state.search.notice = ''; state.search.active = -1;
   renderResults();
 }
 function activateEntry(en) {
   closeResults();
   if (!en) return;
+  hideTip();document.body.classList.remove('side-open');
+  if(document.activeElement===searchInput)searchInput.blur();
+  if(['chest','stand','secret','ember'].indexOf(en.kind)>=0){
+    var targetChest=en.kind==='chest'?chestById.get(en.cid):null;
+    var allowMats=targetChest&&isMatView()&&hasMaterialContent(targetChest);
+    if(!isTreasureView()&&!allowMats){VIEW_MODE='treasure';saveViewMode();renderLayerPanel();}
+    if(en.kind==='chest')layers.chests=true;else if(en.kind==='stand')layers.stands=true;
+    else if(en.kind==='secret')layers[en.ref.kind==='soul'?'soul':'hanging']=true;
+    else if(en.kind==='ember'){layers.emberPale=true;layers.emberAstral=true;layers.emberRadiant=true;}
+    syncLayerUI();
+  }
+  if (en.kind === 'revealPin') {
+    setPainting(false);
+    fog.reveal(en.zoneId);
+    refreshMap();
+    var match = BOSS.bosses.find(b => b.x === en.marker.x && b.y === en.marker.y && b.k === en.marker.k);
+    if (match) activateEntry({ kind:'boss', ref:match });
+    return;
+  }
   if (en.kind === 'goto') {
     clearSelection();
     flyTo(en.x, en.y, Math.max(cam.zoom, 0.9), 650);
@@ -2632,6 +3124,9 @@ function activateEntry(en) {
     flyTo(en.ref.x, en.ref.y, Math.max(cam.zoom, 1.05), 650);
   } else if (en.kind === 'boss') {
     if (VIEW_MODE !== 'flow') { VIEW_MODE = 'flow'; saveViewMode(); clearSelection(); renderLayerPanel(); }
+    layers.bosses=true;ensurePhase(en.ref.era);
+    if(!isBossEntry(en.ref))layers.onlyBoss=false;
+    saveLayers();syncLayerUI();
     selectObj('boss', en.ref);
     flyTo(en.ref.x, en.ref.y, Math.max(cam.zoom, 0.8), 650);
   } else if (en.kind === 'dropnote') {
@@ -2642,238 +3137,100 @@ function activateEntry(en) {
     selectObj(en.kind, en.ref);
     flyTo(en.ref.x, en.ref.y, Math.max(cam.zoom, 1.0), 650);
   } else if (en.kind === 'region') {
-    selectObj('region', en.ref);
-    var p = selectedWorldPos();
-    if (p) flyTo(p.x, p.y, Math.max(cam.zoom, 0.62), 650);
-  } else if (en.kind === 'hint') {
-    selectObj('hint', en.ref);
-    flyTo(en.ref.x, en.ref.y, Math.max(cam.zoom, 0.9), 650);
+    openZone(en.ref);
   } else if (en.kind === 'place') {
     if (VIEW_MODE !== 'flow') { VIEW_MODE = 'flow'; saveViewMode(); clearSelection(); renderLayerPanel(); }
-    flyTo(en.x, en.y, Math.max(cam.zoom, 0.5), 650);
+    clearSelection();layers.places=true;syncLayerUI();flyTo(en.x, en.y, Math.max(cam.zoom, 0.5), 650);
   }
 }
 
-// ------------------------------------------------------------------ nearest target from clicked point
-var NEAR_MAX = 16;
-var near = { cat: 'all', filter: '', items: [], total: 0 };
-var NEAR_CATS = [
-  { k: 'all', label: '全部物品（宝箱 / 盔甲架）' },
-  { k: 'weapon', label: '武器' },
-  { k: 'accessory', label: '饰品' },
-  { k: 'armor', label: '护甲' },
-  { k: 'tool', label: '工具' },
-  { k: 'shield', label: '盾牌' },
-  { k: 'boots', label: '靴子' },
-  { k: 'grappling hook', label: '钩爪' },
-  { k: 'potion', label: '药水' },
-  { k: 'food', label: '食物' },
-  { k: 'boss summon', label: 'Boss 召唤物' },
-  { k: 'event summon', label: '事件召唤物' },
-  { k: 'item summon', label: '召唤物' },
-  { k: 'mount summon', label: '坐骑' },
-  { k: 'permanent booster', label: '永久强化' },
-  { k: 'key', label: '钥匙' },
-  { k: 'soul', label: '灵魂' },
-  { k: 'vanity', label: '时装' },
-  { k: 'mat', label: '材料（矿锭 / 宝石 / 水晶碎块）' },
-  { k: 'ember', label: '余烬（苍白 / 辉光 / 星界）' },
-  { k: 'skull', label: '绿色骷髅 / 悬挂骷髅' },
-  { k: 'stand', label: '盔甲架' }
-];
-function nearCatLabel(k) {
-  for (var i = 0; i < NEAR_CATS.length; i++) if (NEAR_CATS[i].k === k) return NEAR_CATS[i].label;
-  return k;
+// ------------------------------------------------------------------ search distance sorting
+function searchOrigin() {
+  if (state.clickPos) return { x: state.clickPos.x, y: state.clickPos.y, from: 'click' };
+  var sp = selectedWorldPos();
+  if (sp) return { x: Math.round(sp.x), y: Math.round(sp.y), from: 'selected' };
+  return null;
 }
-function itemMatchesNear(iid, cat, flt) {
-  var info = itemInfo(iid);
-  if (flt) {
-    var hay = ((info.zh || '') + ' ' + (info.en || '')).toLowerCase();
-    if (hay.indexOf(flt) < 0) return false;
+function searchRowPos(r) {
+  if (!r) return null;
+  if (r.kind === 'chest') {
+    var c = chestById.get(r.cid);
+    return c ? { x: c.x, y: c.y } : null;
   }
-  if (cat === 'all') return true;
-  if (cat === 'mat') return !!info.mat;
-  if (cat === 'ember' || cat === 'skull' || cat === 'stand') return false;
-  if (info.e === cat) return true;
-  var ts = info.t || [];
-  for (var i = 0; i < ts.length; i++) if (ts[i] === cat) return true;
-  return false;
+  if (r.kind === 'stand' || r.kind === 'secret' || r.kind === 'ember' || r.kind === 'boss' || r.kind === 'dropnote') {
+    var o = r.ref;
+    return (o && o.x != null && o.y != null) ? { x: o.x, y: o.y } : null;
+  }
+  if (r.kind === 'goto' || r.kind === 'place') {
+    return (r.x != null && r.y != null) ? { x: r.x, y: r.y } : null;
+  }
+  if (r.kind === 'revealPin') {
+    return r.marker ? { x: r.marker.x, y: r.marker.y } : null;
+  }
+  if (r.kind === 'region') {
+    var g = r.ref;
+    if (!g) return null;
+    var p = g.pin || g.label;
+    if (p) return { x: p[0], y: p[1] };
+    if (g.rect) return { x: (g.rect[0] + g.rect[2]) / 2, y: (g.rect[1] + g.rect[3]) / 2 };
+  }
+  return null;
 }
-function computeNear(pt, cat, flt) {
-  if (!pt) return { items: [], total: 0 };
-  var out = [], total = 0, cx = pt.x, cy = pt.y;
-  function add(kind, ref, x, y, title, sub) {
-    var dx = x - cx, dy = y - cy;
-    out.push({ kind: kind, ref: ref, x: x, y: y, dist: Math.sqrt(dx * dx + dy * dy), title: title, sub: sub });
+function searchDistText(d) {
+  return (d < 100 ? d.toFixed(1) : String(Math.round(d))) + (IS_EN ? ' tiles' : ' 格');
+}
+function buildSearchView(S) {
+  var rows = S.rows || [];
+  if (S.sort !== 'distance') return { rows: rows, notice: '' };
+  var o = searchOrigin();
+  if (!o) {
+    return {
+      rows: rows,
+      notice: tr('尚未设置当前坐标：先在地图上单击一点（或选中一个标记），再按距离排序。',
+        'No current position yet: click a point on the map (or select a marker), then sort by distance.')
+    };
   }
-  var wantItems = cat !== 'ember' && cat !== 'skull' && cat !== 'stand';
-  if (wantItems) {
-    for (var i = 0; i < chests.length; i++) {
-      var c = chests[i], names = [], hit = false;
-      for (var j = 0; j < c.it.length; j++) {
-        var iid = c.it[j][0], cnt = c.it[j][1];
-        if (!itemMatchesNear(iid, cat, flt)) continue;
-        hit = true;
-        var nm = itemLabel(iid, cnt);
-        if (names.indexOf(nm) < 0) names.push(nm);
-      }
-      if (hit) {
-        total++;
-        add('chest', c, c.x, c.y, names.slice(0, 4).join(' / ') + (names.length > 4 ? ' 等 ' + names.length + ' 项' : ''),
-            (c.cn || '宝箱') + ' (' + c.x + ', ' + c.y + ')');
-      }
-    }
-    for (var si = 0; si < stands.length; si++) {
-      var st = stands[si], snames = [], shit = false;
-      for (var k = 0; k < st.it.length; k++) {
-        var sid = st.it[k][0], scnt = st.it[k][1];
-        if (!itemMatchesNear(sid, cat, flt)) continue;
-        shit = true;
-        var snm = itemLabel(sid, scnt);
-        if (snames.indexOf(snm) < 0) snames.push(snm);
-      }
-      if (shit) {
-        total++;
-        add('stand', st, st.x, st.y, snames.join(' / '), st.l + ' · 盔甲架 (' + st.x + ', ' + st.y + ')');
-      }
+  var withPos = [], noPos = [];
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    var pos = r.kind === 'none' ? null : searchRowPos(r);
+    if (!pos) { noPos.push(r); continue; }
+    var dx = pos.x - o.x, dy = pos.y - o.y;
+    var copy = {}, k;
+    for (k in r) copy[k] = r[k];
+    copy._dist = Math.sqrt(dx * dx + dy * dy);
+    withPos.push(copy);
+  }
+  withPos.sort(function (a, b) { return a._dist - b._dist; });
+  var grp = tr('按与当前坐标 (' + o.x + ', ' + o.y + ') 的距离由近到远排序',
+    'Sorted by distance from (' + o.x + ', ' + o.y + ')');
+  var out = [];
+  for (var j = 0; j < withPos.length; j++) {
+    var rw = withPos[j];
+    var oldSub = rw.sub || '';
+    rw.group = grp;
+    rw.sub = IS_EN
+      ? (searchDistText(rw._dist) + ' away' + (oldSub ? ' · ' + oldSub : ''))
+      : ('距 ' + searchDistText(rw._dist) + (oldSub ? ' · ' + oldSub : ''));
+    out.push(rw);
+  }
+  if (noPos.length) {
+    var noteGrp = tr('说明（无坐标，不参与排序）', 'Notes (no position, unsorted)');
+    for (var m = 0; m < noPos.length; m++) {
+      var rn = {}, k2;
+      for (k2 in noPos[m]) rn[k2] = noPos[m][k2];
+      rn.group = noteGrp;
+      out.push(rn);
     }
   }
-  if (cat === 'stand') {
-    for (var st2 = 0; st2 < stands.length; st2++) {
-      var s2 = stands[st2];
-      if (flt && ((s2.l || '') + ' ' + (s2.set || '')).toLowerCase().indexOf(flt) < 0) continue;
-      total++;
-      add('stand', s2, s2.x, s2.y, s2.l, '盔甲架 (' + s2.x + ', ' + s2.y + ')');
-    }
-  }
-  if (cat === 'skull' || cat === 'ember') {
-    for (var mk = 0; mk < secretMarkers.length; mk++) {
-      var m = secretMarkers[mk];
-      if (cat === 'ember' && m.kind !== 'ember') continue;
-      if (cat === 'skull' && m.kind !== 'soul' && m.kind !== 'hang') continue;
-      var ttl = secretTitle(m), sb = secretSub(m);
-      if (flt && (ttl + ' ' + sb).toLowerCase().indexOf(flt) < 0) continue;
-      total++;
-      if (m.kind === 'ember') add('ember', m, m.x, m.y, ttl, sb);
-      else add('secret', m, m.x, m.y, ttl, sb);
-    }
-  }
-  out.sort(function (a, b) { return a.dist - b.dist; });
-  return { items: out.slice(0, NEAR_MAX), total: total };
+  return { rows: out, notice: '' };
 }
-function nearDistText(d) {
-  return (d < 100 ? d.toFixed(1) : String(Math.round(d))) + ' 格';
-}
-function renderNear() {
-  var pt = state.clickPos;
-  var ptEl = $('nearPoint');
-  if (ptEl) {
-    ptEl.innerHTML = pt
-      ? '起点 <b>(' + pt.x + ', ' + pt.y + ')</b> <span class="near-tip">单击地图改点 · Esc 清除</span>'
-      : '<span class="near-tip">在地图上单击一点作为起点</span>';
-  }
-  var listEl = $('nearList');
-  if (!listEl) return;
-  if (!pt) {
-    listEl.innerHTML = '<div class="near-empty">先在地图上单击一个点，再选择类别。</div>';
-    return;
-  }
-  var html = '';
-  if (!near.items.length) {
-    html = '<div class="near-empty">附近没有符合「' + esc(nearCatLabel(near.cat)) + (near.filter ? ' · ' + esc(near.filter) : '') + '」的目标。</div>';
-  } else {
-    html = '<div class="near-sum">类别：' + esc(nearCatLabel(near.cat)) + (near.filter ? ' · 含「' + esc(near.filter) + '」' : '') +
-      ' · 共 ' + near.total + ' 处，显示最近 ' + near.items.length + ' 处</div>';
-    for (var i = 0; i < near.items.length; i++) {
-      var itn = near.items[i];
-      var ico = itn.kind === 'chest' ? '▣' : itn.kind === 'stand' ? '⛨' : itn.kind === 'ember' ? '✦' : '☠';
-      html += '<div class="near-item" data-idx="' + i + '" title="点击定位并选中">' +
-        '<span class="near-ico">' + ico + '</span><div class="near-main">' +
-        '<div class="near-title">' + esc(itn.title) + '</div>' +
-        '<div class="near-sub">' + esc(itn.sub) + ' · <b>' + nearDistText(itn.dist) + '</b></div>' +
-        '</div></div>';
-    }
-  }
-  listEl.innerHTML = html;
-}
-function updateNear() {
-  if (!state.clickPos) {
-    near.items = []; near.total = 0;
-    renderNear();
-    return;
-  }
-  var res = computeNear(state.clickPos, near.cat, near.filter);
-  near.items = res.items; near.total = res.total;
-  renderNear();
-  dirty = true; ensureFrame();
-}
-function nearActivate(idx) {
-  var t = near.items[idx];
-  if (!t) return;
-  if (t.kind === 'chest') activateEntry({ kind: 'chest', cid: t.ref.id });
-  else if (t.kind === 'stand') activateEntry({ kind: 'stand', ref: t.ref });
-  else activateEntry({ kind: t.kind, ref: t.ref });
-}
-function initNearUI() {
-  var sel = $('nearCat');
-  if (!sel) return;
-  var html = '';
-  for (var i = 0; i < NEAR_CATS.length; i++) {
-    html += '<option value="' + esc(NEAR_CATS[i].k) + '"' + (NEAR_CATS[i].k === near.cat ? ' selected' : '') + '>' + esc(NEAR_CATS[i].label) + '</option>';
-  }
-  sel.innerHTML = html;
-  sel.value = near.cat;
-  sel.addEventListener('change', function () { near.cat = sel.value; updateNear(); });
-  var flt = $('nearFilter');
-  if (flt) {
-    flt.addEventListener('input', function () {
-      clearTimeout(flt._t);
-      flt._t = setTimeout(function () { near.filter = flt.value.trim().toLowerCase(); updateNear(); }, 120);
-    });
-  }
-  var tg = $('nearToggle');
-  if (tg) {
-    tg.addEventListener('click', function () {
-      var p = $('nearPanel');
-      if (!p) return;
-      p.classList.toggle('collapsed');
-      tg.textContent = p.classList.contains('collapsed') ? '▸' : '▾';
-    });
-  }
-  var listEl = $('nearList');
-  if (listEl) {
-    listEl.addEventListener('click', function (e) {
-      var row = e.target.closest('.near-item');
-      if (row) nearActivate(+row.dataset.idx);
-    });
-  }
-  renderNear();
-}
-function drawNearLine() {
-  if (EXPORT_ACTIVE || !state.clickPos || !near.items.length) return;
-  var t = near.items[0];
-  var z = cam.zoom, ox = viewW / 2 - cam.x * z, oy = viewH / 2 - cam.y * z;
-  var x1 = state.clickPos.x * z + ox, y1 = state.clickPos.y * z + oy;
-  var x2 = t.x * z + ox, y2 = t.y * z + oy;
-  ctx.save();
-  ctx.setLineDash([6, 5]);
-  ctx.strokeStyle = 'rgba(255,207,102,.95)';
-  ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.beginPath(); ctx.arc(x2, y2, Math.max(9, 5 + 3 * z), 0, Math.PI * 2); ctx.stroke();
-  var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-  var txt = '最近 ' + nearDistText(t.dist);
-  ctx.font = '700 11px ' + FONT;
-  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  var tw = ctx.measureText(txt).width;
-  var bx = clamp(mx + 6, 4, Math.max(4, viewW - tw - 14));
-  var by = clamp(my - 22, 4, Math.max(4, viewH - 24));
-  roundRectPath(ctx, bx, by, tw + 12, 19, 5);
-  ctx.fillStyle = 'rgba(8,11,17,.92)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(255,207,102,.55)'; ctx.lineWidth = 1; ctx.stroke();
-  ctx.fillStyle = '#ffe3a6'; ctx.fillText(txt, bx + 6, by + 3);
-  ctx.restore();
+function updateSearchSortUI() {
+  var btn = $('searchSort');
+  if (!btn) return;
+  var on = state.search.sort === 'distance';
+  btn.setAttribute('aria-pressed', String(on));
+  btn.classList.toggle('active', on);
 }
 
 // ------------------------------------------------------------------ minimap
@@ -2896,10 +3253,13 @@ function drawMinimap() {
   mctx.clearRect(0, 0, mini._w, mini._h);
   mctx.fillStyle = '#0a0d12'; mctx.fillRect(0, 0, mini._w, mini._h);
   if (basemap.complete && basemap.naturalWidth) {
+    mctx.save();
+    fog.clip(mctx, T.ox, T.oy, T.s);
     mctx.imageSmoothingEnabled = true;
     mctx.drawImage(basemap, T.ox, T.oy, T.dw, T.dh);
     mctx.fillStyle = 'rgba(0,0,0,.2)';
     mctx.fillRect(T.ox, T.oy, T.dw, T.dh);
+    mctx.restore();
   }
   var vw = viewW / cam.zoom, vh = viewH / cam.zoom;
   var rx = T.ox + (cam.x - vw / 2) * T.s, ry = T.oy + (cam.y - vh / 2) * T.s;
@@ -2957,6 +3317,9 @@ function bindEvents() {
     if (!btn) return;
     var act = btn.dataset.act;
     if (act === 'close') { clearSelection(); }
+    else if(act==='entry'){activateEntry({kind:'boss',ref:BOSS.bosses[+btn.dataset.i]});}
+    else if(act==='zone'){openZone(regions[+btn.dataset.i]);}
+    else if(act==='directory'){$('zoneDirectory').showModal();}
     else if (act === 'copy') { copyText('(' + btn.dataset.x + ', ' + btn.dataset.y + ')'); }
     else if (act === 'focus') {
       var fx = +btn.dataset.x, fy = +btn.dataset.y, fz = +btn.dataset.zoom || 1;
@@ -2966,6 +3329,7 @@ function bindEvents() {
 
   $('layersToggle').addEventListener('click', function () {
     var p = $('layers'); p.classList.toggle('collapsed');
+    this.setAttribute('aria-expanded',String(!p.classList.contains('collapsed')));
     $('layersToggle').textContent = p.classList.contains('collapsed') ? '▸' : '▾';
     dirty = true; ensureFrame();
   });
@@ -2983,7 +3347,7 @@ function bindEvents() {
   $('sideMask').addEventListener('click', function () { setSide(false); });
   $('sideClose').addEventListener('click', function () { setSide(false); });
 
-  initNearUI();
+  bindAtlas();bindExploration();updateSearchSortUI();
 
   mini.addEventListener('pointerdown', function (e) {
     miniDrag = true;
@@ -3003,14 +3367,25 @@ function bindEvents() {
     else searchBox.classList.add('hidden');
   });
   $('searchClear').addEventListener('click', function () { clearSearch(); searchInput.focus(); });
+  $('searchSort').addEventListener('click', function () {
+    state.search.sort = state.search.sort === 'distance' ? 'relevance' : 'distance';
+    state.search.active = -1;
+    try { localStorage.setItem(SEARCH_SORT_KEY, state.search.sort); } catch (e) {}
+    updateSearchSortUI();
+    if (state.search.q) renderResults();
+    if (state.search.sort === 'distance' && !searchOrigin()) {
+      toast(tr('先在地图上单击一点（或选中一个标记）设置当前坐标，再按距离排序。',
+        'Click a point on the map (or select a marker) to set the current position first.'), 3600);
+    }
+  });
   searchBox.addEventListener('click', function (e) {
     var item = e.target.closest('.sr-item');
     if (!item) return;
     var idx = +item.dataset.idx;
-    activateEntry(state.search.rows[idx]);
+    activateEntry((state.search.view || state.search.rows || [])[idx]);
   });
   searchInput.addEventListener('keydown', function (e) {
-    var rows = state.search.rows || [];
+    var rows = state.search.view || state.search.rows || [];
     if (e.key === 'ArrowDown') {
       if (rows.length) { state.search.active = (state.search.active + 1) % rows.length; renderResults(); }
       e.preventDefault();
@@ -3018,6 +3393,8 @@ function bindEvents() {
       if (rows.length) { state.search.active = (state.search.active - 1 + rows.length) % rows.length; renderResults(); }
       e.preventDefault();
     } else if (e.key === 'Enter') {
+      if(e.isComposing)return;
+      if(state.search.q!==searchInput.value.trim()){clearTimeout(searchInput._t);doSearch(searchInput.value);rows=state.search.view||state.search.rows||[];}
       var idx = state.search.active >= 0 ? state.search.active : 0;
       if (rows[idx]) activateEntry(rows[idx]);
       e.preventDefault();
@@ -3047,7 +3424,9 @@ function bindEvents() {
     };
   }
   canvas.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    // While painting, the middle mouse button pans without changing the fog.
+    if (e.pointerType === 'mouse' && e.button !== 0 && !(painting && e.button === 1)) return;
+    if (painting && e.button === 1) e.preventDefault();
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ptrs.size === 2) {
       var pm = pinchInfo();
@@ -3057,7 +3436,7 @@ function bindEvents() {
       return;
     }
     if (ptrs.size > 2) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, camX: cam.x, camY: cam.y, moved: false };
+    drag = { id: e.pointerId, btn: e.button, x: e.clientX, y: e.clientY, camX: cam.x, camY: cam.y, moved: false };
     fly = null;
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   });
@@ -3101,10 +3480,11 @@ function bindEvents() {
       return;
     }
     if (!drag || drag.id !== e.pointerId) return;
-    var moved = drag.moved;
+    var moved = drag.moved, dragBtn = drag.btn;
     drag = null;
     canvas.classList.remove('dragging');
     try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (!moved && dragBtn !== 0) return;
     if (!moved) {
       var p = eventPos(e);
       var w = worldAt(p.x, p.y);
@@ -3112,7 +3492,8 @@ function bindEvents() {
       updateCoords(p.x, p.y);
       var hit = hitAt(p.x, p.y);
       if (hit) selectHit(hit); else clearSelection();
-      updateNear();
+      if(hit&&hit.kind==='region'&&cam.zoom<.25)openZone(hit.ref);
+      if(hit&&hit.kind==='boss'&&cam.zoom<.34)flyTo(hit.ref.x,hit.ref.y,.8,450);
       dirty = true; ensureFrame();
     } else {
       scheduleHash();
@@ -3126,6 +3507,8 @@ function bindEvents() {
   canvas.addEventListener('pointerleave', function () {
     if (!drag) { pointer.x = -1; pointer.y = -1; hideTip(); }
   });
+  canvas.addEventListener('mousedown', function (e) { if (painting && e.button === 1) e.preventDefault(); });
+  canvas.addEventListener('contextmenu', function (e) { if (painting) e.preventDefault(); });
   canvas.addEventListener('wheel', function (e) {
     e.preventDefault();
     var dy = e.deltaY;
@@ -3143,6 +3526,7 @@ function bindEvents() {
   });
 
   window.addEventListener('keydown', function (e) {
+    if($('zoneDirectory').open)return;
     var tgt = e.target;
     if (tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -3153,8 +3537,8 @@ function bindEvents() {
       searchInput.focus(); searchInput.select(); e.preventDefault();
     } else if (e.key === 'Escape') {
       if (!searchBox.classList.contains('hidden')) { closeResults(); }
-      else if (state.selected) { clearSelection(); state.clickPos = null; updateNear(); dirty = true; ensureFrame(); }
-      else if (state.clickPos) { state.clickPos = null; updateNear(); dirty = true; ensureFrame(); }
+      else if (state.selected) { clearSelection(); state.clickPos = null; dirty = true; ensureFrame(); }
+      else if (state.clickPos) { state.clickPos = null; dirty = true; ensureFrame(); }
     } else if (e.key === '+' || e.key === '=') {
       zoomCenter(1.35); e.preventDefault();
     } else if (e.key === '-' || e.key === '_') {
@@ -3178,16 +3562,25 @@ function bindEvents() {
   }
 }
 
+function syncStageToolsBottom() {
+  var tools = $('stageTools');
+  if (!tools || !stageEl) return;
+  var sr = stageEl.getBoundingClientRect(), tr = tools.getBoundingClientRect();
+  if (!tr.height) return;
+  stageEl.style.setProperty('--tools-bottom', Math.max(0, Math.round(tr.bottom - sr.top)) + 'px');
+}
 function resize() {
+  syncStageToolsBottom();
   var nw = Math.max(50, stageEl.clientWidth || window.innerWidth);
   var nh = Math.max(50, stageEl.clientHeight || window.innerHeight);
   if (nw === viewW && nh === viewH && canvas.width === Math.round(nw * dpr)) return;
+  var wasFit=Math.abs(cam.zoom-minZoom)<.0002;
   viewW = nw;
   viewH = nh;
   canvas.width = Math.round(viewW * dpr);
   canvas.height = Math.round(viewH * dpr);
   minZoom = Math.min(viewW / WIDTH, viewH / HEIGHT);
-  if (cam.zoom < minZoom) cam.zoom = minZoom;
+  if (cam.zoom < minZoom||wasFit) cam.zoom = minZoom;
   clampCam();
   sizeMini();
   dirty = true; ensureFrame();
@@ -3197,10 +3590,11 @@ function applyHashOrFit() {
   var h = location.hash || '';
   var params = new URLSearchParams(h.charAt(0) === '#' ? h.slice(1) : h);
   var hx = parseFloat(params.get('x')), hy = parseFloat(params.get('y')), hz = parseFloat(params.get('z'));
-  if (isFinite(hx) && isFinite(hy) && isFinite(hz)) {
+  if (isFinite(hx) && isFinite(hy) && isFinite(hz) && (fog.visible(hx, hy) || fog.empty)) {
     cam.x = hx; cam.y = hy; cam.zoom = clamp(hz, minZoom, maxZoom);
     clampCam();
   } else {
+    if (!fog.full && fog.count) { focusArea(fog.last, false); return; }
     cam.x = WIDTH / 2; cam.y = HEIGHT / 2; cam.zoom = minZoom;
     clampCam();
   }
@@ -3209,8 +3603,8 @@ function applyHashOrFit() {
 // ------------------------------------------------------------------ full-map PNG export
 // Renders the entire world (WIDTH x HEIGHT, 1 px per tile) offscreen through the normal
 // draw() pipeline and downloads it as PNG.
-//   kind = 'flow'     : flow view, every flow layer except 额外提示 (hints)
-//   kind = 'flowtele' : flow view + teleporter view combined (hints excluded)
+//   kind = 'flow'     : flow view (bosses, other encounters, places and teleporters)
+//   kind = 'flowtele' : flow view + teleporter view combined
 //   kind = 'combo'    : treasure view content + material labels combined
 function stampNow() {
   var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -3230,15 +3624,14 @@ function renderExportCanvas(kind) {
   try {
     if (kind === 'flow' || kind === 'flowtele') {
       VIEW_MODE = 'flow';
-      layers.regions = false; layers.hints = false;
       layers.bosses = true; layers.eraPre = true; layers.eraHm = true; layers.eraShm = true;
-      layers.places = true;
+      layers.places = sLayers.places;
     } else {
       VIEW_MODE = 'treasure';
       layers.stars = true; layers.chests = true; layers.chestHi = true; layers.stands = true;
       layers.soul = true; layers.hanging = true;
       layers.emberPale = true; layers.emberRadiant = true; layers.emberAstral = true;
-      layers.bosses = false; layers.places = false; layers.regions = false; layers.hints = false;
+      layers.bosses = false; layers.places = false; layers.regions = false;
     }
     state.selected = null; state.clickPos = null;
     ctx = octx;
@@ -3260,7 +3653,7 @@ function renderExportCanvas(kind) {
     if (window.console && console.error) console.error('export failed:', err);
   } finally {
     ctx = sCtx; cam = sCam; viewW = sViewW; viewH = sViewH; dpr = sDpr;
-    VIEW_MODE = sMode; layers = sLayers;
+    VIEW_MODE = sMode; Object.assign(layers,sLayers);
     state.selected = sSel; state.clickPos = sClick;
     EXPORT_ACTIVE = false; EXPORT_KIND = null;
     placed = []; hits = []; placeDrawn = 0; dirty = true; ensureFrame();
@@ -3324,7 +3717,8 @@ function exportMapPng(kind) {
       var secs = ((Date.now() - tStart) / 1000).toFixed(1) + ' 秒';
       var hits = summary && summary.hits || {};
       var parts = [];
-      if (hits['boss:circle']) parts.push('Boss 圈 ' + hits['boss:circle'] + ' 个');
+      if (hits['boss:circle']) parts.push('遭遇标记 ' + hits['boss:circle'] + ' 处');
+      if(hits['region:rect'])parts.push('分区标签 '+hits['region:rect']+' 处');
       if (summary && summary.placeLabels) parts.push('地名 ' + summary.placeLabels + ' 处');
       if (kind === 'flowtele') parts.push('传送机对 ' + ((RT && RT.pairs) ? RT.pairs.length : 0) + ' 组');
       if (hits['chest:circle']) parts.push('宝箱 ' + hits['chest:circle'] + ' 个（文字标注 ' + (hits['chest:rect'] || 0) + ' 处）');
@@ -3378,13 +3772,13 @@ function exportMapPng(kind) {
 // ------------------------------------------------------------------ debug handle (read state for local verification)
 window.__guide = {
   cam: cam, state: state, layers: layers,
-  near: near, computeNear: computeNear, updateNear: updateNear,
-  setNearCat: function (k) { near.cat = k; var s = $('nearCat'); if (s) s.value = k; updateNear(); },
-  setNearFilter: function (f) { near.filter = String(f || '').toLowerCase(); var el = $('nearFilter'); if (el) el.value = f || ''; updateNear(); },
   getCurrentVer: function () { return CURRENT_VER; },
   getVariants: function () { return Object.keys(VARIANT_MAP); },
   getLang: function () { return LANG; },
   T: T,
+  getExploration: function () { return { full: fog.full, count: fog.count, painted: fog.painted, spoilers: spoilers, pairs: RT.pairs.length, bosses: BOSS.bosses.length }; },
+  isRevealed: function (x, y) { return fog.visible(x, y); },
+  getImportedMap: function () { return fog.importedMap; },
   flyTo: flyTo, zoomAt: zoomAt, fitAll: fitAll,
   getHits: function () { return hits; },
   basemapReady: function () { return !!(basemap.complete && basemap.naturalWidth); },
@@ -3472,11 +3866,29 @@ function setupLangUI() {
   });
 }
 
+function localizeCompactPhaseButtons() {
+  if (!IS_EN) return;
+  var labels = { all: ['All', 'All'], PreHardmode: ['Pre', 'Pre-Hardmode'], Hardmode: ['Hard', 'Hardmode'], SuperHardmode: ['Super', 'Super Hardmode'] };
+  document.querySelectorAll('#phaseBtns [data-phase]').forEach(function (b) {
+    var pair = labels[b.dataset.phase];
+    if (!pair) return;
+    for (var n = b.childNodes.length - 1; n >= 0; n--) {
+      if (b.childNodes[n].nodeType === 3 && b.childNodes[n].nodeValue.trim()) {
+        b.childNodes[n].nodeValue = pair[0];
+        break;
+      }
+    }
+    b.setAttribute('aria-label', pair[1]);
+  });
+}
+
 // ------------------------------------------------------------------ init
+refreshVisibleData();
 translateStaticDom();
+localizeCompactPhaseButtons();
 setupLangUI();
-$('worldTitle').textContent = W.title || 'The Story of Red Cloud 1.7.11';
-$('worldSub').textContent = (W.subtitle || '离线攻略地图') + (W.built ? ' · 构建 ' + W.built : '');
+$('worldTitle').textContent = tr('红云物语', 'The Story of Red Cloud');
+$('worldSub').textContent = tr('测试版攻略地图', 'Adventure guide') + '  ·  ' + CURRENT_VER;
 document.title = T((W.title || 'The Story of Red Cloud') + ' · 攻略地图');
 setupVersionUI();
 sizeMini();
@@ -3484,6 +3896,8 @@ buildLayerPanel();
 bindEvents();
 resize();
 applyHashOrFit();
+if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+if (!fog.full) showSpoilerHint();
 dirty = true;
 ensureFrame();
 

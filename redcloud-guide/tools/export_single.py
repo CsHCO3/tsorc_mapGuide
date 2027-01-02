@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build one self-contained offline HTML (no folder, no server, no network).
 
-Inlines css/style.css, every data/*.js, js/app.js, and embeds every basemap
+Inlines css/style.css, every data/*.js, js/*.js, and embeds every basemap
 (lossless WebP transcoded from assets/*.png) as a data URI.
 Output: export/redcloud-guide-single.html
 """
@@ -37,6 +37,12 @@ def webp_data_uri(name):
 
 html = rd(os.path.join(ROOT, 'index.html'))
 css = rd(os.path.join(ROOT, 'css', 'style.css'))
+
+# Embed the brand logo used in the header as a data URI.
+with open(os.path.join(ROOT, 'assets', 'tsorc_simple_logo.png'), 'rb') as f:
+    logo_b64 = base64.b64encode(f.read()).decode('ascii')
+html = html.replace('src="assets/tsorc_simple_logo.png"',
+                    'src="data:image/png;base64,' + logo_b64 + '"')
 html = html.replace('<link rel="stylesheet" href="css/style.css">',
                     '<style>\n' + safe_style(css) + '\n</style>')
 
@@ -49,7 +55,7 @@ def repl_world(m):
 html, n = re.subn(r'<script src="data/world\.js"></script>', lambda m: repl_world(m), html)
 assert n == 1, n
 
-for name in ['items', 'chests', 'stands', 'secrets', 'bosses', 'regions', 'hints', 'routes', 'places', 'i18n']:
+for name in ['items', 'chests', 'stands', 'secrets', 'bosses', 'regions', 'routes', 'places', 'i18n', 'atlas']:
     src = '<script src="data/%s.js"></script>' % name
     js = rd(os.path.join(ROOT, 'data', name + '.js'))
     html = html.replace(src, '<script>\n' + safe_script(js) + '\n</script>')
@@ -64,9 +70,10 @@ def repl_variant(m):
     return '<script>\n' + safe_script(js) + '\n</script>'
 html, n_var = re.subn(r'<script src="data/(version-[^"]+\.js)"></script>', repl_variant, html)
 
-app = rd(os.path.join(ROOT, 'js', 'app.js'))
-html = html.replace('<script src="js/app.js"></script>', '<script>\n' + safe_script(app) + '\n</script>')
-assert 'src="' not in html and "href=\"css" not in html, 'left an external reference'
+for name in ['exploration', 'app']:
+    app = rd(os.path.join(ROOT, 'js', name + '.js'))
+    html = html.replace('<script src="js/%s.js"></script>' % name, '<script>\n' + safe_script(app) + '\n</script>')
+assert not re.search(r'src="(?!data:)', html) and "href=\"css" not in html, 'left an external reference'
 
 os.makedirs(OUT_DIR, exist_ok=True)
 with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
