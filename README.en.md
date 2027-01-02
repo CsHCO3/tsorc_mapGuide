@@ -16,12 +16,12 @@ to obtain the active mod list (override with `REDCLOUD_GAME_ROOT`); save files a
 ## Features
 
 - **Offline single page, zero dependencies**: open `redcloud-guide/index.html` or the single-file build `redcloud-guide/export/redcloud-guide-single.html` directly (works over `file://`, no server and no network needed).
-- **Exploration progress (spoiler-safe)**: a first visit shows only the starting village. Reveal the map area by area from the 51 hand-drawn regions in the sidebar, or use the paint-to-reveal / reveal-all / hide-all / go-to-spawn buttons at the map's top right (next to the phase filter bar); you can also import explored areas from a Terraria / tModLoader `.map` file (this overwrites the browser progress and asks for confirmation first; the file picker starts in Documents, and percentages count only the accessible area excluding the 40-tile outer border). Progress is saved in the browser cache. Search, hit-testing, the minimap and exports only include revealed areas by default. Use "Reveal all" for a temporary full preview; search results can be sorted by distance from the current position. See [exploration notes](doc/EXPLORATION.md).
+- **Exploration progress (spoiler-safe)**: a first visit shows only the starting village. Reveal the map area by area from the 51 hand-drawn regions in the sidebar, or use the paint-to-reveal / reveal-all / hide-all / go-to-spawn buttons at the map's top right (next to the phase filter bar); you can also import explored areas from a Terraria / tModLoader `.map` file (this overwrites the browser progress and asks for confirmation first; the file picker starts in Documents, and percentages count only the accessible area excluding the 40-tile outer border). Progress is saved in the browser cache. Search, hit-testing, the minimap and exports only include revealed areas by default. Use "Reveal all" for a temporary full preview; search results can be sorted by distance from the current position. In the List dialog, "Areas" and "Place names" start off; clicking All / Pre / Hard / Super at the top turns on the matching area filter, and clicking the same button again cancels it (same as hiding Areas). See [exploration notes](doc/EXPLORATION.md).
 - **Four views** (switch on the left):
-  - **Treasure view**: ★ key treasures, all chests (shadow chests / locked golden chests get special markers), highlight-all-chests toggle, 35 armor stands, secrets (14 soul skulls / 8 hanging skulls / 71 embers) and material markers.
-  - **Materials only view**: ores and bars, regular gems, crystal shards, souls.
-  - **Teleporters view**: 89 teleporters in 45 pairs, circled and linked according to the wires connecting them.
-  - **Combat view**: 85 boss / elite event circles (circles = pre-hardmode, squares = hardmode, triangles = super hardmode, dashed = unknown), full boss drops and 66 translucent region-name watermarks (auto-avoid overlap; opacity, geography layers and the map key live in the List dialog).
+  - **Treasure**: ★ key treasures, all chests (shadow chests / locked golden chests get special markers), highlight-all-chests toggle, 35 armor stands, secrets (14 soul skulls / 8 hanging skulls / 71 embers) and material markers.
+  - **Materials**: ores and bars, regular gems, crystal shards, souls.
+  - **Teleporters**: 89 teleporters in 45 pairs, circled and linked according to the wires connecting them.
+  - **Combat**: 85 boss / elite event circles (circles = pre-hardmode, squares = hardmode, triangles = super hardmode, dashed = unknown), full boss drops and 66 translucent region-name watermarks (auto-avoid overlap; encounters at or beyond the viewport edge are not labelled, so text never piles up there).
 - **Search and locate from the top bar**: search items (Chinese / English / internal names), bosses, drops (`掉落:` prefix), place names and coordinates; the "By distance" button sorts results by distance from the current position (a clicked map point or the selected marker); clicking a result jumps to it and opens the detail panel. Also supports click-to-pick on the map, minimap, zoom bar and keyboard shortcuts (`/` search, `Esc` close, `+`/`-` zoom, `0` reset, arrow keys pan).
 - **Detail panel**: every item inside a chest is listed in full (treasure and materials merged, nothing folded away); boss details include the treasure bag, drop list, conditions, chances and source references.
 - **Chinese / English**: one-click `EN/ZH` switch in the top bar (also `?lang=en` in the URL); missing translations fall back to English.
@@ -30,17 +30,13 @@ to obtain the active mod list (override with `REDCLOUD_GAME_ROOT`); save files a
 
 ## Screenshots
 
-![Treasure view (Chinese)](doc/images/overview-treasure.webp)
+![Treasure view (English UI)](doc/images/overview-treasure.png)
 
-*Treasure view: ★ key treasures, set / weapon / accessory labels, armor stands, secrets and embers.*
+*Treasure view (English UI): ★ key treasures, chests, armor stands, secrets and ember labels, with exploration progress and layers on the left.*
 
-![Combat view (Chinese)](doc/images/overview-flow.webp)
+![Combat view (English UI)](doc/images/overview-combat.png)
 
-*Combat view: boss / elite event circles with drops and region-name watermarks; the List dialog holds the watermark opacity and map key.*
-
-![English UI (treasure view)](doc/images/overview-english.webp)
-
-*English interface via the `EN/ZH` switch; item and boss names are shown in English.*
+*Combat view (English UI): boss / elite event circles with drop summaries and region-name watermarks; the List dialog holds the geography layers, areas and watermark opacity.*
 
 ## Directory Layout
 

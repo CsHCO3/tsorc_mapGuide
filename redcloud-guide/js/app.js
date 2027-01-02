@@ -327,15 +327,16 @@ var DEFAULT_LAYERS = {
   stars: true, chests: true, chestHi: true, stands: true,
   bosses: true, eraPre: true, eraHm: true, eraShm: true,
   soul: true, hanging: true, emberPale: true, emberRadiant: true, emberAstral: true,
-  regions: true, places: true, onlyBoss: false, zoneFill: false
+  regions: false, places: false, onlyBoss: false, zoneFill: false
 };
+var LAYERS_KEY = 'redcloud-guide-layers-v3';
 var layers = Object.assign({}, DEFAULT_LAYERS);
 try {
-  var saved = JSON.parse(localStorage.getItem('redcloud-guide-layers-v2') || 'null');
+  var saved = JSON.parse(localStorage.getItem(LAYERS_KEY) || 'null');
   if (saved) layers = Object.assign(layers, saved);
 } catch (e) {}
 function saveLayers() {
-  try { localStorage.setItem('redcloud-guide-layers-v2', JSON.stringify(layers)); } catch (e) {}
+  try { localStorage.setItem(LAYERS_KEY, JSON.stringify(layers)); } catch (e) {}
 }
 // Place-name watermark opacity (0.15-0.95), default raised from the old fixed 0.40.
 var PLACE_ALPHA_MIN = 0.15, PLACE_ALPHA_MAX = 0.95, PLACE_ALPHA_DEFAULT = 0.62;
@@ -781,19 +782,27 @@ function roleName(b){return roleNames[b.role]||'遭遇';}
 function isBossEntry(b){return b.role==='boss'||b.role==='field';}
 function pinVisible(b){return layers.bosses&&(eraEnabled(b.era)||(b.tiers&&layers.eraHm))&&(!layers.onlyBoss||isBossEntry(b));}
 function zoneVisible(r){return fog.has(r.id)&&layers.regions&&(filterPhase==='all'||r.era===filterPhase);}
+function regionRings(r){return (r.enclaves&&r.enclaves.length)?[r.poly].concat(r.enclaves):[r.poly];}
 function zonePath(r,z,ox,oy){
   ctx.beginPath();
-  for(var i=0;i<r.poly.length;i++){var p=r.poly[i],x=p[0]*z+ox,y=p[1]*z+oy;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
-  ctx.closePath();
+  regionRings(r).forEach(function(ring){
+    for(var i=0;i<ring.length;i++){var p=ring[i],x=p[0]*z+ox,y=p[1]*z+oy;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
+    ctx.closePath();
+  });
 }
-function zoneContains(r,x,y){
-  if(x<r.rect[0]||x>r.rect[2]||y<r.rect[1]||y>r.rect[3])return false;
+function ringContains(poly,x,y){
   var on=false;
-  for(var i=0,j=r.poly.length-1;i<r.poly.length;j=i++){
-    var p=r.poly[i],q=r.poly[j];
+  for(var i=0,j=poly.length-1;i<poly.length;j=i++){
+    var p=poly[i],q=poly[j];
     if((p[1]>y)!==(q[1]>y)&&x<(q[0]-p[0])*(y-p[1])/(q[1]-p[1])+p[0])on=!on;
   }
   return on;
+}
+function zoneContains(r,x,y){
+  if(x<r.rect[0]||x>r.rect[2]||y<r.rect[1]||y>r.rect[3])return false;
+  var rings=regionRings(r);
+  for(var i=0;i<rings.length;i++)if(ringContains(rings[i],x,y))return true;
+  return false;
 }
 function regionAt(x,y,visibleOnly){
   for(var i=0;i<regions.length;i++){
@@ -846,8 +855,11 @@ function syncZones(){
   syncStageToolsBottom();
 }
 function setZones(value){
-  if(VIEW_MODE!=='flow'){VIEW_MODE='flow';saveViewMode();clearSelection();renderLayerPanel();}
-  layers.regions=value!=='off';
+  var sameView=VIEW_MODE==='flow';
+  if(!sameView){VIEW_MODE='flow';saveViewMode();clearSelection();renderLayerPanel();}
+  // Clicking the active phase button again cancels the area filter (same as hiding areas).
+  var cancel=sameView&&layers.regions&&filterPhase===value;
+  layers.regions=!cancel;
   if(layers.regions)filterPhase=value;
   try{localStorage.setItem('redcloud-zone-filter',filterPhase);}catch(e){}
   if(state.selected&&state.selected.kind==='region'&&!zoneVisible(state.selected.ref))clearSelection();
@@ -861,6 +873,7 @@ function openZone(r){
   if(!r||!fog.has(r.id))return;
   if(VIEW_MODE!=='flow'){VIEW_MODE='flow';saveViewMode();renderLayerPanel();}
   if(filterPhase!=='all'&&filterPhase!==r.era)filterPhase=r.era;
+  layers.regions=true;
   setZones(filterPhase);
   selectObj('region',r);
   flyTo((r.rect[0]+r.rect[2])/2,(r.rect[1]+r.rect[3])/2,zoneZoom(r),550);
@@ -972,7 +985,10 @@ function drawEncounterPins(z,ox,oy,cw,ch,pct){
     hits.push({kind:'boss',ref:b,type:'circle',cx:x,cy:y,r:Math.max(7,sr+lw/2),visualRadius:sr});
     var d=Math.min(15,sr+2);
     placed.push({x0:x-d,y0:y-d,x1:x+d,y1:y+d});
-    if(pct>=34||(state.selected&&state.selected.ref===b))labels.push({b:b,sx:x,sy:y,sr:sr,main:main});
+    var selectedPin=state.selected&&state.selected.ref===b;
+    // Never collect labels for encounters off-screen or hugging the viewport edge: their labels
+    // would otherwise be clamped and pile up along the edge (same rule as treasure labels).
+    if((pct>=34&&(EXPORT_ACTIVE||selectedPin||(x>=24&&x<=cw-24&&y>=24&&y<=ch-24)))||selectedPin)labels.push({b:b,sx:x,sy:y,sr:sr,main:main});
   }
   ctx.restore();return labels;
 }
@@ -1118,7 +1134,7 @@ function renderZoneOptions() {
   if (!host) return;
   var rows = geoLayerDefs.filter(function (r) { return layerRowVisible(r.key, VIEW_MODE); });
   var html = '<div class="zo-col zo-geo"><div class="ly-group">' + tr('地理标注', 'Geography') + '</div>';
-  if (!rows.length) html += '<p class="zo-note">' + tr('探索分区和地名水印仅在流程视图生效。', 'Areas and place names are available in Combat view.') + '</p>';
+  if (!rows.length) html += '<p class="zo-note">' + tr('探索分区和地名水印仅在战斗视图生效。', 'Areas and place names are available in Combat view.') + '</p>';
   rows.forEach(function (r) { html += layerRowHtml(r); });
   html += '</div><div class="zo-col zo-notes"><div class="ly-group">' + tr('标记与资料说明', 'Map key &amp; notes') + '</div>' +
     tr('<p>区域边框颜色表示首次探索阶段（绿肉前、橙肉后、紫卓后）；首领标记外框表示遭遇阶段：○ 肉前　□ 肉后　△ 卓后。金点主线，蓝点支线，× 为其他遭遇。主支线综合首领登记与深渊印记的要求整理。地名旁的时期只表示通常能抵达的阶段。</p><p>地区边界为示意，≈ 代表推测。计数和搜索按已揭开的范围更新。传送机两端都揭开后才连线，导出 PNG 也保留黑幕。</p>',
@@ -1130,10 +1146,10 @@ function renderLayerPanel() {
   var body = $('layersBody');
   var html = '' +
     '<div id="viewMode" class="view-mode">' +
-      '<button type="button" data-mode="treasure" class="vm-btn' + (VIEW_MODE === 'treasure' ? ' active' : '') + '" title="宝藏视图：只显示 ★ 标签、宝箱、盔甲架、隐藏要素与余烬">宝藏视图</button>' +
-      '<button type="button" data-mode="mats" class="vm-btn' + (VIEW_MODE === 'mats' ? ' active' : '') + '" title="仅材料视图：只显示矿锭、普通宝石（不含大宝石）与 XX之魂">仅材料视图</button>' +
-      '<button type="button" data-mode="tele" class="vm-btn' + (VIEW_MODE === 'tele' ? ' active' : '') + '" title="传送机视图：只显示底图与由电线连接的传送机对">传送机视图</button>' +
-      '<button type="button" data-mode="flow" class="vm-btn' + (VIEW_MODE === 'flow' ? ' active' : '') + '" title="探索分区、首领与其他遭遇与地名">流程视图</button>' +
+      '<button type="button" data-mode="treasure" class="vm-btn' + (VIEW_MODE === 'treasure' ? ' active' : '') + '" title="' + tr('宝藏：只显示 ★ 标签、宝箱、盔甲架、隐藏要素与余烬', 'Treasure: ★ labels, chests, armor stands, secrets and embers') + '">' + tr('宝藏', 'Treasure') + '</button>' +
+      '<button type="button" data-mode="mats" class="vm-btn' + (VIEW_MODE === 'mats' ? ' active' : '') + '" title="' + tr('材料：只显示矿锭、普通宝石（不含大宝石）与 XX之魂', 'Materials: bars, ordinary gems (no large gems) and souls') + '">' + tr('材料', 'Materials') + '</button>' +
+      '<button type="button" data-mode="tele" class="vm-btn' + (VIEW_MODE === 'tele' ? ' active' : '') + '" title="' + tr('传送机：只显示底图与由电线连接的传送机对', 'Teleporters: basemap and wire-connected teleporter pairs') + '">' + tr('传送机', 'Teleporters') + '</button>' +
+      '<button type="button" data-mode="flow" class="vm-btn' + (VIEW_MODE === 'flow' ? ' active' : '') + '" title="' + tr('战斗：探索分区、首领与其他遭遇与地名', 'Combat: areas, bosses, other encounters and place names') + '">' + tr('战斗', 'Combat') + '</button>' +
     '</div>' +
     '<div class="vm-note" id="viewModeNote"></div>';
   layerDefs.forEach(function (g) {
@@ -2401,7 +2417,7 @@ function tipHtml(h) {
     }
     var bt = matsText(c);
     if (bt) subs.push(bt);
-    if (!subs.length) subs.push(isMatView() ? '无矿锭/普通宝石/水晶碎块/灵魂' : '无 ★ 物品（矿锭/宝石/灵魂见「仅材料视图」）');
+    if (!subs.length) subs.push(isMatView() ? '无矿锭/普通宝石/水晶碎块/灵魂' : tr('无 ★ 物品（矿锭/宝石/灵魂见「材料」）', 'No ★ items (bars, gems and souls are in Materials)'));
     return t + '<div class="tt-sub">' + esc(subs.join(' ｜ ')) + '</div>';
   }
   if (h.kind === 'stand') {
@@ -2498,7 +2514,7 @@ function chestDetailsHtml(c) {
   else if (c.ct && LOCKED_BIOME[c.ct]) chips += '<span class="chip chest-biome">' + esc(c.cn || '上锁的环境宝箱') + '</span>';
   if (c.tag) chips += '<span class="chip">' + esc(c.tag) + '</span>';
   chips += '<span class="chip">非空宝箱</span>';
-  if (isMatView()) chips += '<span class="chip">仅材料视图</span>';
+  if (isMatView()) chips += '<span class="chip">' + tr('材料', 'Materials') + '</span>';
   var body = coordBlock(c.x, c.y, 1.05);
   var starGroups = [];
   if (c.sl) for (var kg = 0; kg < c.sl.length; kg++) starGroups.push(c.sl[kg]);
@@ -3625,7 +3641,7 @@ function renderExportCanvas(kind) {
     if (kind === 'flow' || kind === 'flowtele') {
       VIEW_MODE = 'flow';
       layers.bosses = true; layers.eraPre = true; layers.eraHm = true; layers.eraShm = true;
-      layers.places = sLayers.places;
+      layers.places = true;
     } else {
       VIEW_MODE = 'treasure';
       layers.stars = true; layers.chests = true; layers.chestHi = true; layers.stands = true;
@@ -3691,7 +3707,7 @@ function exportMapPng(kind) {
   if (EXPORT_ACTIVE || exportBusy) return;
   exportBusy = true;
   var isFlow = kind === 'flow', isTele = kind === 'flowtele';
-  var title = isFlow ? '导出整图 PNG：流程视图' : (isTele ? '导出整图 PNG：流程 + 传送机' : '导出整图 PNG：宝藏 + 材料');
+  var title = isFlow ? tr('导出整图 PNG：战斗', 'Export full PNG: Combat view') : (isTele ? tr('导出整图 PNG：战斗 + 传送机', 'Export full PNG: Combat + Teleporters') : tr('导出整图 PNG：宝藏 + 材料', 'Export full PNG: Treasure + Materials'));
   var base = isFlow ? 'redcloud-flow' : (isTele ? 'redcloud-flow-tele' : 'redcloud-treasure-mats');
   ['shotFlow', 'shotFlowTele', 'shotCombo'].forEach(function (id) { var b = $(id); if (b) b.disabled = true; });
   var modal = $('shotModal');

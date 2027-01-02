@@ -427,10 +427,14 @@ function createExploration(regions, version, worldSize) {
     path.closePath();
     clipPath.closePath();
   }
+  function addRegion(r) {
+    const rings = (r.enclaves && r.enclaves.length) ? [r.poly].concat(r.enclaves) : [r.poly];
+    rings.forEach(polygon);
+  }
   function rebuild() {
     path = new Path2D();
     clipPath = new Path2D();
-    ids.forEach(id => polygon(regions[id].poly));
+    ids.forEach(id => addRegion(regions[id]));
     strokes.forEach(s => {
       for (let i = 1; i < s.length; i += 2) segment(s, i);
     });
@@ -487,7 +491,7 @@ function createExploration(regions, version, worldSize) {
       if (!regions[id] || full || known(id)) return;
       remember();
       ids.add(id);
-      polygon(regions[id].poly);
+      addRegion(regions[id]);
       save();
     },
     importMask(mask) {

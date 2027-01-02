@@ -51,10 +51,13 @@ def settled(page):
 def verify_coverage(page):
     result = page.evaluate("""() => {
       const atlas = GUIDE_ATLAS, marks = atlas.encounters;
+      const ringsOf = r => r.enclaves && r.enclaves.length ? [r.poly].concat(r.enclaves) : [r.poly];
       const paths = atlas.regions.map(r => {
         const p = new Path2D();
-        r.poly.forEach(([x,y], i) => i ? p.lineTo(x,y) : p.moveTo(x,y));
-        p.closePath();
+        ringsOf(r).forEach(ring => {
+          ring.forEach(([x,y], i) => i ? p.lineTo(x,y) : p.moveTo(x,y));
+          p.closePath();
+        });
         return p;
       });
       const c = document.createElement('canvas').getContext('2d');
@@ -72,10 +75,17 @@ def verify_coverage(page):
       const same = GUIDE_BOSSES.bosses.every(b => marks.some(p =>
         p.k === b.k && p.x === b.x && p.y === b.y));
       const classes = marks.every(p => !!p.route === ['field','boss'].includes(p.role));
-      return {bad: bad.map(p => [p.x,p.y]), anchors, same, classes,
+      const phaseCounts = {};
+      atlas.regions.forEach(r => { phaseCounts[r.era] = (phaseCounts[r.era] || 0) + 1; });
+      const areaRules = atlas.regions.find(r => r.id === 11).era === 'PreHardmode' &&
+        atlas.order.indexOf(11) < atlas.order.indexOf(9) &&
+        c.isPointInPath(paths[11], 6000, 2340) && !c.isPointInPath(paths[11], 6300, 2340) &&
+        c.isPointInPath(paths[10], 6728, 2264) && !c.isPointInPath(paths[10], 6000, 2340);
+      return {bad: bad.map(p => [p.x,p.y]), anchors, same, classes, areaRules, phaseCounts,
         count: Object.fromEntries(Object.entries(items).map(([k,v]) => [k,v.length]))};
     }""")
-    assert not result['bad'] and all(result[k] for k in ['anchors', 'same', 'classes']), result
+    assert not result['bad'] and all(result[k] for k in ['anchors', 'same', 'classes', 'areaRules']), result
+    assert result['phaseCounts'] == {'PreHardmode': 14, 'Hardmode': 18, 'SuperHardmode': 19}, result
     print('PASS coverage and original coordinates', result['count'], flush=True)
 
 
@@ -348,7 +358,12 @@ def test_desktop(page, out):
     assert page.evaluate("typeof GUIDE_HINTS === 'undefined' && !('hints' in __guide.layers)")
     assert page.locator('#areaList [data-z]').count() == 51
     assert page.locator('#zoneGrid [data-z]').count() == 51
-    assert page.evaluate('__guide.layers.zoneFill === false')
+    assert page.evaluate('__guide.layers.regions === false && __guide.layers.places === false && __guide.layers.zoneFill === false')
+    vm = [page.locator('#viewMode button[data-mode="%s"]' % m).text_content().strip()
+          for m in ('treasure', 'mats', 'tele', 'flow')]
+    assert vm == ['宝藏', '材料', '传送机', '战斗'], vm
+    exports = [page.locator(s).text_content().strip() for s in ('#shotFlow', '#shotFlowTele', '#shotCombo')]
+    assert exports == ['↓ 战斗', '↓ 战斗＋传送机', '↓ 宝藏＋材料'], exports
     assert opened(page) == dict(full=False, count=1, painted=False, spoilers=False, pairs=0, bosses=0)
     assert revealed(page, 4919, 1073) and not revealed(page, 4966, 1082)
     assert not revealed(page, 3900, 1338)
@@ -480,16 +495,19 @@ def test_desktop(page, out):
     page.click('#zoneListBtn')
     page.locator('#zoneDirectory').wait_for(state='visible')
     opts = page.locator('#zoneOptions').inner_text()
-    assert all(s in opts for s in ('地理标注', '探索分区', '分区底色', '地名水印', '地名不透明度', '标记与资料说明')), opts
-    assert page.evaluate('__guide.layers.regions') is True
-    page.click('#zoneOptions input[data-key="regions"]')
+    assert all(s in opts for s in ('地理标注', '探索分区', '地名水印', '地名不透明度', '标记与资料说明')), opts
     assert page.evaluate('__guide.layers.regions') is False
+    assert page.evaluate('__guide.layers.places') is False
+    # Area colors are a sub-option that only appears once areas are enabled.
+    assert page.locator('#zoneOptions input[data-key="zoneFill"]').count() == 0 or not page.locator('#zoneOptions input[data-key="zoneFill"]').is_visible()
     page.click('#zoneOptions input[data-key="regions"]')
     assert page.evaluate('__guide.layers.regions') is True
     page.click('#zoneOptions input[data-key="zoneFill"]')
     assert page.evaluate('__guide.layers.zoneFill') is True
     page.click('#zoneOptions input[data-key="zoneFill"]')
     assert page.evaluate('__guide.layers.zoneFill') is False
+    page.click('#zoneOptions input[data-key="regions"]')
+    assert page.evaluate('__guide.layers.regions') is False
     places = page.evaluate('__guide.layers.places')
     page.click('#zoneOptions input[data-key="places"]')
     assert page.evaluate('__guide.layers.places') is (not places)
@@ -498,6 +516,13 @@ def test_desktop(page, out):
     page.locator('#zoneOptions #placeAlpha').evaluate("el => { el.value = '55'; el.dispatchEvent(new Event('input', { bubbles: true })); }")
     assert page.locator('#zoneOptions #placeAlphaVal').inner_text() == '55%'
     page.click('#zoneClose')
+    # Clicking a phase shows areas; clicking the same phase again cancels the filter.
+    page.click('#phaseBtns button[data-phase="PreHardmode"]')
+    assert page.evaluate('__guide.layers.regions') is True
+    assert page.locator('#phaseBtns button[data-phase="PreHardmode"]').get_attribute('aria-pressed') == 'true'
+    page.click('#phaseBtns button[data-phase="PreHardmode"]')
+    assert page.evaluate('__guide.layers.regions') is False
+    assert page.locator('#phaseBtns button[aria-pressed="true"]').count() == 0
     page.click('#bossOnly')
     data = shot_pixels(page, 'flow')
     assert data['summary']['hits']['boss:circle'] == 58, data
@@ -620,7 +645,31 @@ def test_desktop_english(page, out):
     assert 'active' in (page.locator('#viewMode button[data-mode="flow"]').get_attribute('class') or '')
     assert page.locator('#phaseBtns button[data-phase="PreHardmode"]').get_attribute('aria-pressed') == 'true'
     assert page.locator('#areaDock').is_visible()
-    print('PASS English desktop: Combat labels, compact toolbar, 2s fog hint, persistent phase bar', flush=True)
+    page.click('#phaseBtns button[data-phase="PreHardmode"]')
+    assert page.evaluate('__guide.layers.regions') is False
+    assert page.locator('#phaseBtns button[aria-pressed="true"]').count() == 0
+    # Combat labels are not drawn for encounters off-screen or hugging the viewport edge.
+    page.click('#showAll')
+    page.evaluate("""() => {
+      const v = __guide.getView();
+      const bwf = GUIDE_ATLAS.encounters.find(e => e.k === 'WallofFlesh');
+      __guide.flyTo(bwf.x + (v.w / 2 + 12) / 0.6, bwf.y, 0.6, 1);
+    }""")
+    page.wait_for_timeout(150)
+    edge = page.evaluate("""() => {
+      const own = __guide.getHits().filter(h => h.kind === 'boss' && h.ref && h.ref.k === 'WallofFlesh');
+      return own.map(h => ({type: h.type, cx: h.cx}));
+    }""")
+    assert not any(h['type'] == 'rect' for h in edge), edge
+    page.evaluate("__guide.flyTo(3400, 1900, 0.6, 1)")
+    page.wait_for_timeout(150)
+    inside = page.evaluate("""() => {
+      const own = __guide.getHits().filter(h => h.kind === 'boss' && h.ref && h.ref.k === 'WallofFlesh');
+      return own.map(h => h.type);
+    }""")
+    assert 'rect' in inside, inside
+    page.click('#showAll')
+    print('PASS English desktop: Combat labels, compact toolbar, 2s fog hint, persistent phase bar, edge labels', flush=True)
 
 
 def main():
